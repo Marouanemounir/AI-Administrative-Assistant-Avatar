@@ -1,7 +1,7 @@
 """Mesure la référence simple (OCR + titres + libellés) sur le jeu synthétique, et la recherche sur les questions.
 
     python ml/generer.py --eval
-    python ml/evaluer.py [A|B]
+    python ml/evaluer.py [A|B|A_acte|B_certificat...]   début du nom des images
 
 Attention : ces documents et cet extracteur ont le même auteur. Ces scores ne disent rien des vraies photos.
 """
@@ -17,7 +17,7 @@ import yaml
 RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "backend"))
 from app import perception  # noqa: E402
-from app.connaissances import chercher  # noqa: E402
+from app.connaissances import chercher, trouver  # noqa: E402
 from app.perception import extraire, image  # noqa: E402
 from app.regles import SEUIL, fiche  # noqa: E402
 from app.texte import compact, en_montant  # noqa: E402
@@ -88,16 +88,19 @@ def signatures(n=40, graine=100):
     print(f"Signature, {n} formulaires :", ", ".join(f"{a} lue {b} {k}" for (a, b), k in sorted(bilan.items())))
 
 
-def recherche():
-    qs = yaml.safe_load((RACINE / "donnees/questions/passeport.yaml").read_text(encoding="utf-8"))
-    bon, refus = [], []
+def recherche(demarche="passeport"):
+    qs = yaml.safe_load((RACINE / f"donnees/questions/{demarche}.yaml").read_text(encoding="utf-8"))
+    bon, refus, cinq = [], [], []
     for x in qs:
-        p = chercher(x["q"])
+        p = chercher(x["q"], demarche)
+        if x["attendu"]:
+            cinq.append(x["attendu"] in [e.id for e in trouver(x["q"], demarche=demarche)])
         ok = (p.id if p else None) == x["attendu"]
         (refus if x["attendu"] is None else bon).append(ok)
         if not ok:
             print(f"  {x['q']} -> {p.id if p else None}, attendu {x['attendu']}")
-    print(f"Recherche BM25 : {sum(bon)}/{len(bon)} bonnes réponses, {sum(refus)}/{len(refus)} refus corrects")
+    print(f"Recherche {demarche}, bon passage parmi les {len(trouver('x'))} donnés au LLM : {sum(cinq)}/{len(cinq)}")
+    print(f"Recherche BM25 {demarche} : {sum(bon)}/{len(bon)} bonnes réponses, {sum(refus)}/{len(refus)} refus corrects")
 
 
 if __name__ == "__main__":
@@ -105,6 +108,7 @@ if __name__ == "__main__":
         documents(sys.argv[1])
     else:
         recherche()
+        recherche("cnie")
         signatures()
         documents("A")
         documents("B")

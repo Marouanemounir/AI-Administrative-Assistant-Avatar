@@ -38,8 +38,8 @@ def JPEG(nom):
 
 
 class Parcours:
-    def __init__(self, motif="renouvellement"):
-        r = client.post("/api/dossiers")
+    def __init__(self, motif="renouvellement", demarche=None):
+        r = client.post("/api/dossiers", json={"demarche": demarche} if demarche else None)
         self.url = f"/api/dossiers/{r.json()['dossier']['id']}"
         self.tour = r.json()
         if motif:

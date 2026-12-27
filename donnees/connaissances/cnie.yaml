@@ -1,4 +1,4 @@
-# Fiches d'information : l'avatar y répond, mais il ne vérifie pas de dossier CNIE.
+# Fiches d'information sur la carte. Les règles du dossier vérifié sont dans donnees/procedures/cnie.yaml.
 # Traduites par nous de la version arabe d'Idarati, seule version officielle. À relire par une personne qui lit l'arabe.
 # Chaque texte nomme sa démarche, car il peut être dit seul. Rien n'est ajouté à la page source.
 - id: cnie

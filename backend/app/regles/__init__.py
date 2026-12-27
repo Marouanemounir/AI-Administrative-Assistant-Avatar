@@ -7,7 +7,7 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, Field, model_validator
 
-from ..contrats import Champ, Cible, Citation, Controle, Demande, Document, Motif, Origine, Piece, TypeDocument, Verdict
+from ..contrats import Champ, Cible, Citation, Controle, Demande, Demarche, Document, Motif, Origine, Piece, TypeDocument, Verdict
 from ..perception import extraire
 from ..texte import compact, en_date, en_montant
 from ..voix import RACINE
@@ -32,9 +32,11 @@ class PieceAttendue(BaseModel):
 class Regle(BaseModel):
     id: str
     # Liste fermée : une fiche ne peut pas faire exécuter autre chose
-    controle: Literal["present", "non_expire", "date_passee", "majeur", "au_moins", "identique", "motif"]
+    controle: Literal["present", "non_expire", "date_passee", "majeur", "mineur", "au_moins", "tarif_enfant", "identique", "motif"]
     champs: list[str] = Field(min_length=1, max_length=2)
     valeur: float | None = None
+    valeur_enfant: float | None = None  # tarif_enfant : montant suffisant avant cet âge
+    avant_age: int | None = None
     motifs: list[Motif] | None = None
     origine: Origine
     libelle: str
@@ -45,7 +47,9 @@ class Regle(BaseModel):
         for c in self.champs:
             type_, nom = c.split(".")
             extraire.genre(type_, nom)  # KeyError si la fiche nomme un champ inconnu
-        if (self.controle == "identique") != (len(self.champs) == 2) or (self.controle == "au_moins") != (self.valeur is not None):
+        enfant = self.controle == "tarif_enfant"
+        if (self.controle == "identique" or enfant) != (len(self.champs) == 2) or (self.controle == "au_moins" or enfant) != (self.valeur is not None) \
+                or enfant != (self.valeur_enfant is not None) or enfant != (self.avant_age is not None):
             raise ValueError(f"règle {self.id} mal écrite")
         return self
 
@@ -63,15 +67,56 @@ class Passage(BaseModel):
     texte: str = Field(max_length=390)
 
 
+class Confirmation(BaseModel):
+    texte: str
+    motifs: list[Motif] | None = None
+
+
+class Consigne(BaseModel):
+    """Mots propres à la démarche dans la consigne du LLM."""
+    dossier: str
+    autres: str
+    annonce: str
+    jamais: str
+    sujet: str
+
+
 class Fiche(BaseModel):
-    id: str
+    id: Demarche
     titre: str
+    nom: str  # « dossier de passeport »
+    de: str  # « du passeport »
+    demande: str  # titre du PDF
+    accueil: str
+    question_motif: str
+    rappel_motif: str
+    phrase_complet: str
+    titre_brouillon: str
+    consigne: Consigne
     source: Source
     motifs: dict[Motif, str]
     pieces: list[PieceAttendue]
     regles: list[Regle]
-    a_confirmer: list[str]
-    passages: list[Passage]
+    brouillon: dict[str, list[str]]
+    a_confirmer: list[str | Confirmation]
+    passages: list[Passage] = []
+
+    @model_validator(mode="after")
+    def coherence(self):
+        for c in (c for cs in self.brouillon.values() for c in cs):
+            extraire.genre(*c.split("."))  # KeyError si la fiche nomme un champ inconnu
+        for x in [*self.pieces, *self.regles, *(c for c in self.a_confirmer if isinstance(c, Confirmation))]:
+            if not set(x.motifs or []) <= set(self.motifs):
+                raise ValueError(f"fiche {self.id} : motif inconnu")
+        return self
+
+    @property
+    def types(self) -> set[str]:
+        """Documents utiles à cette démarche. Les autres sont signalés hors sujet."""
+        return {t for p in self.pieces for t in p.types}
+
+    def confirmations(self, motif: Motif | None) -> list[str]:
+        return [c if isinstance(c, str) else c.texte for c in self.a_confirmer if isinstance(c, str) or _applique(c.motifs, motif)]
 
     def citation(self, titre: str, texte: str) -> Citation:
         return Citation(titre=titre, texte=texte, source=self.source.nom, url=self.source.url, consulte_le=self.source.consulte_le)
@@ -84,7 +129,7 @@ class Resultat(BaseModel):
 
 
 @lru_cache
-def fiche(id_: str = "passeport") -> Fiche:
+def fiche(id_: Demarche = "passeport") -> Fiche:
     return Fiche(**yaml.safe_load((RACINE / f"donnees/procedures/{id_}.yaml").read_text(encoding="utf-8")))
 
 
@@ -99,6 +144,11 @@ def _applique(motifs: list | None, motif: str | None) -> bool:
 def _place(i: int):
     """Ligne i de la feuille « liste ». Le site dessine la feuille avec ces mêmes positions."""
     return (.05, .2 + i * .155, .95, .2 + i * .155 + .125)
+
+
+def _age(d: date) -> int:
+    j = aujourd_hui()
+    return j.year - d.year - ((j.month, j.day) < (d.month, d.day))
 
 
 def _controler(r: Regle, valeurs: list[Champ], motif: Motif | None) -> str:
@@ -119,6 +169,11 @@ def _controler(r: Regle, valeurs: list[Champ], motif: Motif | None) -> str:
     if r.controle == "au_moins":
         m = en_montant(v[0])
         return "incertain" if m is None else "ok" if m >= r.valeur else "echec"
+    if r.controle == "tarif_enfant":
+        m, d = en_montant(v[0]), en_date(v[1])
+        if m is None or d is None:
+            return "incertain"
+        return "ok" if m >= (r.valeur_enfant if _age(d) < r.avant_age else r.valeur) else "echec"
     d, j = en_date(v[0]), aujourd_hui()
     if d is None:
         return "incertain"
@@ -126,7 +181,9 @@ def _controler(r: Regle, valeurs: list[Champ], motif: Motif | None) -> str:
         return "ok" if d >= j else "echec"
     if r.controle == "date_passee":
         return "ok" if d <= j else "echec"
-    return "ok" if (j.year - d.year - ((j.month, j.day) < (d.month, d.day))) >= 18 else "echec"
+    if d > j:  # une naissance dans le futur est une erreur de lecture ou de saisie, pas un enfant
+        return "incertain"
+    return "ok" if (_age(d) >= 18) == (r.controle == "majeur") else "echec"
 
 
 def _montrer(texte: str, doc: Document, c: Champ | None, expression="preoccupee") -> Demande:
@@ -175,7 +232,7 @@ def evaluer(f: Fiche, motif: Motif | None, documents: list[Document]) -> Resulta
             p.etat = "a_corriger"
             p.problemes.append(f"Condition non remplie : {r.libelle[0].lower()}{r.libelle[1:]}")
             p.demandes.append(_montrer(r.phrase, docs[0], champs[0]))
-            if len(docs) == 2:
+            if r.controle == "identique":
                 p.demandes.append(_montrer(SECOND, docs[1], champs[1], "interrogative"))
         else:
             if p.etat == "ok":

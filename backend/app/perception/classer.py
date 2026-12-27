@@ -14,6 +14,8 @@ TITRES = {
     "timbre": ["timbreelectronique", "timbrefiscal"],
     "declaration_perte": ["declarationdeperteoudevol", "declarationdeperte", "declarationdevol"],
     "passeport": ["passeport", "passeportbiometrique"],
+    "acte_naissance": ["extraitdactedenaissance", "actedenaissance"],
+    "certificat_residence": ["certificatderesidence", "attestationderesidence"],
 }
 
 

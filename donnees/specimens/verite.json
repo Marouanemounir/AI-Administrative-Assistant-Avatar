@@ -653,6 +653,343 @@
    }
   }
  },
+ "acte_naissance.jpg": {
+  "type": "acte_naissance",
+  "champs": {
+   "numero_acte": {
+    "valeur": "TEST-417",
+    "bbox": [
+     0.0565,
+     0.1733,
+     0.2105,
+     0.1933
+    ]
+   },
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.2567,
+     0.2185,
+     0.2767
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.34,
+     0.1556,
+     0.36
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.4233,
+     0.2242,
+     0.4433
+    ]
+   },
+   "lieu_naissance": {
+    "valeur": "Villetest",
+    "bbox": [
+     0.0556,
+     0.5067,
+     0.1863,
+     0.5267
+    ]
+   }
+  }
+ },
+ "acte_naissance_enfant.jpg": {
+  "type": "acte_naissance",
+  "champs": {
+   "numero_acte": {
+    "valeur": "TEST-902",
+    "bbox": [
+     0.0565,
+     0.1733,
+     0.2105,
+     0.1933
+    ]
+   },
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.2567,
+     0.2185,
+     0.2767
+    ]
+   },
+   "prenom": {
+    "valeur": "Nour",
+    "bbox": [
+     0.0565,
+     0.34,
+     0.1363,
+     0.36
+    ]
+   },
+   "date_naissance": {
+    "valeur": "10/05/2018",
+    "bbox": [
+     0.0565,
+     0.4233,
+     0.2242,
+     0.4433
+    ]
+   },
+   "lieu_naissance": {
+    "valeur": "Villetest",
+    "bbox": [
+     0.0556,
+     0.5067,
+     0.1863,
+     0.5267
+    ]
+   }
+  }
+ },
+ "certificat_residence.jpg": {
+  "type": "certificat_residence",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1733,
+     0.2185,
+     0.1933
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2567,
+     0.1556,
+     0.2767
+    ]
+   },
+   "adresse": {
+    "valeur": "12 rue de l'Exemple, Villetest",
+    "bbox": [
+     0.0565,
+     0.34,
+     0.5202,
+     0.3653
+    ]
+   },
+   "date_delivrance": {
+    "valeur": "15/12/2026",
+    "bbox": [
+     0.0565,
+     0.4233,
+     0.2242,
+     0.4433
+    ]
+   }
+  }
+ },
+ "certificat_residence_autre_nom.jpg": {
+  "type": "certificat_residence",
+  "champs": {
+   "nom": {
+    "valeur": "MODELE",
+    "bbox": [
+     0.0565,
+     0.1733,
+     0.2016,
+     0.1933
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2567,
+     0.1556,
+     0.2767
+    ]
+   },
+   "adresse": {
+    "valeur": "12 rue de l'Exemple, Villetest",
+    "bbox": [
+     0.0565,
+     0.34,
+     0.5202,
+     0.3653
+    ]
+   },
+   "date_delivrance": {
+    "valeur": "15/12/2026",
+    "bbox": [
+     0.0565,
+     0.4233,
+     0.2242,
+     0.4433
+    ]
+   }
+  }
+ },
+ "certificat_residence_enfant.jpg": {
+  "type": "certificat_residence",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1733,
+     0.2185,
+     0.1933
+    ]
+   },
+   "prenom": {
+    "valeur": "Nour",
+    "bbox": [
+     0.0565,
+     0.2567,
+     0.1363,
+     0.2767
+    ]
+   },
+   "adresse": {
+    "valeur": "12 rue de l'Exemple, Villetest",
+    "bbox": [
+     0.0565,
+     0.34,
+     0.5202,
+     0.3653
+    ]
+   },
+   "date_delivrance": {
+    "valeur": "15/12/2026",
+    "bbox": [
+     0.0565,
+     0.4233,
+     0.2242,
+     0.4433
+    ]
+   }
+  }
+ },
+ "timbre_cnie.jpg": {
+  "type": "timbre",
+  "champs": {
+   "montant": {
+    "valeur": "75,00 DH",
+    "bbox": [
+     0.0565,
+     0.3421,
+     0.1984,
+     0.3908
+    ]
+   },
+   "reference": {
+    "valeur": "TEST-2026-0075",
+    "bbox": [
+     0.0565,
+     0.5548,
+     0.3145,
+     0.5943
+    ]
+   },
+   "date_paiement": {
+    "valeur": "19/12/2026",
+    "bbox": [
+     0.0565,
+     0.7675,
+     0.2242,
+     0.807
+    ]
+   }
+  }
+ },
+ "timbre_cnie_enfant.jpg": {
+  "type": "timbre",
+  "champs": {
+   "montant": {
+    "valeur": "50,00 DH",
+    "bbox": [
+     0.0565,
+     0.3421,
+     0.1984,
+     0.3908
+    ]
+   },
+   "reference": {
+    "valeur": "TEST-2026-0050",
+    "bbox": [
+     0.0565,
+     0.5548,
+     0.3145,
+     0.5943
+    ]
+   },
+   "date_paiement": {
+    "valeur": "19/12/2026",
+    "bbox": [
+     0.0565,
+     0.7675,
+     0.2242,
+     0.807
+    ]
+   }
+  }
+ },
+ "cnie_parent.jpg": {
+  "type": "cnie",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.325,
+     0.2185,
+     0.3625
+    ]
+   },
+   "prenom": {
+    "valeur": "Karim",
+    "bbox": [
+     0.0565,
+     0.4562,
+     0.1516,
+     0.4938
+    ]
+   },
+   "date_naissance": {
+    "valeur": "17/02/1985",
+    "bbox": [
+     0.0565,
+     0.5875,
+     0.2242,
+     0.625
+    ]
+   },
+   "numero": {
+    "valeur": "XX000002",
+    "bbox": [
+     0.0565,
+     0.7188,
+     0.2129,
+     0.7562
+    ]
+   },
+   "date_expiration": {
+    "valeur": "12/03/2031",
+    "bbox": [
+     0.0565,
+     0.85,
+     0.2242,
+     0.8875
+    ]
+   }
+  }
+ },
  "photo.jpg": {
   "type": "photo_identite",
   "champs": {}

@@ -3,7 +3,7 @@ import re
 from typing import Literal
 
 from ..connaissances import autre_demarche
-from ..contrats import Motif
+from ..contrats import Demarche, Motif
 from ..texte import simple
 
 STATUT = re.compile(r"\b(ou en est|etat de mon|statut|qu est ce qu il manque|il manque quoi|que manque|manque t il|mon dossier est il|est il complet|dossier complet)\b")
@@ -15,10 +15,27 @@ MOTIFS: list[tuple[Motif, str]] = [
 ]
 
 
-def comprendre(texte: str) -> tuple[Literal["motif", "statut", "question"], Motif | None]:
+# CNIE : pour qui est la carte
+ENFANT = re.compile(r"\b(c est|pour) (mon|ma|notre|un|une) (petit |petite |jeune )?(fils|fille|enfant|bebe|garcon|mineur|mineure)\b")
+QUESTION = re.compile(r"\b(combien|quand|quel|quels|quelle|quelles|comment|quoi|ou|faut|peut|peux|dois|est ce)\b")
+
+
+def _pour_qui(t: str, texte: str) -> Motif | None:
+    if t in ("majeur", "majeure", "personne majeure", "adulte", "un adulte", "pour moi", "c est pour moi"):
+        return "majeur"
+    if t in ("mineur", "mineure", "enfant", "enfant mineur", "un enfant mineur"):
+        return "mineur"
+    return "mineur" if ENFANT.search(t) and "?" not in texte and not QUESTION.search(t) else None
+
+
+def comprendre(texte: str, demarche: Demarche = "passeport") -> tuple[Literal["motif", "statut", "question"], Motif | None]:
     t = simple(texte)
-    if autre_demarche(texte):  # « je veux renouveler mon permis » ne change pas le dossier de passeport
+    if autre_demarche(texte, demarche):  # « je veux renouveler mon permis » ne change pas le dossier de passeport
         return "question", None
+    if demarche == "cnie":
+        if motif := _pour_qui(t, texte):
+            return "motif", motif
+        return ("statut", None) if STATUT.search(t) else ("question", None)
     if t in ("renouvellement", "premiere demande", "perte", "vol", "perte ou vol"):
         return "motif", {"renouvellement": "renouvellement", "premiere demande": "premiere"}.get(t, "perte")
     for motif, forme in MOTIFS:

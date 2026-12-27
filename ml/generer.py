@@ -36,6 +36,19 @@ MODELES = {
         ("nom", "Nom", "Nom de famille"), ("prenom", "Prénom", "Prénoms"), ("numero_passeport", "N° du passeport", "Numéro du passeport"),
         ("date_declaration", "Déclaré le", "Date de déclaration")]),
 }
+PASSEPORT = [*MODELES]  # le jeu d'évaluation du passeport garde ses images : les nouveaux types viennent après
+MODELES |= {
+    "acte_naissance": ((1240, 1500), "Extrait d'acte de naissance", [
+        ("numero_acte", "N° de l'acte", "Numéro de l'acte"), ("nom", "Nom", "Nom de famille"), ("prenom", "Prénom", "Prénoms"),
+        ("date_naissance", "Date de naissance", "Né(e) le"), ("lieu_naissance", "Lieu de naissance", "Né(e) à")]),
+    "certificat_residence": ((1240, 1500), "Certificat de résidence", [
+        ("nom", "Nom", "Nom de famille"), ("prenom", "Prénom", "Prénoms"), ("adresse", "Adresse", "Demeurant au"),
+        ("date_delivrance", "Délivré le", "Date de délivrance")]),
+}
+PHRASES = {
+    "acte_naissance": ["Extrait fictif du registre des naissances,", "remis à la demande de la personne.", "Mentions marginales : aucune."],
+    "certificat_residence": ["Il est certifié que la personne nommée ci-dessus habite", "à l'adresse indiquée. Ce certificat fictif est remis", "à la demande de la personne."],
+}
 AUTRES = [("Facture d'électricité", [("Client", "EXEMPLE Salma"), ("Montant à payer", "312,40 DH"), ("Échéance", "15/01/2027")]),
           ("Menu du jour", [("Entrée", "Salade"), ("Plat", "Tajine"), ("Prix", "60 DH")]),
           ("Attestation de scolarité", [("Nom", "EXEMPLE"), ("Année", "2026-2027"), ("Filière", "Informatique")])]
@@ -78,7 +91,8 @@ def document(type_: str, valeurs: dict, gabarit="A", graine=0, note: str | None 
         d.ellipse((bx + 75, 290, bx + 185, 420), fill="#a9b6b5")
         d.pieslice((bx + 25, 430, bx + 235, 690), 180, 360, fill="#a9b6b5")
     x0 = 400 if portrait and en_ligne else 70
-    pas = (h - y0 - 60) / len(champs)
+    acte = PHRASES.get(type_)
+    pas = 125 if acte else (h - y0 - 60) / len(champs)
     for i, (cle, la, lb) in enumerate(champs):
         y, valeur, lib = y0 + i * pas, valeurs.get(cle, ""), lb if en_ligne else la
         if cle == "signature":
@@ -99,6 +113,13 @@ def document(type_: str, valeurs: dict, gabarit="A", graine=0, note: str | None 
         if valeur:
             d.text((vx, vy), valeur, font=f, fill=ENCRE)
             verite[cle] = {"valeur": valeur, "bbox": d.textbbox((vx, vy), valeur, font=f)}
+    if acte:  # une phrase, une signature et un cachet inventé, comme sur une vraie attestation
+        y = y0 + len(champs) * pas + 30
+        for i, t in enumerate(acte):
+            d.text((70, y + i * 46), t, font=police(gabarit, 32), fill=ENCRE)
+        signature(d, 800, h - 190, r)
+        d.ellipse((150, h - 320, 370, h - 100), outline="#7d3b4a", width=5)
+        d.text((260, h - 210), "SPÉCIMEN", font=police(gabarit, 30, True), fill="#7d3b4a", anchor="mm")
     if note:
         d.text((70, h - 50), note, font=police(gabarit, 26), fill=ENCRE)
     return filigrane(im), verite
@@ -166,7 +187,9 @@ def enregistrer(im, verite, type_, chemin: Path, table: dict, qualite=88):
 
 SALMA = {"nom": "EXEMPLE", "prenom": "Salma", "date_naissance": "04/09/1998", "numero": "XX000001", "numero_cnie": "XX000001",
          "date_expiration": "12/03/2031", "date_signature": "20/12/2026", "signature": "oui", "montant": "500,00 DH",
-         "reference": "TEST-2026-0042", "date_paiement": "19/12/2026", "numero_passeport": "ZZ4170352", "date_declaration": "18/12/2026"}
+         "reference": "TEST-2026-0042", "date_paiement": "19/12/2026", "numero_passeport": "ZZ4170352", "date_declaration": "18/12/2026",
+         "numero_acte": "TEST-417", "lieu_naissance": "Villetest", "adresse": "12 rue de l'Exemple, Villetest", "date_delivrance": "15/12/2026"}
+NOUR = {"prenom": "Nour", "date_naissance": "10/05/2018", "numero_acte": "TEST-902"}  # enfant de moins de 12 ans
 
 
 def demonstration():
@@ -191,6 +214,14 @@ def demonstration():
     doc("timbre", "timbre")
     doc("ancien_passeport", "passeport", numero="ZZ4170352", date_expiration="02/02/2027")
     doc("declaration_perte", "declaration_perte")
+    doc("acte_naissance", "acte_naissance")
+    doc("acte_naissance_enfant", "acte_naissance", **NOUR)
+    doc("certificat_residence", "certificat_residence")
+    doc("certificat_residence_autre_nom", "certificat_residence", nom="MODELE")
+    doc("certificat_residence_enfant", "certificat_residence", **NOUR)
+    doc("timbre_cnie", "timbre", montant="75,00 DH", reference="TEST-2026-0075")
+    doc("timbre_cnie_enfant", "timbre", montant="50,00 DH", reference="TEST-2026-0050")
+    doc("cnie_parent", "cnie", prenom="Karim", date_naissance="17/02/1985", numero="XX000002")
     enregistrer(*photo(), "photo_identite", dossier / "photo.jpg", t)
     enregistrer(*autre(0), "autre", dossier / "facture.jpg", t)
     (dossier / "verite.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -206,8 +237,9 @@ def evaluation(n: int, graine: int):
     dossier, t, r = RACINE / "ml/donnees/eval", {}, random.Random(graine)
     dossier.mkdir(parents=True, exist_ok=True)
     date = lambda a, b: f"{r.randint(1, 28):02d}/{r.randint(1, 12):02d}/{r.randint(a, b)}"  # noqa: E731
-    for g in "AB":
-        for type_ in [*MODELES, "photo_identite", "autre"]:
+    lots = [(g, [*PASSEPORT, "photo_identite", "autre"]) for g in "AB"] + [(g, [x for x in MODELES if x not in PASSEPORT]) for g in "AB"]
+    for g, types in lots:
+        for type_ in types:
             for i in range(n):
                 num = f"{r.choice('XZ')}{r.choice('XZ')}{r.randint(0, 999999):06d}"
                 v = {"nom": r.choice(NOMS), "prenom": r.choice(PRENOMS), "date_naissance": date(1950, 2007), "numero": num, "numero_cnie": num,
@@ -215,6 +247,9 @@ def evaluation(n: int, graine: int):
                      "motif": r.choice(list(MOTIFS.values())), "montant": r.choice(["500,00 DH", "500 DH", "300,00 DH"]),
                      "reference": f"TEST-{r.randint(2025, 2026)}-{r.randint(0, 9999):04d}", "date_paiement": date(2025, 2026),
                      "numero_passeport": f"ZZ{r.randint(0, 9999999):07d}", "date_declaration": date(2025, 2026)}
+                if type_ in PHRASES:
+                    v |= {"numero_acte": f"TEST-{r.randint(1, 9999)}", "lieu_naissance": r.choice(["Villetest", "Port-Essai", "Sidi Modèle"]),
+                          "adresse": f"{r.randint(1, 200)} rue de l'Exemple, {r.choice(['Villetest', 'Port-Essai'])}", "date_delivrance": date(2025, 2026)}
                 if type_ == "passeport":
                     v["numero"] = v["numero_passeport"]
                 im, verite = photo(r.random(), r.choice(["#dfe9f3", "#f4f4f2", "#cfd3d4"])) if type_ == "photo_identite" else \

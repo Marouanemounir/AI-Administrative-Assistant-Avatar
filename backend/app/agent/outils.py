@@ -42,11 +42,17 @@ class Boite:
     def _analyser_document(self) -> Document:
         id_, im, choix = self.dossier.recues.pop(0)
         d = perception.analyser(im, id_, choix)
+        f = self.dossier.fiche
+        if d.type not in f.types | {"autre", "inconnu"}:  # bien reconnu, mais utile à une autre démarche
+            d = d.model_copy(update={"type": "autre", "champs": []})
+        if d.type == "autre" and d.lisible:
+            d.message = f"Ce document ne fait pas partie des pièces {f.de}."
+        d.suggestions = list(dict.fromkeys(t if t in f.types else "autre" for t in d.suggestions))
         self.dossier.ajouter(d, image.jpeg(im))
         return d
 
     def _demander_precision(self, document_id: str, lisible: bool) -> Demande:
-        texte = "Ce document ne fait pas partie des pièces du passeport." if lisible else \
+        texte = f"Ce document ne fait pas partie des pièces {self.dossier.fiche.de}." if lisible else \
             "Cette photo est trop floue, je n'arrive pas à la lire. Pouvez-vous la reprendre ?"
         return Demande(texte=texte, expression="interrogative" if not lisible else "preoccupee", geste="expliquer", reutilisable=True,
                        cible=Cible(document_id=document_id, champ="page", bbox=(0, 0, 1, 1)))
@@ -66,13 +72,13 @@ class Boite:
         return self.dossier.brouillon()
 
     def _chercher_procedure(self, question: str, avant: str | None) -> list[Extrait]:
-        return trouver(question, avant)
+        return trouver(question, avant, demarche=self.dossier.demarche)
 
     def _chercher_par_mots(self, question: str) -> Extrait | None:
-        return chercher(question)
+        return chercher(question, self.dossier.demarche)
 
     def _dialoguer(self, passages: list[Extrait], question: str, historique: list[dict]) -> dialogue.Reponse:
-        return dialogue.demander(passages, question, self.dossier.motif, historique)
+        return dialogue.demander(passages, question, self.dossier.motif, historique, self.dossier.demarche)
 
     def _exporter_dossier(self) -> None:
         d = self.dossier

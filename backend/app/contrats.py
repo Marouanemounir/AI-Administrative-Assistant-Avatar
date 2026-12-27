@@ -60,8 +60,10 @@ class Comportement(Demande):
 
 # --- Dossier ---
 
-TypeDocument = Literal["cnie", "formulaire", "timbre", "photo_identite", "passeport", "declaration_perte", "autre", "inconnu"]  # inconnu : une personne doit dire le type
-Motif = Literal["premiere", "renouvellement", "perte"]
+TypeDocument = Literal["cnie", "formulaire", "timbre", "photo_identite", "passeport", "declaration_perte", "acte_naissance", "certificat_residence", "autre", "inconnu"]  # inconnu : une personne doit dire le type
+Demarche = Literal["passeport", "cnie"]
+# Passeport : la raison de la demande. CNIE : pour qui est la carte
+Motif = Literal["premiere", "renouvellement", "perte", "majeur", "mineur"]
 Verdict = Literal["COMPLET", "INCOMPLET", "À VÉRIFIER"]
 Origine = Literal["officielle", "projet"]
 Bbox = tuple[Proportion, Proportion, Proportion, Proportion]
@@ -134,7 +136,9 @@ class Appel(BaseModel):
 class DossierVue(BaseModel):
     id: str
     version: int
+    demarche: Demarche
     titre: str
+    nom: str  # « dossier de passeport »
     motif: Motif | None
     motifs: dict[Motif, str]
     types: dict[TypeDocument, str]  # types qu'une personne peut choisir
@@ -144,6 +148,7 @@ class DossierVue(BaseModel):
     documents: list[Document]
     controles: list[Controle]
     brouillon: dict[str, str]
+    titre_brouillon: str
     confirmations: list[str]
     valide: bool
     expire_dans_min: int
@@ -157,6 +162,10 @@ class Tour(BaseModel):
     phrases: list[Demande]
     citations: list[Citation] = []
     avertissement: str | None = None  # le LLM n'a pas répondu : la recherche locale a pris le relais
+
+
+class NouveauDossier(BaseModel):
+    demarche: Demarche = "passeport"
 
 
 class ChoixMotif(BaseModel):
@@ -176,7 +185,7 @@ class Correction(BaseModel):
 
 
 class ChoixType(BaseModel):
-    type: Literal["cnie", "formulaire", "timbre", "photo_identite", "passeport", "declaration_perte", "autre"]
+    type: Literal["cnie", "formulaire", "timbre", "photo_identite", "passeport", "declaration_perte", "acte_naissance", "certificat_residence", "autre"]
 
 
 class Validation(BaseModel):

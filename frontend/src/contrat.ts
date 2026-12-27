@@ -20,9 +20,10 @@ export interface Comportement extends Demande {
 
 // --- Dossier ---
 
-export type Motif = 'premiere' | 'renouvellement' | 'perte'
+export type Demarche = 'passeport' | 'cnie'
+export type Motif = 'premiere' | 'renouvellement' | 'perte' | 'majeur' | 'mineur'
 export type Verdict = 'COMPLET' | 'INCOMPLET' | 'À VÉRIFIER'
-export type TypeChoisi = 'cnie' | 'formulaire' | 'timbre' | 'photo_identite' | 'passeport' | 'declaration_perte' | 'autre'
+export type TypeChoisi = 'cnie' | 'formulaire' | 'timbre' | 'photo_identite' | 'passeport' | 'declaration_perte' | 'acte_naissance' | 'certificat_residence' | 'autre'
 export type TypeDocument = TypeChoisi | 'inconnu'
 export interface Champ { id: string; nom: string; libelle: string; valeur: string | null; confiance: number; bbox: Bbox | null; valeur_lue: string | null; corrige: boolean }
 export interface Document { id: string; type: TypeDocument; suggestions: TypeDocument[]; choisi: boolean; libelle: string; confiance: number; lisible: boolean; message: string | null; largeur: number; hauteur: number; image_url: string; champs: Champ[] }
@@ -33,16 +34,19 @@ export interface Appel { outil: string; etat: string; ok: boolean; ms: number }
 export interface Dossier {
   id: string
   version: number
+  demarche: Demarche
   titre: string
+  nom: string
   motif: Motif | null
-  motifs: Record<Motif, string>
-  types: Record<TypeChoisi, string>
+  motifs: Partial<Record<Motif, string>>
+  types: Partial<Record<TypeChoisi, string>>
   etape: string
   verdict: Verdict | null
   pieces: Piece[]
   documents: Document[]
   controles: Controle[]
   brouillon: Record<string, string>
+  titre_brouillon: string
   confirmations: string[]
   valide: boolean
   expire_dans_min: number

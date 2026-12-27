@@ -1,0 +1,21 @@
+# Questions posées dans un dossier de carte d'identité. Écrites avant toute mesure. attendu: null = pas dans les fiches.
+- {q: "Combien ça coûte ?", attendu: cnie.cout}
+- {q: "Quel est le prix du timbre ?", attendu: cnie.cout}
+- {q: "C'est combien pour un enfant de dix ans ?", attendu: cnie.cout}
+- {q: "Quels documents dois-je apporter ?", attendu: cnie.pieces}
+- {q: "Il me faut quels papiers pour la CIN ?", attendu: cnie.pieces}
+- {q: "Combien de temps faut-il attendre ?", attendu: cnie.delai}
+- {q: "Ma carte sera prête quand ?", attendu: cnie.delai}
+- {q: "Où est-ce que je dépose mon dossier ?", attendu: cnie.guichet}
+- {q: "Je vais à quel bureau ?", attendu: cnie.guichet}
+- {q: "Que faut-il en plus pour mon fils ?", attendu: cnie.mineur}
+- {q: "Les parents doivent-ils donner leur carte ?", attendu: cnie.mineur}
+- {q: "J'ai obtenu la nationalité marocaine, que dois-je ajouter ?", attendu: cnie.nationalite}
+- {q: "À quoi sert cette carte ?", attendu: cnie.usage}
+- {q: "J'habite en France, combien coûte la carte ?", attendu: cnie_etranger.cout}
+- {q: "Au consulat, quels documents faut-il ?", attendu: cnie_etranger.pieces}
+- {q: "Combien coûte le passeport ?", attendu: passeport.timbre}
+- {q: "Quels sont les horaires d'ouverture ?", attendu: null}
+- {q: "Puis-je payer en trois fois ?", attendu: null}
+- {q: "Combien de temps la carte est-elle valable ?", attendu: null}
+- {q: "J'ai perdu ma carte au Maroc, que faire ?", attendu: null}

@@ -5,7 +5,6 @@ import { ETATS, LISTE } from './document'
 
 const VERDICTS = { COMPLET: ['Complet', 'ok'], INCOMPLET: ['Incomplet', 'non'], 'À VÉRIFIER': ['À vérifier', 'doute'] } as const
 const SEUIL = 0.9 // même valeur que backend/app/regles
-const MOTIFS: Motif[] = ['premiere', 'renouvellement', 'perte']
 
 interface Props {
   d: Dossier
@@ -28,13 +27,13 @@ export function PanneauDossier(p: Props) {
   return (
     <>
       <header>
-        <h1>Dossier de passeport</h1>
+        <h1>{d.nom[0].toUpperCase() + d.nom.slice(1)}</h1>
         {d.verdict && <p className={`verdict ${VERDICTS[d.verdict][1]}`} role="status">{d.valide ? 'Complet et validé' : VERDICTS[d.verdict][0]}</p>}
       </header>
 
       <fieldset className="motifs" disabled={p.occupe}>
-        <legend>Votre demande</legend>
-        {MOTIFS.map((m) => (
+        <legend>{d.demarche === 'cnie' ? 'Pour qui est la carte ?' : 'Votre demande'}</legend>
+        {(Object.keys(d.motifs) as Motif[]).map((m) => (
           <label key={m}><input type="radio" name="motif" checked={d.motif === m} onChange={() => p.onMotif(m)} />{d.motifs[m]}</label>
         ))}
       </fieldset>
@@ -137,7 +136,7 @@ function Validation({ d, occupe, onValider }: { d: Dossier; occupe: boolean; onV
   useEffect(() => { document.getElementById('validation')?.scrollIntoView({ block: 'nearest' }) }, [])
   return (
     <section id="validation">
-      <h2>Formulaire prérempli</h2>
+      <h2>{d.titre_brouillon}</h2>
       <dl>{Object.entries(d.brouillon).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       {d.valide ? (
         <p className="telecharger">

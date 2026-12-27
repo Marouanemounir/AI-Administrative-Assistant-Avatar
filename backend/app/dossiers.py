@@ -7,9 +7,9 @@ from threading import Lock, RLock
 
 from PIL import Image
 
-from .contrats import Appel, Champ, Document, DossierVue, Motif
+from .contrats import Appel, Champ, Demarche, Document, DossierVue, Motif
 from .perception import CHOIX, extraire
-from .regles import Resultat, evaluer, fiche
+from .regles import Fiche, Resultat, evaluer, fiche
 
 DUREE = 3600
 MAX_DOSSIERS = 30
@@ -23,6 +23,7 @@ class Trop(Exception):
 @dataclass
 class Dossier:
     id: str = field(default_factory=lambda: uuid.uuid4().hex)
+    demarche: Demarche = "passeport"
     version: int = 1
     motif: Motif | None = None
     etape: str = "accueil"
@@ -35,6 +36,10 @@ class Dossier:
     journal: list[Appel] = field(default_factory=list)
     vu: float = field(default_factory=time.monotonic)
     verrou: RLock = field(default_factory=RLock)
+
+    @property
+    def fiche(self) -> Fiche:
+        return fiche(self.demarche)
 
     @property
     def valide(self) -> bool:
@@ -69,25 +74,26 @@ class Dossier:
         return next(((d, c) for d in self.documents for c in d.champs if c.id == id_), None)
 
     def resultat(self) -> Resultat:
-        return evaluer(fiche(), self.motif, self.documents)
+        return evaluer(self.fiche, self.motif, self.documents)
 
     def valeurs_personnelles(self) -> list[str]:
-        """Tout ce qui a été lu ou saisi et peut désigner une personne : à masquer avant un envoi à Mistral."""
+        """Tout ce qui a été lu ou saisi et peut désigner une personne : à masquer avant un envoi au LLM."""
         return [v for d in self.documents for c in d.champs if c.nom not in ("motif", "signature", "montant") for v in (c.valeur, c.valeur_lue) if v]
 
     def brouillon(self) -> dict[str, str]:
-        """Formulaire prérempli : la carte d'identité d'abord, puis les autres pièces."""
-        lus = {(d.type, c.nom): c.valeur for d in self.documents for c in d.champs if c.valeur}
-        lignes = {"Démarche": fiche().titre, "Motif": fiche().motifs.get(self.motif, ""),
-                  "Nom": lus.get(("cnie", "nom")), "Prénom": lus.get(("cnie", "prenom")), "Date de naissance": lus.get(("cnie", "date_naissance")),
-                  "Numéro de la carte d'identité": lus.get(("cnie", "numero")), "Carte valable jusqu'au": lus.get(("cnie", "date_expiration")),
-                  "Référence du timbre": lus.get(("timbre", "reference")),
-                  "Ancien passeport": lus.get(("passeport", "numero")) or lus.get(("declaration_perte", "numero_passeport"))}
+        """Formulaire prérempli avec les champs que la fiche nomme, dans son ordre."""
+        lus = {f"{d.type}.{c.nom}": c.valeur for d in self.documents if d.type in self._utiles() for c in d.champs if c.valeur}
+        lignes = {"Démarche": self.fiche.titre, "Motif": self.fiche.motifs.get(self.motif, "")}
+        lignes |= {k: next((lus[c] for c in cs if c in lus), "") for k, cs in self.fiche.brouillon.items()}
         return {k: v for k, v in lignes.items() if v}
+
+    def _utiles(self) -> set[str]:
+        """Une pièce déposée pour un autre motif (carte d'un parent, puis « personne majeure ») ne remplit rien."""
+        return {t for p in self.fiche.pieces if p.motifs is None or self.motif in p.motifs for t in p.types}
 
     def confirmations(self) -> list[str]:
         """Ce que la machine ne peut pas garantir : la personne qui valide le confirme point par point."""
-        r = list(fiche().a_confirmer)
+        r = self.fiche.confirmations(self.motif)
         n = sum(c.corrige for d in self.documents for c in d.champs)
         if n:
             r.append(f"J'ai comparé {'la valeur saisie' if n == 1 else f'les {n} valeurs saisies'} à la main avec le document.")
@@ -97,11 +103,11 @@ class Dossier:
         return r
 
     def vue(self) -> DossierVue:
-        r, f = self.resultat(), fiche()
-        return DossierVue(id=self.id, version=self.version, titre=f.titre, motif=self.motif, motifs=f.motifs, types=CHOIX, etape=self.etape, verdict=r.verdict,
+        r, f = self.resultat(), self.fiche
+        return DossierVue(id=self.id, version=self.version, demarche=f.id, titre=f.titre, nom=f.nom, motif=self.motif, motifs=f.motifs, types={k: v for k, v in CHOIX.items() if k in f.types or k == "autre"}, etape=self.etape, verdict=r.verdict,
                           pieces=r.pieces,
                           documents=[d.model_copy(update={"image_url": f"/api/dossiers/{self.id}/documents/{d.id}/image"}) for d in self.documents],
-                          controles=r.controles, brouillon=self.brouillon(),
+                          controles=r.controles, brouillon=self.brouillon(), titre_brouillon=f.titre_brouillon,
                           confirmations=self.confirmations(), valide=self.valide, expire_dans_min=round((self.vu + DUREE - time.monotonic()) / 60),
                           source=f.citation(f.titre, ""), journal=self.journal[-40:])
 
@@ -117,12 +123,12 @@ class Reserve:
         self.verrou = Lock()
         self.a_la_suppression = lambda id_: None
 
-    def creer(self) -> Dossier:
+    def creer(self, demarche: Demarche = "passeport") -> Dossier:
         self.purger()
         with self.verrou:
             if len(self.tous) >= MAX_DOSSIERS:
                 raise Trop("Trop de dossiers ouverts. Supprimez un dossier ou réessayez plus tard.")
-            d = Dossier()
+            d = Dossier(demarche=demarche)
             self.tous[d.id] = d
             return d
 

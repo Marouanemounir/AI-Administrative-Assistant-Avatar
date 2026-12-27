@@ -156,9 +156,14 @@ export function App() {
             onSupprimer={() => { void api.supprimer(id).then(oublier).catch((e: Error) => setErreur(e.message)) }} />
         ) : (
           <>
-            <header><h1>Préparer un dossier de passeport</h1></header>
+            <header><h1>Préparer un dossier administratif</h1></header>
             <p>Déposez vos documents. L’avatar les lit, vous montre ce qui manque et prépare un dossier que vous validez.</p>
-            <button className="grand" disabled={avatar === 'charge' || !!travail} onClick={() => void agir('J’arrive…', api.creer)}>Commencer</button>
+            <section className="demarches">
+              <h2>Quelle est votre démarche ?</h2>
+              {([['passeport', 'Passeport'], ['cnie', 'Carte d’identité']] as const).map(([k, t]) => (
+                <button key={k} className="grand" disabled={avatar === 'charge' || !!travail} onClick={() => void agir('J’arrive…', () => api.creer(k))}>{t}</button>
+              ))}
+            </section>
             <p className="aide">Projet étudiant : utilisez seulement des documents fictifs. Des spécimens sont fournis dans le dossier donnees/specimens.</p>
           </>
         )}

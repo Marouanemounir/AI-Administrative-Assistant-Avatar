@@ -1,0 +1,143 @@
+# Fiche écrite par l'équipe à partir de la version arabe officielle. À relire par une personne qui lit l'arabe.
+# La page officielle ne décrit ni le renouvellement, ni la perte, ni la durée de validité des pièces : rien n'est inventé ici.
+# origine « officielle » : exigence écrite sur la page source. origine « projet » : contrôle ajouté par l'équipe.
+# Les phrases sont dites par l'avatar et partent vers le service vocal : ne jamais y mettre une valeur lue.
+# Les passages de recherche sont dans donnees/connaissances/cnie.yaml.
+id: cnie
+titre: Carte nationale d'identité, demande au Maroc
+nom: dossier de carte d'identité
+de: de la carte d'identité
+demande: Dossier de demande de carte d'identité
+accueil: Bonjour ! Je vous aide à préparer votre dossier de carte d'identité.
+question_motif: Est-ce pour une personne majeure, ou pour un enfant mineur ?
+rappel_motif: "Dites-moi d'abord pour qui est la carte : une personne majeure, ou un enfant mineur ?"
+phrase_complet: Votre dossier est complet. J'ai prérempli la fiche de la demande.
+titre_brouillon: Fiche de la demande, préremplie
+source:
+  nom: Portail national Idarati, Direction générale de la sûreté nationale
+  url: https://www.idarati.ma/idarati-procedures/procedures/procedure/eb22a3f6-95fb-423f-8964-39c6bcedc13c
+  consulte_le: "2026-12-27"
+motifs:
+  majeur: Personne majeure
+  mineur: Enfant mineur
+
+consigne:
+  dossier: carte nationale d'identité marocaine
+  autres: le passeport et le permis de conduire
+  annonce: dit pour qui est la carte (« c'est pour mon fils de huit ans »)
+  jamais: Jamais pour un passeport ou un permis
+  sujet: la carte nationale d'identité
+
+pieces:
+  - id: acte_naissance
+    types: [acte_naissance]
+    libelle: Extrait d'acte de naissance
+    origine: officielle
+    phrase: Il manque l'extrait d'acte de naissance.
+  - id: certificat_residence
+    types: [certificat_residence]
+    libelle: Certificat de résidence
+    origine: officielle
+    phrase: Il manque le certificat de résidence.
+  - id: photo_identite
+    types: [photo_identite]
+    libelle: Photo d'identité
+    origine: officielle
+    phrase: Il manque votre photo d'identité.
+  - id: timbre
+    types: [timbre]
+    libelle: Timbre de 75 DH
+    origine: officielle
+    motifs: [majeur]
+    phrase: Il manque le timbre de soixante-quinze dirhams.
+  - id: timbre_enfant
+    types: [timbre]
+    libelle: Timbre de 75 DH, 50 avant 12 ans
+    origine: officielle
+    motifs: [mineur]
+    phrase: "Il manque le timbre : cinquante dirhams avant douze ans, soixante-quinze dirhams ensuite."
+  - id: carte_representant
+    types: [cnie]
+    libelle: Carte du représentant légal
+    origine: officielle
+    motifs: [mineur]
+    phrase: Il manque la copie de la carte d'identité du représentant légal.
+
+regles:
+  - id: C1
+    controle: au_moins
+    valeur: 75
+    champs: [timbre.montant]
+    motifs: [majeur]
+    origine: officielle
+    libelle: Le timbre vaut au moins 75 DH
+    phrase: Le montant du timbre est trop faible. Il faut soixante-quinze dirhams.
+  - id: C2
+    controle: tarif_enfant
+    valeur: 75
+    valeur_enfant: 50
+    avant_age: 12
+    champs: [timbre.montant, acte_naissance.date_naissance]
+    motifs: [mineur]
+    origine: officielle
+    libelle: Le timbre correspond à l'âge de l'enfant
+    phrase: Le montant du timbre est trop faible pour l'âge de l'enfant. Regardez ici.
+  - id: C3
+    controle: majeur
+    champs: [acte_naissance.date_naissance]
+    motifs: [majeur]
+    origine: projet
+    libelle: La personne est majeure
+    phrase: Cette personne est mineure. Choisissez « Enfant mineur ». Regardez la date de naissance, ici.
+  - id: C4
+    controle: mineur
+    champs: [acte_naissance.date_naissance]
+    motifs: [mineur]
+    origine: projet
+    libelle: La personne est mineure
+    phrase: Cette personne est majeure. Choisissez « Personne majeure ». Regardez la date de naissance, ici.
+  - id: C5
+    controle: identique
+    champs: [acte_naissance.nom, certificat_residence.nom]
+    origine: projet
+    libelle: Même nom sur l'acte et le certificat
+    phrase: Le nom n'est pas le même sur vos deux documents. Voici le premier.
+  - id: C6
+    controle: identique
+    champs: [acte_naissance.prenom, certificat_residence.prenom]
+    origine: projet
+    libelle: Même prénom sur l'acte et le certificat
+    phrase: Le prénom n'est pas le même sur vos deux documents. Voici le premier.
+  - id: C7
+    controle: date_passee
+    champs: [certificat_residence.date_delivrance]
+    origine: projet
+    libelle: La date du certificat de résidence est possible
+    phrase: La date du certificat de résidence est à corriger, ici.
+  - id: C8
+    controle: non_expire
+    champs: [cnie.date_expiration]
+    motifs: [mineur]
+    origine: projet
+    libelle: La carte du représentant légal est valable
+    phrase: La carte du représentant légal n'est plus valable. Regardez la date, ici.
+
+# Fiche préremplie : le premier champ lu est gardé.
+brouillon:
+  Nom: [acte_naissance.nom]
+  Prénom: [acte_naissance.prenom]
+  Date de naissance: [acte_naissance.date_naissance]
+  Lieu de naissance: [acte_naissance.lieu_naissance]
+  Numéro de l'acte de naissance: [acte_naissance.numero_acte]
+  Adresse: [certificat_residence.adresse]
+  Référence du timbre: [timbre.reference]
+  Carte du représentant légal: [cnie.numero]
+
+# Ce que le système ne sait pas contrôler : la personne qui valide doit le confirmer.
+a_confirmer:
+  - C'est une demande faite au Maroc. La page officielle ne décrit ni le renouvellement, ni la perte.
+  - La photo montre clairement le visage de la personne.
+  - L'adresse du certificat de résidence est l'adresse actuelle.
+  - Les originaux correspondent aux copies déposées.
+  - texte: La carte déposée est bien celle du représentant légal de l'enfant.
+    motifs: [mineur]

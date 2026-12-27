@@ -3,6 +3,14 @@
 # Les phrases sont dites par l'avatar et partent vers le service vocal : ne jamais y mettre une valeur lue.
 id: passeport
 titre: Passeport biométrique, personne majeure
+nom: dossier de passeport
+de: du passeport
+demande: Dossier de demande de passeport
+accueil: Bonjour ! Je vous aide à préparer votre dossier de passeport.
+question_motif: Est-ce une première demande, un renouvellement, ou une perte ?
+rappel_motif: "Dites-moi d'abord le motif : première demande, renouvellement, ou perte ?"
+phrase_complet: Votre dossier est complet. J'ai prérempli le formulaire.
+titre_brouillon: Formulaire prérempli
 source:
   nom: Portail national Idarati, ministère de l'Intérieur
   url: https://www.idarati.ma/idarati-procedures/procedures/procedure/580ffdaa-2206-4650-8cde-ec5d47888789
@@ -11,6 +19,14 @@ motifs:
   premiere: Première demande
   renouvellement: Renouvellement
   perte: Perte ou vol
+
+# Ces mots entrent dans la consigne du LLM : les changer oblige à refaire la mesure.
+consigne:
+  dossier: passeport marocain
+  autres: la carte nationale d'identité et le permis de conduire
+  annonce: annonce sa démarche de passeport (« je veux renouveler mon passeport »)
+  jamais: Jamais pour une carte ou un permis
+  sujet: le passeport
 
 pieces:
   - id: formulaire
@@ -122,6 +138,16 @@ regles:
     origine: officielle
     libelle: La déclaration indique le numéro du passeport
     phrase: Le numéro du passeport perdu doit figurer sur la déclaration, ici.
+
+# Formulaire prérempli : la carte d'identité d'abord, puis les autres pièces. Le premier champ lu est gardé.
+brouillon:
+  Nom: [cnie.nom]
+  Prénom: [cnie.prenom]
+  Date de naissance: [cnie.date_naissance]
+  Numéro de la carte d'identité: [cnie.numero]
+  Carte valable jusqu'au: [cnie.date_expiration]
+  Référence du timbre: [timbre.reference]
+  Ancien passeport: [passeport.numero, declaration_perte.numero_passeport]
 
 # Ce que le système ne sait pas contrôler : la personne qui valide doit le confirmer.
 a_confirmer:

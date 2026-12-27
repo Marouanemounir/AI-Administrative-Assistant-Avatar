@@ -6,7 +6,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, Depends, HTTPException, Response, UploadFile
 
 from . import agent, ecoute, export
-from .contrats import ChoixMotif, ChoixType, Correction, DossierVue, Question, Tour, Transcription, Validation
+from .contrats import ChoixMotif, ChoixType, Correction, DossierVue, NouveauDossier, Question, Tour, Transcription, Validation
 from .dossiers import MAX_DOCUMENTS, RESERVE, Dossier, Trop, corrigeable
 from .perception import extraire, image
 from .regles import SEUIL
@@ -26,9 +26,9 @@ DossierDep = Annotated[Dossier, Depends(dossier)]
 
 
 @routes.post("", status_code=201)
-def creer() -> Tour:
+def creer(n: NouveauDossier | None = None) -> Tour:
     try:
-        d = RESERVE.creer()
+        d = RESERVE.creer(n.demarche if n else "passeport")
     except Trop as e:
         raise HTTPException(429, str(e)) from None
     return agent.commencer(d)
@@ -47,6 +47,8 @@ def supprimer(d: DossierDep) -> None:
 
 @routes.post("/{id_}/motif")
 def choisir_motif(d: DossierDep, c: ChoixMotif) -> Tour:
+    if c.motif not in d.fiche.motifs:
+        raise HTTPException(422, "Ce choix n'existe pas pour cette démarche.")
     with d.en_main():
         if c.motif != d.motif:
             d.motif = c.motif
@@ -85,6 +87,8 @@ def voir(d: DossierDep, doc: str) -> Response:
 @routes.patch("/{id_}/documents/{doc}")
 def identifier(d: DossierDep, doc: str, c: ChoixType) -> Tour:
     """Une personne dit quel est le document : il est relu avec les champs de ce type."""
+    if c.type != "autre" and c.type not in d.fiche.types:
+        raise HTTPException(422, "Ce type de document n'est pas demandé pour cette démarche.")
     with d.en_main():
         x = next((x for x in d.documents if x.id == doc), None)
         if not x:
@@ -156,6 +160,6 @@ def exporter(d: DossierDep, format: Literal["pdf", "json"] = "pdf") -> Response:
             raise HTTPException(409, "Une personne doit valider le dossier avant l'export.")
         if format == "json":
             return Response(json.dumps(export.en_json(d), ensure_ascii=False, indent=1), media_type="application/json",
-                            headers={"Content-Disposition": 'attachment; filename="dossier-passeport.json"', "Cache-Control": "no-store"})
+                            headers={"Content-Disposition": f'attachment; filename="dossier-{d.demarche}.json"', "Cache-Control": "no-store"})
         return Response(d.pdf, media_type="application/pdf",
-                        headers={"Content-Disposition": 'attachment; filename="dossier-passeport.pdf"', "Cache-Control": "no-store"})
+                        headers={"Content-Disposition": f'attachment; filename="dossier-{d.demarche}.pdf"', "Cache-Control": "no-store"})

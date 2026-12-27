@@ -64,6 +64,7 @@ button { padding: 0 1rem; font-weight: 650; cursor: pointer; color: var(--encre)
 button:hover:not(:disabled) { background: #edf3f2; }
 button:disabled, .inactif { opacity: .55; cursor: default; }
 button.grand, .depot { width: 100%; min-height: 3.1rem; padding: 0 1.2rem; font-size: 1.08rem; font-weight: 700; color: var(--encre); background: var(--surligneur); border: 0; }
+button.grand + button.grand { margin-top: .7rem; }
 button.grand:hover:not(:disabled), .depot:not(.inactif):hover { background: #ffe26a; }
 .depot { margin: .9rem 0 .5rem; display: grid; place-items: center; cursor: pointer; position: relative; }
 .depot input { position: absolute; inset: 0; height: 100%; opacity: 0; cursor: inherit; }

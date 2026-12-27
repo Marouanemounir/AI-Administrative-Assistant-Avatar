@@ -45,9 +45,8 @@ def _suite(ev: dict) -> str:
 # --- États ---
 
 def accueil(e: Etat) -> Command[Literal["collecte"]]:
-    return Command(goto="collecte", update={"phrases": _dire(
-        e, _phrase("Bonjour ! Je vous aide à préparer votre dossier de passeport.", "souriante", "saluer"),
-        _phrase("Est-ce une première demande, un renouvellement, ou une perte ?", "interrogative"))})
+    f = RESERVE.tous[e["dossier_id"]].fiche
+    return Command(goto="collecte", update={"phrases": _dire(e, _phrase(f.accueil, "souriante", "saluer"), _phrase(f.question_motif, "interrogative"))})
 
 
 def collecte(e: Etat) -> Command[Literal["analyse", "reponse", "verification"]]:
@@ -93,8 +92,7 @@ def verification(e: Etat) -> Command[Literal["collecte", "preparation", "precisi
     r = b.appeler("verifier_dossier")
     b.dossier.etape = "collecte"
     if r.verdict is None:
-        return Command(goto="collecte", update={"phrases": _dire(e, _phrase(
-            "Dites-moi d'abord le motif : première demande, renouvellement, ou perte ?", "interrogative"))})
+        return Command(goto="collecte", update={"phrases": _dire(e, _phrase(b.dossier.fiche.rappel_motif, "interrogative"))})
     if r.verdict == "COMPLET":
         return Command(goto="preparation")
     vide = not any(p.document_id for p in r.pieces)
@@ -115,7 +113,7 @@ def preparation(e: Etat) -> Command[Literal["validation_humaine"]]:
     b = _outils(e, "preparation")
     b.appeler("preremplir_formulaire")
     return Command(goto="validation_humaine", update={"phrases": _dire(
-        e, _phrase("Votre dossier est complet. J'ai prérempli le formulaire.", "souriante"),
+        e, _phrase(b.dossier.fiche.phrase_complet, "souriante"),
         _phrase("Relisez-le, puis validez-le vous-même. Rien ne part sans votre accord."))})
 
 
@@ -139,7 +137,7 @@ INCONNU = "Je ne sais pas. Les fiches officielles que je consulte n'en parlent p
 def reponse(e: Etat) -> Command[Literal["collecte", "validation_humaine", "verification"]]:
     b, q = _outils(e, "reponse"), e["evenement"]["texte"]
     retour = "validation_humaine" if b.dossier.etape == "validation" else "collecte"
-    but, motif = intentions.comprendre(q)
+    but, motif = intentions.comprendre(q, b.dossier.demarche)
     if but == "motif":
         b.dossier.motif = motif
         b.dossier.change()
@@ -162,7 +160,7 @@ def reponse(e: Etat) -> Command[Literal["collecte", "validation_humaine", "verif
                     f"Dialogue : {panne}. Réponse prise dans la fiche.")
     if r.intention == "statut":
         return Command(goto="verification")
-    if r.intention == "motif" and r.motif and not autre_demarche(q):
+    if r.intention == "motif" and r.motif and not autre_demarche(q, b.dossier.demarche):
         if b.dossier.motif in (None, r.motif):
             if b.dossier.motif is None:
                 b.dossier.motif = r.motif
@@ -171,7 +169,7 @@ def reponse(e: Etat) -> Command[Literal["collecte", "validation_humaine", "verif
         # Changer de motif annule la validation : une interprétation du LLM ne suffit pas
         return dire(_phrase("Pour changer de motif, choisissez-le dans la liste, à côté.", "interrogative"))
     if r.intention == "politesse":
-        return dire(_phrase("Je suis là pour votre dossier de passeport. Que voulez-vous savoir ?", "souriante"))
+        return dire(_phrase(f"Je suis là pour votre {b.dossier.fiche.nom}. Que voulez-vous savoir ?", "souriante"))
     controle = dialogue.controler(passages, r, q)
     if controle is None:
         return dire(_phrase(INCONNU, "preoccupee"))

@@ -16,6 +16,8 @@ BON = {
     "timbre": {"montant": "500,00 DH", "reference": "T1", "date_paiement": "19/12/2026"}, "photo_identite": {},
     "passeport": {"nom": "EXEMPLE", "prenom": "Salma", "numero": "ZZ0000001", "date_expiration": "02/02/2027"},
     "declaration_perte": {"nom": "EXEMPLE", "prenom": "Salma", "numero_passeport": "ZZ0000001", "date_declaration": "18/12/2026"},
+    "acte_naissance": {"nom": "EXEMPLE", "prenom": "Salma", "date_naissance": "04/09/1998", "lieu_naissance": "Villetest", "numero_acte": "T-1"},
+    "certificat_residence": {"nom": "Exemple", "prenom": "SALMA", "adresse": "12 rue X", "date_delivrance": "15/12/2026"},
 }
 
 
@@ -53,7 +55,7 @@ def test_dossiers_complets():
 @pytest.mark.parametrize("motif", ["premiere", "renouvellement", "perte"])
 def test_jamais_complet_s_il_manque_une_piece(motif):
     texte = fiche().motifs[motif]
-    types = list(BON)
+    types = sorted(fiche().types)
     for choix in product([0, 1], repeat=len(types)):
         presents = {t for t, c in zip(types, choix) if c}
         r = evaluer(fiche(), motif, docs(*presents, formulaire__motif=texte))

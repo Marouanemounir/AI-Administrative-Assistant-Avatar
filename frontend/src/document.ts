@@ -19,7 +19,7 @@ export function dessinerListe(d: Dossier | null): HTMLCanvasElement {
   g.fillText('Pièces du dossier', PAGE.l * 0.05, 104)
   g.fillStyle = '#4b6367'
   police(34)
-  g.fillText(d?.motif ? `Passeport, ${d.motifs[d.motif].toLowerCase()}` : 'Passeport, personne majeure', PAGE.l * 0.05, 158)
+  g.fillText(d?.motif ? `${d.demarche === 'cnie' ? 'Carte d’identité' : 'Passeport'}, ${d.motifs[d.motif]?.toLowerCase()}` : d?.titre ?? 'Passeport ou carte d’identité', PAGE.l * 0.05, 158)
   for (const p of d?.pieces ?? []) {
     const [x, y, X, Y] = [p.bbox[0] * PAGE.l, p.bbox[1] * PAGE.h, p.bbox[2] * PAGE.l, p.bbox[3] * PAGE.h]
     g.strokeStyle = '#9fb3b3'

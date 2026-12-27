@@ -1,4 +1,4 @@
-import type { Comportement, Demande, Dossier, Motif, Tour, Transcription, TypeChoisi } from './contrat'
+import type { Comportement, Demande, Demarche, Dossier, Motif, Tour, Transcription, TypeChoisi } from './contrat'
 
 export class ErreurApi extends Error {
   constructor(message: string, readonly code: number) { super(message) }
@@ -23,7 +23,7 @@ const json = async <T,>(p: Promise<Response>): Promise<T> => (await p).json()
 
 export const api = {
   parler: (d: Demande, signal: AbortSignal) => json<Comportement>(appeler('/api/parler', corps('POST', d, signal))),
-  creer: () => json<Tour>(appeler('/api/dossiers', { method: 'POST' })),
+  creer: (demarche: Demarche) => json<Tour>(appeler('/api/dossiers', corps('POST', { demarche }))),
   lire: (id: string) => json<Dossier>(appeler(`/api/dossiers/${id}`)),
   supprimer: (id: string) => appeler(`/api/dossiers/${id}`, { method: 'DELETE' }),
   motif: (id: string, motif: Motif) => json<Tour>(appeler(`/api/dossiers/${id}/motif`, corps('POST', { motif }))),

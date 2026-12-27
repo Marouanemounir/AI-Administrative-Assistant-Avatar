@@ -3,12 +3,12 @@ from ..contrats import Document
 from . import champs as champs_modele, classer, extraire, image, modele, ocr
 
 LIBELLES = {"cnie": "Carte d'identité", "formulaire": "Formulaire", "timbre": "Timbre électronique", "photo_identite": "Photo d'identité",
-            "passeport": "Ancien passeport", "declaration_perte": "Déclaration de perte ou de vol", "autre": "Document non reconnu",
+            "passeport": "Ancien passeport", "declaration_perte": "Déclaration de perte ou de vol",
+            "acte_naissance": "Extrait d'acte de naissance", "certificat_residence": "Certificat de résidence", "autre": "Document non reconnu",
             "inconnu": "Document à identifier"}
 CHOIX = {k: v for k, v in LIBELLES.items() if k not in ("autre", "inconnu")} | {"autre": "Autre document"}
-# Types que le modèle connaît, mais que la démarche passeport ne demande pas
-HORS_DEMARCHE = {"permis": "Permis de conduire", "acte_naissance": "Acte de naissance", "certificat_medical": "Certificat médical",
-                 "certificat_residence": "Certificat de résidence"}
+# Types que le modèle connaît, mais qu'aucune démarche ne demande
+HORS_DEMARCHE = {"permis": "Permis de conduire", "certificat_medical": "Certificat médical"}
 
 
 def analyser(im: image.Image, id_: str, choix: str | None = None) -> Document:
@@ -38,6 +38,5 @@ def analyser(im: image.Image, id_: str, choix: str | None = None) -> Document:
             confiance *= .5 + .5 * sum(c.valeur is not None for c in champs) / len(champs)
         if confiance < classer.SEUIL_TYPE:
             type_, libelle, champs = "autre", LIBELLES["autre"], []
-    message = "Ce document ne fait pas partie des pièces du passeport." if type_ == "autre" else None
-    return Document(**base, type=type_, libelle=CHOIX["autre"] if choix == "autre" else libelle, confiance=round(confiance, 3), message=message,
+    return Document(**base, type=type_, libelle=CHOIX["autre"] if choix == "autre" else libelle, confiance=round(confiance, 3),
                     champs=champs, choisi=choix is not None)

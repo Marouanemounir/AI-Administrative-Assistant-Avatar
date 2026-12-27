@@ -11,7 +11,7 @@ from pydantic import BaseModel, ValidationError, field_validator
 
 from .. import budget
 from ..connaissances import Extrait, autre_demarche, mots
-from ..contrats import Motif
+from ..contrats import Demarche, Motif
 from ..regles import fiche
 from ..texte import simple
 from ..voix import motif_panne, reglages, sans_balises
@@ -27,16 +27,16 @@ LONGUEUR_MAX = 380
 MEMOIRE = 3  # échanges gardés, pour comprendre « et pour une perte ? »
 APPUI = .5  # part des mots de la réponse qui doit venir des passages cités ou de la question
 
-CONSIGNE = """Tu es l'avatar d'accueil qui aide à préparer un dossier de passeport marocain. Tu sais aussi renseigner sur la carte nationale d'identité et le permis de conduire. Tu réponds en français simple, en une à trois phrases courtes, à voix haute.
+CONSIGNE = """Tu es l'avatar d'accueil qui aide à préparer un dossier de {dossier}. Tu sais aussi renseigner sur {autres}. Tu réponds en français simple, en une à trois phrases courtes, à voix haute.
 
 Choisis d'abord l'intention du dernier message :
-- "motif" : la personne annonce sa démarche de passeport (« je veux renouveler mon passeport »), sans poser de question. Remplis alors "motif", sinon écris "aucun". Jamais pour une carte ou un permis : c'est une "question".
+- "motif" : la personne {annonce}, sans poser de question. Remplis alors "motif", sinon écris "aucun". {jamais} : c'est une "question".
 - "statut" : elle demande où en est son propre dossier, ce qui y manque, ou s'il est complet.
 - "politesse" : bonjour, merci, au revoir.
 - "question" : tout le reste, même hors sujet.
 
 Pour une question, mets dans "passages" les identifiants des PASSAGES qui contiennent la réponse, deux au plus, puis écris "reponse" seulement avec ces passages.
-Sans autre précision, la question porte sur le passeport. Le passage doit parler de la même démarche et du même cas que la question : ne réponds jamais avec le prix, le délai ou les pièces d'une autre démarche. Si la personne vit hors du Maroc, choisis le passage « à l'étranger » quand il existe.
+Sans autre précision, la question porte sur {sujet}. Le passage doit parler de la même démarche et du même cas que la question : ne réponds jamais avec le prix, le délai ou les pièces d'une autre démarche. Si la personne vit hors du Maroc, choisis le passage « à l'étranger » quand il existe.
 Si les PASSAGES ne contiennent pas exactement l'information demandée, laisse "passages" et "reponse" vides. N'utilise jamais tes propres connaissances et ne devine pas : une information proche n'est pas une réponse.
 La "reponse" est une vraie phrase, jamais un identifiant. Écris les nombres en lettres, comme dans les passages. Pas de liste, pas de mise en forme.
 Ne dis jamais qu'un dossier est complet, accepté ou valable : un autre programme en décide.
@@ -47,6 +47,10 @@ cent cents mille million demi moitie double gratuit gratuite""".split())
 # Ces mots changent le droit ou l'obligation : ils doivent être écrits dans la fiche
 FORTS = set("""seul seule seuls seules seulement uniquement exclusivement jamais toujours aucun aucune non pas ni sans interdit interdite impossible
 obligatoire obligatoirement obligation refuse refusee accepte acceptee accorde accordee autorise autorisee possible oui""".split())
+
+
+# Mots d'une adresse qui ne désignent personne : les masquer rendrait la question illisible
+COURANTS = set("rue avenue boulevard quartier immeuble appartement des les aux sur".split())
 
 
 class Indisponible(Exception):
@@ -73,19 +77,19 @@ def masquer(texte: str, valeurs: list[str] = ()) -> str:
     """Retire ce qui ressemble à une donnée personnelle, et toute valeur déjà lue dans le dossier."""
     texte = re.sub(r"\S+@\S+", "[masqué]", texte)
     texte = re.sub(r"\b[A-Za-z]{0,4}\d(?:[\s./-]?\d){3,}\w*", "[masqué]", texte)
-    for m in sorted({m for v in valeurs for m in re.findall(r"\w{3,}", v)}, key=len, reverse=True):
+    for m in sorted({m for v in valeurs for m in re.findall(r"\w{3,}", v) if simple(m) not in COURANTS}, key=len, reverse=True):
         texte = re.sub(rf"\b{re.escape(m)}\b", "[masqué]", texte, flags=re.I)
     return texte
 
 
-def _schema(passages: list[Extrait], question: str) -> dict:
-    # Une carte ou un permis n'est pas un motif de passeport : ce choix n'existe alors pas
-    intentions = ["question", "statut", "politesse"] + ([] if autre_demarche(question) else ["motif"])
+def _schema(passages: list[Extrait], question: str, demarche: Demarche) -> dict:
+    # Une autre démarche n'est pas un motif de ce dossier : ce choix n'existe alors pas
+    intentions = ["question", "statut", "politesse"] + ([] if autre_demarche(question, demarche) else ["motif"])
     return {"type": "json_schema", "json_schema": {"name": "reponse", "strict": True, "schema": {
         "type": "object", "additionalProperties": False, "required": ["intention", "motif", "passages", "reponse"],
         "properties": {
             "intention": {"type": "string", "enum": intentions},
-            "motif": {"type": "string", "enum": [*fiche().motifs, "aucun"]},
+            "motif": {"type": "string", "enum": [*fiche(demarche).motifs, "aucun"]},
             "passages": {"type": "array", "items": {"type": "string", "enum": [p.id for p in passages]}},
             "reponse": {"type": "string"}}}}}
 
@@ -95,19 +99,19 @@ def service(r: dict[str, str]) -> str:
     return "mistral" if r.get("LLM_REDACTION", "").lower() == "mistral" else "groq"
 
 
-def demander(passages: list[Extrait], question: str, motif: Motif | None, historique: list[dict]) -> Reponse:
+def demander(passages: list[Extrait], question: str, motif: Motif | None, historique: list[dict], demarche: Demarche = "passeport") -> Reponse:
     """Un seul appel. La question et l'historique arrivent déjà masqués."""
-    r = reglages()
+    r, f = reglages(), fiche(demarche)
     nom = service(r)
     cle = r.get(f"{nom.upper()}_API_KEY")
     if not cle:
         raise Indisponible(f"aucune clé {nom.capitalize()} dans .env")
     lus = "\n".join(f"[{p.id}] {p.demarche}, {p.titre} : {p.texte}" for p in passages)
-    messages = [{"role": "system", "content": f"{CONSIGNE}\n\nMotif choisi : {fiche().motifs.get(motif, 'pas encore choisi')}\n\nPASSAGES\n{lus}"}]
+    messages = [{"role": "system", "content": f"{CONSIGNE.format(**f.consigne.model_dump())}\n\nMotif choisi : {f.motifs.get(motif, 'pas encore choisi')}\n\nPASSAGES\n{lus}"}]
     for h in historique[-MEMOIRE:]:
         messages += [{"role": "user", "content": h["question"]}, {"role": "assistant", "content": h["reponse"]}]
     messages.append({"role": "user", "content": question})
-    corps = {"model": MODELES[nom], "messages": messages, "response_format": _schema(passages, question), "temperature": 0, **REGLAGES[nom]}
+    corps = {"model": MODELES[nom], "messages": messages, "response_format": _schema(passages, question, demarche), "temperature": 0, **REGLAGES[nom]}
     try:
         d = (_mistral if nom == "mistral" else _envoyer)(URLS[nom], cle, corps, r)
         return Reponse.model_validate_json(d["choices"][0]["message"]["content"])
