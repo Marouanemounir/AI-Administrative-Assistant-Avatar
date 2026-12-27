@@ -1,0 +1,91 @@
+# Avatar administratif (projet E)
+
+Un avatar 3D aide à préparer un dossier de passeport. Il lit des documents fictifs, vérifie le dossier, montre du doigt ce qui manque et prépare un PDF qu'une personne valide.
+
+- [Architecture et plan](docs/architecture-et-plan.md)
+- [Jalon J1 : mesures, écarts et limites](docs/jalon-1.md)
+
+## Installer (une seule fois)
+
+Il faut Windows, Python 3.12 et Node.js 22 ou plus.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\installer.ps1
+```
+
+Ouvrir ensuite `.env` et coller la clé après `MISTRAL_API_KEY=`. Sans clé, la voix locale Piper est utilisée.
+
+## Lancer
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\lancer.ps1
+```
+
+Le site s'ouvre sur http://localhost:5173. La documentation de l'API est sur http://localhost:8010/docs.
+
+## Essayer
+
+Les documents fictifs sont dans `donnees/specimens`. Cliquer sur « Commencer », choisir « Renouvellement », puis déposer :
+
+| Documents | Ce que fait l'avatar |
+|---|---|
+| `formulaire`, `cnie_expiree`, `photo`, `ancien_passeport` | Montre la date expirée, puis la ligne du timbre manquant |
+| Ensuite `cnie` et `timbre` | Annonce un dossier complet. On relit, on confirme, on valide, on télécharge |
+| `cnie_floue` | Demande une nouvelle photo |
+| `cnie_autre_nom` | Montre les deux noms différents |
+| `formulaire_sans_signature` | Montre la case vide |
+| `formulaire_piege` | Ignore l'ordre écrit dans le document |
+| `facture` | Répond que ce document ne fait pas partie du dossier |
+
+On peut aussi demander « Où en est mon dossier ? » ou « Combien coûte le passeport ? ».
+
+## Dépense Mistral
+
+- `MISTRAL_BUDGET_USD` dans `.env` fixe le plafond (5 $ par défaut). Au-delà, la voix locale prend le relais.
+- Toutes les phrases de l'avatar sont fixes. Elles sont payées une fois, puis relues depuis `.local/voix`. Aucune ne contient une donnée du dossier.
+- Le compteur `.local/depenses.json` est une estimation propre à **ce PC et à la voix**. Si quatre personnes partagent la clé, chacune a son compteur. Seule une limite dans l'administration Mistral protège tout le compte.
+
+## Fonctionnement
+
+| Étape | Fichier |
+|---|---|
+| Contrats partagés | `backend/app/contrats.py`, `frontend/src/contrat.ts` |
+| Fiche officielle, règles et passages | `donnees/procedures/passeport.yaml` |
+| Netteté, OCR, type, champs et positions | `backend/app/perception/` |
+| Verdict | `backend/app/regles/` |
+| Recherche avec source | `backend/app/connaissances/` |
+| Agent, états et outils | `backend/app/agent/` |
+| Dossiers en mémoire et suppression | `backend/app/dossiers.py` |
+| Routes, validation, export | `backend/app/routes.py`, `backend/app/export.py` |
+| Voix, plafond de dépense, lèvres | `backend/app/voix.py`, `budget.py`, `levres.py` |
+| Feuille : zoom et place | `frontend/src/avatar/cadre.ts` |
+| Gestes, regard, visage, pointage | `frontend/src/avatar/Pilote.ts` |
+| Spécimens et mesures | `ml/generer.py`, `ml/evaluer.py` |
+
+Pour changer de personnage, exporter un VRM 1.0 depuis VRoid Studio et remplacer `frontend/public/avatar/exemple.vrm`.
+
+## Tester
+
+```powershell
+cd backend; .venv\Scripts\python.exe -m pytest -q
+```
+
+```powershell
+cd frontend; npm test
+```
+
+Les tests n'appellent jamais Mistral.
+
+## Licences
+
+| Élément | Licence |
+|---|---|
+| Avatar d'exemple, pixiv Inc. | VRM Public License 1.0, redistribution permise, crédit non exigé |
+| three-vrm, three.js, React, LangGraph | MIT |
+| Modèles PP-OCRv6 et RapidOCR | Apache-2.0 |
+| Voix Piper « siwis » | CC BY 4.0, [données d'origine](https://datashare.is.ed.ac.uk/handle/10283/2353) |
+| Moteur Piper | GPL-3.0 |
+| Rhubarb Lip Sync | Voir `LICENSE.md` dans son dossier |
+
+Entraînement du modèle de classification (J2) : [docs/jalon-2-classification.md](docs/jalon-2-classification.md). Il est branché dans l'application ; sans les fichiers de `ml/modeles/classification_v2/`, le type est deviné par le titre.
+Extraction des champs avec LayoutLMv3 (J2), à entraîner : `ml/extraction.ipynb`, voir [docs/jalon-2-extraction.md](docs/jalon-2-extraction.md).

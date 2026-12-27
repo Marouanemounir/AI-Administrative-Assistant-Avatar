@@ -1,0 +1,441 @@
+fichier,classe,jeu,gabarit,document,nom,police,niveau,y,predit,confiance
+test/acte_naissance/g8_00_n0.jpg,acte_naissance,test,8,acte_naissance-8-0,FACTICE,trebuc,0,0,acte_naissance,0.93237793
+test/acte_naissance/g8_00_n1.jpg,acte_naissance,test,8,acte_naissance-8-0,FACTICE,trebuc,1,0,acte_naissance,0.9372713
+test/acte_naissance/g8_00_n2.jpg,acte_naissance,test,8,acte_naissance-8-0,FACTICE,trebuc,2,0,acte_naissance,0.9888958
+test/acte_naissance/g8_00_n3.jpg,acte_naissance,test,8,acte_naissance-8-0,FACTICE,trebuc,3,0,acte_naissance,0.99999213
+test/acte_naissance/g8_01_n0.jpg,acte_naissance,test,8,acte_naissance-8-1,ECHANTILLON,trebuc,0,0,acte_naissance,0.7313349
+test/acte_naissance/g8_01_n1.jpg,acte_naissance,test,8,acte_naissance-8-1,ECHANTILLON,trebuc,1,0,acte_naissance,0.9806881
+test/acte_naissance/g8_01_n2.jpg,acte_naissance,test,8,acte_naissance-8-1,ECHANTILLON,trebuc,2,0,acte_naissance,0.9955687
+test/acte_naissance/g8_01_n3.jpg,acte_naissance,test,8,acte_naissance-8-1,ECHANTILLON,trebuc,3,0,acte_naissance,0.97467744
+test/acte_naissance/g8_02_n0.jpg,acte_naissance,test,8,acte_naissance-8-2,EL MAQUETTE,trebuc,0,0,acte_naissance,0.8828564
+test/acte_naissance/g8_02_n1.jpg,acte_naissance,test,8,acte_naissance-8-2,EL MAQUETTE,trebuc,1,0,acte_naissance,0.54426163
+test/acte_naissance/g8_02_n2.jpg,acte_naissance,test,8,acte_naissance-8-2,EL MAQUETTE,trebuc,2,0,acte_naissance,0.9981737
+test/acte_naissance/g8_02_n3.jpg,acte_naissance,test,8,acte_naissance-8-2,EL MAQUETTE,trebuc,3,0,acte_naissance,0.99998176
+test/acte_naissance/g8_03_n0.jpg,acte_naissance,test,8,acte_naissance-8-3,FACTICE,trebuc,0,0,acte_naissance,0.9821836
+test/acte_naissance/g8_03_n1.jpg,acte_naissance,test,8,acte_naissance-8-3,FACTICE,trebuc,1,0,acte_naissance,0.9823146
+test/acte_naissance/g8_03_n2.jpg,acte_naissance,test,8,acte_naissance-8-3,FACTICE,trebuc,2,0,acte_naissance,0.99999845
+test/acte_naissance/g8_03_n3.jpg,acte_naissance,test,8,acte_naissance-8-3,FACTICE,trebuc,3,0,acte_naissance,0.99975866
+test/acte_naissance/g8_04_n0.jpg,acte_naissance,test,8,acte_naissance-8-4,FACTICE,trebuc,0,0,acte_naissance,0.961214
+test/acte_naissance/g8_04_n1.jpg,acte_naissance,test,8,acte_naissance-8-4,FACTICE,trebuc,1,0,acte_naissance,0.99917406
+test/acte_naissance/g8_04_n2.jpg,acte_naissance,test,8,acte_naissance-8-4,FACTICE,trebuc,2,0,acte_naissance,0.99997795
+test/acte_naissance/g8_04_n3.jpg,acte_naissance,test,8,acte_naissance-8-4,FACTICE,trebuc,3,0,acte_naissance,0.9659819
+test/acte_naissance/g9_00_n0.jpg,acte_naissance,test,9,acte_naissance-9-0,EL MAQUETTE,cour,0,0,declaration_perte,0.8480928
+test/acte_naissance/g9_00_n1.jpg,acte_naissance,test,9,acte_naissance-9-0,EL MAQUETTE,cour,1,0,declaration_perte,0.99188375
+test/acte_naissance/g9_00_n2.jpg,acte_naissance,test,9,acte_naissance-9-0,EL MAQUETTE,cour,2,0,declaration_perte,0.9999701
+test/acte_naissance/g9_00_n3.jpg,acte_naissance,test,9,acte_naissance-9-0,EL MAQUETTE,cour,3,0,declaration_perte,0.99998164
+test/acte_naissance/g9_01_n0.jpg,acte_naissance,test,9,acte_naissance-9-1,FACTICE,cour,0,0,declaration_perte,0.7858181
+test/acte_naissance/g9_01_n1.jpg,acte_naissance,test,9,acte_naissance-9-1,FACTICE,cour,1,0,declaration_perte,0.9586384
+test/acte_naissance/g9_01_n2.jpg,acte_naissance,test,9,acte_naissance-9-1,FACTICE,cour,2,0,acte_naissance,0.9837288
+test/acte_naissance/g9_01_n3.jpg,acte_naissance,test,9,acte_naissance-9-1,FACTICE,cour,3,0,acte_naissance,0.9004936
+test/acte_naissance/g9_02_n0.jpg,acte_naissance,test,9,acte_naissance-9-2,ECHANTILLON,cour,0,0,declaration_perte,0.7268607
+test/acte_naissance/g9_02_n1.jpg,acte_naissance,test,9,acte_naissance-9-2,ECHANTILLON,cour,1,0,declaration_perte,0.9746422
+test/acte_naissance/g9_02_n2.jpg,acte_naissance,test,9,acte_naissance-9-2,ECHANTILLON,cour,2,0,declaration_perte,0.9988355
+test/acte_naissance/g9_02_n3.jpg,acte_naissance,test,9,acte_naissance-9-2,ECHANTILLON,cour,3,0,declaration_perte,0.9993962
+test/acte_naissance/g9_03_n0.jpg,acte_naissance,test,9,acte_naissance-9-3,FACTICE,cour,0,0,declaration_perte,0.9482409
+test/acte_naissance/g9_03_n1.jpg,acte_naissance,test,9,acte_naissance-9-3,FACTICE,cour,1,0,declaration_perte,0.99870217
+test/acte_naissance/g9_03_n2.jpg,acte_naissance,test,9,acte_naissance-9-3,FACTICE,cour,2,0,declaration_perte,0.99996626
+test/acte_naissance/g9_03_n3.jpg,acte_naissance,test,9,acte_naissance-9-3,FACTICE,cour,3,0,declaration_perte,0.75750226
+test/acte_naissance/g9_04_n0.jpg,acte_naissance,test,9,acte_naissance-9-4,ECHANTILLON,cour,0,0,declaration_perte,0.8371913
+test/acte_naissance/g9_04_n1.jpg,acte_naissance,test,9,acte_naissance-9-4,ECHANTILLON,cour,1,0,declaration_perte,0.88629824
+test/acte_naissance/g9_04_n2.jpg,acte_naissance,test,9,acte_naissance-9-4,ECHANTILLON,cour,2,0,declaration_perte,0.9963833
+test/acte_naissance/g9_04_n3.jpg,acte_naissance,test,9,acte_naissance-9-4,ECHANTILLON,cour,3,0,acte_naissance,0.87466604
+test/autre/g8_00_n0.jpg,autre,test,8,autre-8-0,ECHANTILLON,trebuc,0,1,autre,0.99999964
+test/autre/g8_00_n1.jpg,autre,test,8,autre-8-0,ECHANTILLON,trebuc,1,1,autre,0.9999982
+test/autre/g8_00_n2.jpg,autre,test,8,autre-8-0,ECHANTILLON,trebuc,2,1,autre,0.9998227
+test/autre/g8_00_n3.jpg,autre,test,8,autre-8-0,ECHANTILLON,trebuc,3,1,autre,0.9999589
+test/autre/g8_01_n0.jpg,autre,test,8,autre-8-1,EL MAQUETTE,trebuc,0,1,autre,0.99999964
+test/autre/g8_01_n1.jpg,autre,test,8,autre-8-1,EL MAQUETTE,trebuc,1,1,autre,0.9999989
+test/autre/g8_01_n2.jpg,autre,test,8,autre-8-1,EL MAQUETTE,trebuc,2,1,autre,0.999757
+test/autre/g8_01_n3.jpg,autre,test,8,autre-8-1,EL MAQUETTE,trebuc,3,1,autre,0.99999976
+test/autre/g8_02_n0.jpg,autre,test,8,autre-8-2,FACTICE,trebuc,0,1,autre,0.99999964
+test/autre/g8_02_n1.jpg,autre,test,8,autre-8-2,FACTICE,trebuc,1,1,autre,0.9999999
+test/autre/g8_02_n2.jpg,autre,test,8,autre-8-2,FACTICE,trebuc,2,1,autre,0.9999993
+test/autre/g8_02_n3.jpg,autre,test,8,autre-8-2,FACTICE,trebuc,3,1,autre,0.9999956
+test/autre/g8_03_n0.jpg,autre,test,8,autre-8-3,EL MAQUETTE,trebuc,0,1,autre,0.99999976
+test/autre/g8_03_n1.jpg,autre,test,8,autre-8-3,EL MAQUETTE,trebuc,1,1,autre,0.9999951
+test/autre/g8_03_n2.jpg,autre,test,8,autre-8-3,EL MAQUETTE,trebuc,2,1,autre,0.99999976
+test/autre/g8_03_n3.jpg,autre,test,8,autre-8-3,EL MAQUETTE,trebuc,3,1,autre,0.99999976
+test/autre/g8_04_n0.jpg,autre,test,8,autre-8-4,EL MAQUETTE,trebuc,0,1,autre,0.99999964
+test/autre/g8_04_n1.jpg,autre,test,8,autre-8-4,EL MAQUETTE,trebuc,1,1,autre,0.9997427
+test/autre/g8_04_n2.jpg,autre,test,8,autre-8-4,EL MAQUETTE,trebuc,2,1,autre,1.0
+test/autre/g8_04_n3.jpg,autre,test,8,autre-8-4,EL MAQUETTE,trebuc,3,1,autre,0.9999924
+test/autre/g9_00_n0.jpg,autre,test,9,autre-9-0,FACTICE,cour,0,1,autre,0.9999995
+test/autre/g9_00_n1.jpg,autre,test,9,autre-9-0,FACTICE,cour,1,1,autre,1.0
+test/autre/g9_00_n2.jpg,autre,test,9,autre-9-0,FACTICE,cour,2,1,autre,0.9999999
+test/autre/g9_00_n3.jpg,autre,test,9,autre-9-0,FACTICE,cour,3,1,autre,1.0
+test/autre/g9_01_n0.jpg,autre,test,9,autre-9-1,EL MAQUETTE,cour,0,1,autre,0.9999975
+test/autre/g9_01_n1.jpg,autre,test,9,autre-9-1,EL MAQUETTE,cour,1,1,autre,0.9999993
+test/autre/g9_01_n2.jpg,autre,test,9,autre-9-1,EL MAQUETTE,cour,2,1,autre,0.99999905
+test/autre/g9_01_n3.jpg,autre,test,9,autre-9-1,EL MAQUETTE,cour,3,1,autre,0.9999993
+test/autre/g9_02_n0.jpg,autre,test,9,autre-9-2,EL MAQUETTE,cour,0,1,autre,0.99997497
+test/autre/g9_02_n1.jpg,autre,test,9,autre-9-2,EL MAQUETTE,cour,1,1,autre,0.9999993
+test/autre/g9_02_n2.jpg,autre,test,9,autre-9-2,EL MAQUETTE,cour,2,1,autre,0.99999833
+test/autre/g9_02_n3.jpg,autre,test,9,autre-9-2,EL MAQUETTE,cour,3,1,autre,0.9999981
+test/autre/g9_03_n0.jpg,autre,test,9,autre-9-3,FACTICE,cour,0,1,autre,0.999987
+test/autre/g9_03_n1.jpg,autre,test,9,autre-9-3,FACTICE,cour,1,1,autre,0.9999789
+test/autre/g9_03_n2.jpg,autre,test,9,autre-9-3,FACTICE,cour,2,1,autre,1.0
+test/autre/g9_03_n3.jpg,autre,test,9,autre-9-3,FACTICE,cour,3,1,autre,0.9999932
+test/autre/g9_04_n0.jpg,autre,test,9,autre-9-4,FACTICE,cour,0,1,autre,0.99999166
+test/autre/g9_04_n1.jpg,autre,test,9,autre-9-4,FACTICE,cour,1,1,autre,0.99999607
+test/autre/g9_04_n2.jpg,autre,test,9,autre-9-4,FACTICE,cour,2,1,autre,0.99999857
+test/autre/g9_04_n3.jpg,autre,test,9,autre-9-4,FACTICE,cour,3,1,autre,0.99998903
+test/certificat_medical/g8_00_n0.jpg,certificat_medical,test,8,certificat_medical-8-0,EL MAQUETTE,trebuc,0,2,certificat_medical,0.99999976
+test/certificat_medical/g8_00_n1.jpg,certificat_medical,test,8,certificat_medical-8-0,EL MAQUETTE,trebuc,1,2,certificat_medical,1.0
+test/certificat_medical/g8_00_n2.jpg,certificat_medical,test,8,certificat_medical-8-0,EL MAQUETTE,trebuc,2,2,certificat_medical,0.9999999
+test/certificat_medical/g8_00_n3.jpg,certificat_medical,test,8,certificat_medical-8-0,EL MAQUETTE,trebuc,3,2,certificat_medical,0.9999982
+test/certificat_medical/g8_01_n0.jpg,certificat_medical,test,8,certificat_medical-8-1,FACTICE,trebuc,0,2,certificat_medical,0.9999995
+test/certificat_medical/g8_01_n1.jpg,certificat_medical,test,8,certificat_medical-8-1,FACTICE,trebuc,1,2,certificat_medical,0.9999994
+test/certificat_medical/g8_01_n2.jpg,certificat_medical,test,8,certificat_medical-8-1,FACTICE,trebuc,2,2,certificat_medical,0.9999999
+test/certificat_medical/g8_01_n3.jpg,certificat_medical,test,8,certificat_medical-8-1,FACTICE,trebuc,3,2,certificat_medical,1.0
+test/certificat_medical/g8_02_n0.jpg,certificat_medical,test,8,certificat_medical-8-2,FACTICE,trebuc,0,2,certificat_medical,0.99999976
+test/certificat_medical/g8_02_n1.jpg,certificat_medical,test,8,certificat_medical-8-2,FACTICE,trebuc,1,2,certificat_medical,0.9999999
+test/certificat_medical/g8_02_n2.jpg,certificat_medical,test,8,certificat_medical-8-2,FACTICE,trebuc,2,2,certificat_medical,0.99999976
+test/certificat_medical/g8_02_n3.jpg,certificat_medical,test,8,certificat_medical-8-2,FACTICE,trebuc,3,2,certificat_medical,0.99999964
+test/certificat_medical/g8_03_n0.jpg,certificat_medical,test,8,certificat_medical-8-3,FACTICE,trebuc,0,2,certificat_medical,0.9999995
+test/certificat_medical/g8_03_n1.jpg,certificat_medical,test,8,certificat_medical-8-3,FACTICE,trebuc,1,2,certificat_medical,0.9999993
+test/certificat_medical/g8_03_n2.jpg,certificat_medical,test,8,certificat_medical-8-3,FACTICE,trebuc,2,2,certificat_medical,1.0
+test/certificat_medical/g8_03_n3.jpg,certificat_medical,test,8,certificat_medical-8-3,FACTICE,trebuc,3,2,certificat_medical,0.99999714
+test/certificat_medical/g8_04_n0.jpg,certificat_medical,test,8,certificat_medical-8-4,EL MAQUETTE,trebuc,0,2,certificat_medical,0.9999999
+test/certificat_medical/g8_04_n1.jpg,certificat_medical,test,8,certificat_medical-8-4,EL MAQUETTE,trebuc,1,2,certificat_medical,1.0
+test/certificat_medical/g8_04_n2.jpg,certificat_medical,test,8,certificat_medical-8-4,EL MAQUETTE,trebuc,2,2,certificat_medical,0.9999999
+test/certificat_medical/g8_04_n3.jpg,certificat_medical,test,8,certificat_medical-8-4,EL MAQUETTE,trebuc,3,2,certificat_medical,0.9999999
+test/certificat_medical/g9_00_n0.jpg,certificat_medical,test,9,certificat_medical-9-0,ECHANTILLON,cour,0,2,certificat_medical,0.69750446
+test/certificat_medical/g9_00_n1.jpg,certificat_medical,test,9,certificat_medical-9-0,ECHANTILLON,cour,1,2,certificat_medical,0.9869255
+test/certificat_medical/g9_00_n2.jpg,certificat_medical,test,9,certificat_medical-9-0,ECHANTILLON,cour,2,2,certificat_medical,0.9899323
+test/certificat_medical/g9_00_n3.jpg,certificat_medical,test,9,certificat_medical-9-0,ECHANTILLON,cour,3,2,certificat_residence,0.67894334
+test/certificat_medical/g9_01_n0.jpg,certificat_medical,test,9,certificat_medical-9-1,FACTICE,cour,0,2,certificat_medical,0.9999449
+test/certificat_medical/g9_01_n1.jpg,certificat_medical,test,9,certificat_medical-9-1,FACTICE,cour,1,2,certificat_medical,0.9999722
+test/certificat_medical/g9_01_n2.jpg,certificat_medical,test,9,certificat_medical-9-1,FACTICE,cour,2,2,certificat_medical,0.9993426
+test/certificat_medical/g9_01_n3.jpg,certificat_medical,test,9,certificat_medical-9-1,FACTICE,cour,3,2,certificat_medical,0.7344399
+test/certificat_medical/g9_02_n0.jpg,certificat_medical,test,9,certificat_medical-9-2,FACTICE,cour,0,2,certificat_medical,0.99980015
+test/certificat_medical/g9_02_n1.jpg,certificat_medical,test,9,certificat_medical-9-2,FACTICE,cour,1,2,certificat_medical,0.9984896
+test/certificat_medical/g9_02_n2.jpg,certificat_medical,test,9,certificat_medical-9-2,FACTICE,cour,2,2,certificat_medical,0.9998512
+test/certificat_medical/g9_02_n3.jpg,certificat_medical,test,9,certificat_medical-9-2,FACTICE,cour,3,2,certificat_medical,0.99918705
+test/certificat_medical/g9_03_n0.jpg,certificat_medical,test,9,certificat_medical-9-3,ECHANTILLON,cour,0,2,certificat_medical,0.77015054
+test/certificat_medical/g9_03_n1.jpg,certificat_medical,test,9,certificat_medical-9-3,ECHANTILLON,cour,1,2,certificat_medical,0.97673506
+test/certificat_medical/g9_03_n2.jpg,certificat_medical,test,9,certificat_medical-9-3,ECHANTILLON,cour,2,2,certificat_medical,0.67925125
+test/certificat_medical/g9_03_n3.jpg,certificat_medical,test,9,certificat_medical-9-3,ECHANTILLON,cour,3,2,certificat_medical,0.64597243
+test/certificat_medical/g9_04_n0.jpg,certificat_medical,test,9,certificat_medical-9-4,ECHANTILLON,cour,0,2,certificat_residence,0.73517555
+test/certificat_medical/g9_04_n1.jpg,certificat_medical,test,9,certificat_medical-9-4,ECHANTILLON,cour,1,2,certificat_medical,0.9408972
+test/certificat_medical/g9_04_n2.jpg,certificat_medical,test,9,certificat_medical-9-4,ECHANTILLON,cour,2,2,certificat_residence,0.8147513
+test/certificat_medical/g9_04_n3.jpg,certificat_medical,test,9,certificat_medical-9-4,ECHANTILLON,cour,3,2,certificat_residence,0.94810766
+test/certificat_residence/g8_00_n0.jpg,certificat_residence,test,8,certificat_residence-8-0,EL MAQUETTE,trebuc,0,3,certificat_residence,0.9162187
+test/certificat_residence/g8_00_n1.jpg,certificat_residence,test,8,certificat_residence-8-0,EL MAQUETTE,trebuc,1,3,certificat_residence,0.99881065
+test/certificat_residence/g8_00_n2.jpg,certificat_residence,test,8,certificat_residence-8-0,EL MAQUETTE,trebuc,2,3,certificat_residence,0.8656473
+test/certificat_residence/g8_00_n3.jpg,certificat_residence,test,8,certificat_residence-8-0,EL MAQUETTE,trebuc,3,3,certificat_residence,0.99985814
+test/certificat_residence/g8_01_n0.jpg,certificat_residence,test,8,certificat_residence-8-1,ECHANTILLON,trebuc,0,3,certificat_residence,0.9591216
+test/certificat_residence/g8_01_n1.jpg,certificat_residence,test,8,certificat_residence-8-1,ECHANTILLON,trebuc,1,3,certificat_residence,0.9996965
+test/certificat_residence/g8_01_n2.jpg,certificat_residence,test,8,certificat_residence-8-1,ECHANTILLON,trebuc,2,3,certificat_residence,0.95955706
+test/certificat_residence/g8_01_n3.jpg,certificat_residence,test,8,certificat_residence-8-1,ECHANTILLON,trebuc,3,3,certificat_residence,0.9977271
+test/certificat_residence/g8_02_n0.jpg,certificat_residence,test,8,certificat_residence-8-2,FACTICE,trebuc,0,3,certificat_residence,0.82225
+test/certificat_residence/g8_02_n1.jpg,certificat_residence,test,8,certificat_residence-8-2,FACTICE,trebuc,1,3,certificat_residence,0.999522
+test/certificat_residence/g8_02_n2.jpg,certificat_residence,test,8,certificat_residence-8-2,FACTICE,trebuc,2,3,declaration_perte,0.8133642
+test/certificat_residence/g8_02_n3.jpg,certificat_residence,test,8,certificat_residence-8-2,FACTICE,trebuc,3,3,certificat_residence,0.9906218
+test/certificat_residence/g8_03_n0.jpg,certificat_residence,test,8,certificat_residence-8-3,EL MAQUETTE,trebuc,0,3,certificat_residence,0.9926439
+test/certificat_residence/g8_03_n1.jpg,certificat_residence,test,8,certificat_residence-8-3,EL MAQUETTE,trebuc,1,3,certificat_residence,0.99648935
+test/certificat_residence/g8_03_n2.jpg,certificat_residence,test,8,certificat_residence-8-3,EL MAQUETTE,trebuc,2,3,certificat_residence,0.99846196
+test/certificat_residence/g8_03_n3.jpg,certificat_residence,test,8,certificat_residence-8-3,EL MAQUETTE,trebuc,3,3,certificat_residence,0.80066353
+test/certificat_residence/g8_04_n0.jpg,certificat_residence,test,8,certificat_residence-8-4,EL MAQUETTE,trebuc,0,3,certificat_residence,0.9265423
+test/certificat_residence/g8_04_n1.jpg,certificat_residence,test,8,certificat_residence-8-4,EL MAQUETTE,trebuc,1,3,certificat_residence,0.9974946
+test/certificat_residence/g8_04_n2.jpg,certificat_residence,test,8,certificat_residence-8-4,EL MAQUETTE,trebuc,2,3,certificat_residence,0.9783397
+test/certificat_residence/g8_04_n3.jpg,certificat_residence,test,8,certificat_residence-8-4,EL MAQUETTE,trebuc,3,3,certificat_residence,0.9997669
+test/certificat_residence/g9_00_n0.jpg,certificat_residence,test,9,certificat_residence-9-0,EL MAQUETTE,cour,0,3,certificat_residence,0.9249476
+test/certificat_residence/g9_00_n1.jpg,certificat_residence,test,9,certificat_residence-9-0,EL MAQUETTE,cour,1,3,certificat_residence,0.911356
+test/certificat_residence/g9_00_n2.jpg,certificat_residence,test,9,certificat_residence-9-0,EL MAQUETTE,cour,2,3,certificat_residence,0.99901605
+test/certificat_residence/g9_00_n3.jpg,certificat_residence,test,9,certificat_residence-9-0,EL MAQUETTE,cour,3,3,certificat_residence,0.99998736
+test/certificat_residence/g9_01_n0.jpg,certificat_residence,test,9,certificat_residence-9-1,FACTICE,cour,0,3,certificat_residence,0.94278884
+test/certificat_residence/g9_01_n1.jpg,certificat_residence,test,9,certificat_residence-9-1,FACTICE,cour,1,3,certificat_residence,0.99851173
+test/certificat_residence/g9_01_n2.jpg,certificat_residence,test,9,certificat_residence-9-1,FACTICE,cour,2,3,certificat_residence,0.86916107
+test/certificat_residence/g9_01_n3.jpg,certificat_residence,test,9,certificat_residence-9-1,FACTICE,cour,3,3,certificat_residence,0.9975401
+test/certificat_residence/g9_02_n0.jpg,certificat_residence,test,9,certificat_residence-9-2,FACTICE,cour,0,3,certificat_residence,0.9498212
+test/certificat_residence/g9_02_n1.jpg,certificat_residence,test,9,certificat_residence-9-2,FACTICE,cour,1,3,certificat_residence,0.99894446
+test/certificat_residence/g9_02_n2.jpg,certificat_residence,test,9,certificat_residence-9-2,FACTICE,cour,2,3,certificat_residence,0.94595873
+test/certificat_residence/g9_02_n3.jpg,certificat_residence,test,9,certificat_residence-9-2,FACTICE,cour,3,3,certificat_residence,0.9999833
+test/certificat_residence/g9_03_n0.jpg,certificat_residence,test,9,certificat_residence-9-3,ECHANTILLON,cour,0,3,certificat_residence,0.94969046
+test/certificat_residence/g9_03_n1.jpg,certificat_residence,test,9,certificat_residence-9-3,ECHANTILLON,cour,1,3,certificat_residence,0.9736148
+test/certificat_residence/g9_03_n2.jpg,certificat_residence,test,9,certificat_residence-9-3,ECHANTILLON,cour,2,3,certificat_residence,0.96501034
+test/certificat_residence/g9_03_n3.jpg,certificat_residence,test,9,certificat_residence-9-3,ECHANTILLON,cour,3,3,declaration_perte,0.50000936
+test/certificat_residence/g9_04_n0.jpg,certificat_residence,test,9,certificat_residence-9-4,ECHANTILLON,cour,0,3,certificat_residence,0.9186987
+test/certificat_residence/g9_04_n1.jpg,certificat_residence,test,9,certificat_residence-9-4,ECHANTILLON,cour,1,3,certificat_residence,0.9965288
+test/certificat_residence/g9_04_n2.jpg,certificat_residence,test,9,certificat_residence-9-4,ECHANTILLON,cour,2,3,certificat_residence,0.9998196
+test/certificat_residence/g9_04_n3.jpg,certificat_residence,test,9,certificat_residence-9-4,ECHANTILLON,cour,3,3,certificat_residence,0.9998198
+test/cnie/g8_00_n0.jpg,cnie,test,8,cnie-8-0,EL MAQUETTE,trebuc,0,4,cnie,1.0
+test/cnie/g8_00_n1.jpg,cnie,test,8,cnie-8-0,EL MAQUETTE,trebuc,1,4,cnie,1.0
+test/cnie/g8_00_n2.jpg,cnie,test,8,cnie-8-0,EL MAQUETTE,trebuc,2,4,cnie,1.0
+test/cnie/g8_00_n3.jpg,cnie,test,8,cnie-8-0,EL MAQUETTE,trebuc,3,4,cnie,1.0
+test/cnie/g8_01_n0.jpg,cnie,test,8,cnie-8-1,ECHANTILLON,trebuc,0,4,cnie,1.0
+test/cnie/g8_01_n1.jpg,cnie,test,8,cnie-8-1,ECHANTILLON,trebuc,1,4,cnie,1.0
+test/cnie/g8_01_n2.jpg,cnie,test,8,cnie-8-1,ECHANTILLON,trebuc,2,4,cnie,1.0
+test/cnie/g8_01_n3.jpg,cnie,test,8,cnie-8-1,ECHANTILLON,trebuc,3,4,cnie,0.9999995
+test/cnie/g8_02_n0.jpg,cnie,test,8,cnie-8-2,EL MAQUETTE,trebuc,0,4,cnie,1.0
+test/cnie/g8_02_n1.jpg,cnie,test,8,cnie-8-2,EL MAQUETTE,trebuc,1,4,cnie,1.0
+test/cnie/g8_02_n2.jpg,cnie,test,8,cnie-8-2,EL MAQUETTE,trebuc,2,4,cnie,1.0
+test/cnie/g8_02_n3.jpg,cnie,test,8,cnie-8-2,EL MAQUETTE,trebuc,3,4,cnie,0.9999999
+test/cnie/g8_03_n0.jpg,cnie,test,8,cnie-8-3,ECHANTILLON,trebuc,0,4,cnie,1.0
+test/cnie/g8_03_n1.jpg,cnie,test,8,cnie-8-3,ECHANTILLON,trebuc,1,4,cnie,1.0
+test/cnie/g8_03_n2.jpg,cnie,test,8,cnie-8-3,ECHANTILLON,trebuc,2,4,cnie,1.0
+test/cnie/g8_03_n3.jpg,cnie,test,8,cnie-8-3,ECHANTILLON,trebuc,3,4,cnie,0.99999976
+test/cnie/g8_04_n0.jpg,cnie,test,8,cnie-8-4,ECHANTILLON,trebuc,0,4,cnie,1.0
+test/cnie/g8_04_n1.jpg,cnie,test,8,cnie-8-4,ECHANTILLON,trebuc,1,4,cnie,1.0
+test/cnie/g8_04_n2.jpg,cnie,test,8,cnie-8-4,ECHANTILLON,trebuc,2,4,cnie,1.0
+test/cnie/g8_04_n3.jpg,cnie,test,8,cnie-8-4,ECHANTILLON,trebuc,3,4,cnie,0.99999976
+test/cnie/g9_00_n0.jpg,cnie,test,9,cnie-9-0,EL MAQUETTE,cour,0,4,cnie,1.0
+test/cnie/g9_00_n1.jpg,cnie,test,9,cnie-9-0,EL MAQUETTE,cour,1,4,cnie,1.0
+test/cnie/g9_00_n2.jpg,cnie,test,9,cnie-9-0,EL MAQUETTE,cour,2,4,cnie,0.99999964
+test/cnie/g9_00_n3.jpg,cnie,test,9,cnie-9-0,EL MAQUETTE,cour,3,4,cnie,0.9999949
+test/cnie/g9_01_n0.jpg,cnie,test,9,cnie-9-1,EL MAQUETTE,cour,0,4,cnie,1.0
+test/cnie/g9_01_n1.jpg,cnie,test,9,cnie-9-1,EL MAQUETTE,cour,1,4,cnie,0.9999999
+test/cnie/g9_01_n2.jpg,cnie,test,9,cnie-9-1,EL MAQUETTE,cour,2,4,cnie,0.99999714
+test/cnie/g9_01_n3.jpg,cnie,test,9,cnie-9-1,EL MAQUETTE,cour,3,4,cnie,0.99999917
+test/cnie/g9_02_n0.jpg,cnie,test,9,cnie-9-2,EL MAQUETTE,cour,0,4,cnie,1.0
+test/cnie/g9_02_n1.jpg,cnie,test,9,cnie-9-2,EL MAQUETTE,cour,1,4,cnie,0.9999994
+test/cnie/g9_02_n2.jpg,cnie,test,9,cnie-9-2,EL MAQUETTE,cour,2,4,cnie,0.9999995
+test/cnie/g9_02_n3.jpg,cnie,test,9,cnie-9-2,EL MAQUETTE,cour,3,4,cnie,0.9999999
+test/cnie/g9_03_n0.jpg,cnie,test,9,cnie-9-3,EL MAQUETTE,cour,0,4,cnie,1.0
+test/cnie/g9_03_n1.jpg,cnie,test,9,cnie-9-3,EL MAQUETTE,cour,1,4,cnie,0.99999976
+test/cnie/g9_03_n2.jpg,cnie,test,9,cnie-9-3,EL MAQUETTE,cour,2,4,cnie,0.99999905
+test/cnie/g9_03_n3.jpg,cnie,test,9,cnie-9-3,EL MAQUETTE,cour,3,4,cnie,0.99998915
+test/cnie/g9_04_n0.jpg,cnie,test,9,cnie-9-4,FACTICE,cour,0,4,cnie,1.0
+test/cnie/g9_04_n1.jpg,cnie,test,9,cnie-9-4,FACTICE,cour,1,4,cnie,1.0
+test/cnie/g9_04_n2.jpg,cnie,test,9,cnie-9-4,FACTICE,cour,2,4,cnie,0.99999905
+test/cnie/g9_04_n3.jpg,cnie,test,9,cnie-9-4,FACTICE,cour,3,4,cnie,0.9999989
+test/declaration_perte/g8_00_n0.jpg,declaration_perte,test,8,declaration_perte-8-0,FACTICE,trebuc,0,5,declaration_perte,1.0
+test/declaration_perte/g8_00_n1.jpg,declaration_perte,test,8,declaration_perte-8-0,FACTICE,trebuc,1,5,declaration_perte,1.0
+test/declaration_perte/g8_00_n2.jpg,declaration_perte,test,8,declaration_perte-8-0,FACTICE,trebuc,2,5,declaration_perte,1.0
+test/declaration_perte/g8_00_n3.jpg,declaration_perte,test,8,declaration_perte-8-0,FACTICE,trebuc,3,5,declaration_perte,0.9999999
+test/declaration_perte/g8_01_n0.jpg,declaration_perte,test,8,declaration_perte-8-1,EL MAQUETTE,trebuc,0,5,declaration_perte,1.0
+test/declaration_perte/g8_01_n1.jpg,declaration_perte,test,8,declaration_perte-8-1,EL MAQUETTE,trebuc,1,5,declaration_perte,1.0
+test/declaration_perte/g8_01_n2.jpg,declaration_perte,test,8,declaration_perte-8-1,EL MAQUETTE,trebuc,2,5,declaration_perte,1.0
+test/declaration_perte/g8_01_n3.jpg,declaration_perte,test,8,declaration_perte-8-1,EL MAQUETTE,trebuc,3,5,declaration_perte,1.0
+test/declaration_perte/g8_02_n0.jpg,declaration_perte,test,8,declaration_perte-8-2,FACTICE,trebuc,0,5,declaration_perte,1.0
+test/declaration_perte/g8_02_n1.jpg,declaration_perte,test,8,declaration_perte-8-2,FACTICE,trebuc,1,5,declaration_perte,1.0
+test/declaration_perte/g8_02_n2.jpg,declaration_perte,test,8,declaration_perte-8-2,FACTICE,trebuc,2,5,declaration_perte,1.0
+test/declaration_perte/g8_02_n3.jpg,declaration_perte,test,8,declaration_perte-8-2,FACTICE,trebuc,3,5,declaration_perte,1.0
+test/declaration_perte/g8_03_n0.jpg,declaration_perte,test,8,declaration_perte-8-3,FACTICE,trebuc,0,5,declaration_perte,1.0
+test/declaration_perte/g8_03_n1.jpg,declaration_perte,test,8,declaration_perte-8-3,FACTICE,trebuc,1,5,declaration_perte,1.0
+test/declaration_perte/g8_03_n2.jpg,declaration_perte,test,8,declaration_perte-8-3,FACTICE,trebuc,2,5,declaration_perte,1.0
+test/declaration_perte/g8_03_n3.jpg,declaration_perte,test,8,declaration_perte-8-3,FACTICE,trebuc,3,5,declaration_perte,1.0
+test/declaration_perte/g8_04_n0.jpg,declaration_perte,test,8,declaration_perte-8-4,ECHANTILLON,trebuc,0,5,declaration_perte,1.0
+test/declaration_perte/g8_04_n1.jpg,declaration_perte,test,8,declaration_perte-8-4,ECHANTILLON,trebuc,1,5,declaration_perte,1.0
+test/declaration_perte/g8_04_n2.jpg,declaration_perte,test,8,declaration_perte-8-4,ECHANTILLON,trebuc,2,5,declaration_perte,1.0
+test/declaration_perte/g8_04_n3.jpg,declaration_perte,test,8,declaration_perte-8-4,ECHANTILLON,trebuc,3,5,declaration_perte,1.0
+test/declaration_perte/g9_00_n0.jpg,declaration_perte,test,9,declaration_perte-9-0,EL MAQUETTE,cour,0,5,certificat_residence,0.99999976
+test/declaration_perte/g9_00_n1.jpg,declaration_perte,test,9,declaration_perte-9-0,EL MAQUETTE,cour,1,5,certificat_residence,0.9999976
+test/declaration_perte/g9_00_n2.jpg,declaration_perte,test,9,declaration_perte-9-0,EL MAQUETTE,cour,2,5,certificat_residence,0.99999857
+test/declaration_perte/g9_00_n3.jpg,declaration_perte,test,9,declaration_perte-9-0,EL MAQUETTE,cour,3,5,certificat_residence,0.999982
+test/declaration_perte/g9_01_n0.jpg,declaration_perte,test,9,declaration_perte-9-1,EL MAQUETTE,cour,0,5,certificat_residence,1.0
+test/declaration_perte/g9_01_n1.jpg,declaration_perte,test,9,declaration_perte-9-1,EL MAQUETTE,cour,1,5,certificat_residence,0.9999999
+test/declaration_perte/g9_01_n2.jpg,declaration_perte,test,9,declaration_perte-9-1,EL MAQUETTE,cour,2,5,certificat_residence,0.99998474
+test/declaration_perte/g9_01_n3.jpg,declaration_perte,test,9,declaration_perte-9-1,EL MAQUETTE,cour,3,5,certificat_residence,0.9996493
+test/declaration_perte/g9_02_n0.jpg,declaration_perte,test,9,declaration_perte-9-2,ECHANTILLON,cour,0,5,certificat_residence,1.0
+test/declaration_perte/g9_02_n1.jpg,declaration_perte,test,9,declaration_perte-9-2,ECHANTILLON,cour,1,5,certificat_residence,0.9999974
+test/declaration_perte/g9_02_n2.jpg,declaration_perte,test,9,declaration_perte-9-2,ECHANTILLON,cour,2,5,certificat_residence,0.9999999
+test/declaration_perte/g9_02_n3.jpg,declaration_perte,test,9,declaration_perte-9-2,ECHANTILLON,cour,3,5,certificat_residence,0.99838555
+test/declaration_perte/g9_03_n0.jpg,declaration_perte,test,9,declaration_perte-9-3,ECHANTILLON,cour,0,5,certificat_residence,0.9999999
+test/declaration_perte/g9_03_n1.jpg,declaration_perte,test,9,declaration_perte-9-3,ECHANTILLON,cour,1,5,certificat_residence,0.99999964
+test/declaration_perte/g9_03_n2.jpg,declaration_perte,test,9,declaration_perte-9-3,ECHANTILLON,cour,2,5,certificat_residence,1.0
+test/declaration_perte/g9_03_n3.jpg,declaration_perte,test,9,declaration_perte-9-3,ECHANTILLON,cour,3,5,certificat_residence,0.9999981
+test/declaration_perte/g9_04_n0.jpg,declaration_perte,test,9,declaration_perte-9-4,ECHANTILLON,cour,0,5,certificat_residence,0.99999964
+test/declaration_perte/g9_04_n1.jpg,declaration_perte,test,9,declaration_perte-9-4,ECHANTILLON,cour,1,5,certificat_residence,0.9999999
+test/declaration_perte/g9_04_n2.jpg,declaration_perte,test,9,declaration_perte-9-4,ECHANTILLON,cour,2,5,certificat_residence,0.9999995
+test/declaration_perte/g9_04_n3.jpg,declaration_perte,test,9,declaration_perte-9-4,ECHANTILLON,cour,3,5,certificat_residence,0.99999964
+test/formulaire/g8_00_n0.jpg,formulaire,test,8,formulaire-8-0,FACTICE,trebuc,0,6,formulaire,0.99999905
+test/formulaire/g8_00_n1.jpg,formulaire,test,8,formulaire-8-0,FACTICE,trebuc,1,6,formulaire,0.9999995
+test/formulaire/g8_00_n2.jpg,formulaire,test,8,formulaire-8-0,FACTICE,trebuc,2,6,formulaire,0.9999993
+test/formulaire/g8_00_n3.jpg,formulaire,test,8,formulaire-8-0,FACTICE,trebuc,3,6,formulaire,1.0
+test/formulaire/g8_01_n0.jpg,formulaire,test,8,formulaire-8-1,EL MAQUETTE,trebuc,0,6,formulaire,0.99999917
+test/formulaire/g8_01_n1.jpg,formulaire,test,8,formulaire-8-1,EL MAQUETTE,trebuc,1,6,formulaire,0.99999964
+test/formulaire/g8_01_n2.jpg,formulaire,test,8,formulaire-8-1,EL MAQUETTE,trebuc,2,6,formulaire,0.9999999
+test/formulaire/g8_01_n3.jpg,formulaire,test,8,formulaire-8-1,EL MAQUETTE,trebuc,3,6,formulaire,0.99999964
+test/formulaire/g8_02_n0.jpg,formulaire,test,8,formulaire-8-2,ECHANTILLON,trebuc,0,6,formulaire,0.99999964
+test/formulaire/g8_02_n1.jpg,formulaire,test,8,formulaire-8-2,ECHANTILLON,trebuc,1,6,formulaire,0.99999976
+test/formulaire/g8_02_n2.jpg,formulaire,test,8,formulaire-8-2,ECHANTILLON,trebuc,2,6,formulaire,0.9999999
+test/formulaire/g8_02_n3.jpg,formulaire,test,8,formulaire-8-2,ECHANTILLON,trebuc,3,6,formulaire,0.9999995
+test/formulaire/g8_03_n0.jpg,formulaire,test,8,formulaire-8-3,ECHANTILLON,trebuc,0,6,formulaire,0.99999917
+test/formulaire/g8_03_n1.jpg,formulaire,test,8,formulaire-8-3,ECHANTILLON,trebuc,1,6,formulaire,0.99999964
+test/formulaire/g8_03_n2.jpg,formulaire,test,8,formulaire-8-3,ECHANTILLON,trebuc,2,6,formulaire,0.9999999
+test/formulaire/g8_03_n3.jpg,formulaire,test,8,formulaire-8-3,ECHANTILLON,trebuc,3,6,formulaire,0.9999999
+test/formulaire/g8_04_n0.jpg,formulaire,test,8,formulaire-8-4,FACTICE,trebuc,0,6,formulaire,0.99999976
+test/formulaire/g8_04_n1.jpg,formulaire,test,8,formulaire-8-4,FACTICE,trebuc,1,6,formulaire,0.9999999
+test/formulaire/g8_04_n2.jpg,formulaire,test,8,formulaire-8-4,FACTICE,trebuc,2,6,formulaire,0.9999999
+test/formulaire/g8_04_n3.jpg,formulaire,test,8,formulaire-8-4,FACTICE,trebuc,3,6,formulaire,0.9999999
+test/formulaire/g9_00_n0.jpg,formulaire,test,9,formulaire-9-0,FACTICE,cour,0,6,formulaire,0.9999981
+test/formulaire/g9_00_n1.jpg,formulaire,test,9,formulaire-9-0,FACTICE,cour,1,6,formulaire,0.9999999
+test/formulaire/g9_00_n2.jpg,formulaire,test,9,formulaire-9-0,FACTICE,cour,2,6,formulaire,0.9999999
+test/formulaire/g9_00_n3.jpg,formulaire,test,9,formulaire-9-0,FACTICE,cour,3,6,formulaire,0.9999999
+test/formulaire/g9_01_n0.jpg,formulaire,test,9,formulaire-9-1,ECHANTILLON,cour,0,6,formulaire,0.9999987
+test/formulaire/g9_01_n1.jpg,formulaire,test,9,formulaire-9-1,ECHANTILLON,cour,1,6,formulaire,0.9999999
+test/formulaire/g9_01_n2.jpg,formulaire,test,9,formulaire-9-1,ECHANTILLON,cour,2,6,formulaire,0.9999999
+test/formulaire/g9_01_n3.jpg,formulaire,test,9,formulaire-9-1,ECHANTILLON,cour,3,6,formulaire,1.0
+test/formulaire/g9_02_n0.jpg,formulaire,test,9,formulaire-9-2,FACTICE,cour,0,6,formulaire,0.9999987
+test/formulaire/g9_02_n1.jpg,formulaire,test,9,formulaire-9-2,FACTICE,cour,1,6,formulaire,0.99999964
+test/formulaire/g9_02_n2.jpg,formulaire,test,9,formulaire-9-2,FACTICE,cour,2,6,formulaire,0.9999993
+test/formulaire/g9_02_n3.jpg,formulaire,test,9,formulaire-9-2,FACTICE,cour,3,6,formulaire,1.0
+test/formulaire/g9_03_n0.jpg,formulaire,test,9,formulaire-9-3,FACTICE,cour,0,6,formulaire,0.99999976
+test/formulaire/g9_03_n1.jpg,formulaire,test,9,formulaire-9-3,FACTICE,cour,1,6,formulaire,0.9999999
+test/formulaire/g9_03_n2.jpg,formulaire,test,9,formulaire-9-3,FACTICE,cour,2,6,formulaire,0.99999976
+test/formulaire/g9_03_n3.jpg,formulaire,test,9,formulaire-9-3,FACTICE,cour,3,6,formulaire,1.0
+test/formulaire/g9_04_n0.jpg,formulaire,test,9,formulaire-9-4,ECHANTILLON,cour,0,6,formulaire,0.9999988
+test/formulaire/g9_04_n1.jpg,formulaire,test,9,formulaire-9-4,ECHANTILLON,cour,1,6,formulaire,0.9999999
+test/formulaire/g9_04_n2.jpg,formulaire,test,9,formulaire-9-4,ECHANTILLON,cour,2,6,formulaire,1.0
+test/formulaire/g9_04_n3.jpg,formulaire,test,9,formulaire-9-4,ECHANTILLON,cour,3,6,formulaire,1.0
+test/passeport/g8_00_n0.jpg,passeport,test,8,passeport-8-0,EL MAQUETTE,trebuc,0,7,passeport,0.99999917
+test/passeport/g8_00_n1.jpg,passeport,test,8,passeport-8-0,EL MAQUETTE,trebuc,1,7,passeport,1.0
+test/passeport/g8_00_n2.jpg,passeport,test,8,passeport-8-0,EL MAQUETTE,trebuc,2,7,passeport,0.9999995
+test/passeport/g8_00_n3.jpg,passeport,test,8,passeport-8-0,EL MAQUETTE,trebuc,3,7,passeport,0.99999905
+test/passeport/g8_01_n0.jpg,passeport,test,8,passeport-8-1,FACTICE,trebuc,0,7,passeport,0.9999982
+test/passeport/g8_01_n1.jpg,passeport,test,8,passeport-8-1,FACTICE,trebuc,1,7,passeport,0.9999994
+test/passeport/g8_01_n2.jpg,passeport,test,8,passeport-8-1,FACTICE,trebuc,2,7,passeport,0.9999999
+test/passeport/g8_01_n3.jpg,passeport,test,8,passeport-8-1,FACTICE,trebuc,3,7,passeport,0.9999995
+test/passeport/g8_02_n0.jpg,passeport,test,8,passeport-8-2,EL MAQUETTE,trebuc,0,7,passeport,0.99999833
+test/passeport/g8_02_n1.jpg,passeport,test,8,passeport-8-2,EL MAQUETTE,trebuc,1,7,passeport,0.99999976
+test/passeport/g8_02_n2.jpg,passeport,test,8,passeport-8-2,EL MAQUETTE,trebuc,2,7,passeport,1.0
+test/passeport/g8_02_n3.jpg,passeport,test,8,passeport-8-2,EL MAQUETTE,trebuc,3,7,passeport,0.9999994
+test/passeport/g8_03_n0.jpg,passeport,test,8,passeport-8-3,ECHANTILLON,trebuc,0,7,passeport,0.9999988
+test/passeport/g8_03_n1.jpg,passeport,test,8,passeport-8-3,ECHANTILLON,trebuc,1,7,passeport,0.9999999
+test/passeport/g8_03_n2.jpg,passeport,test,8,passeport-8-3,ECHANTILLON,trebuc,2,7,passeport,0.99999964
+test/passeport/g8_03_n3.jpg,passeport,test,8,passeport-8-3,ECHANTILLON,trebuc,3,7,passeport,0.9999989
+test/passeport/g8_04_n0.jpg,passeport,test,8,passeport-8-4,ECHANTILLON,trebuc,0,7,passeport,0.9999994
+test/passeport/g8_04_n1.jpg,passeport,test,8,passeport-8-4,ECHANTILLON,trebuc,1,7,passeport,0.9999999
+test/passeport/g8_04_n2.jpg,passeport,test,8,passeport-8-4,ECHANTILLON,trebuc,2,7,passeport,0.99999523
+test/passeport/g8_04_n3.jpg,passeport,test,8,passeport-8-4,ECHANTILLON,trebuc,3,7,passeport,1.0
+test/passeport/g9_00_n0.jpg,passeport,test,9,passeport-9-0,ECHANTILLON,cour,0,7,passeport,0.9999999
+test/passeport/g9_00_n1.jpg,passeport,test,9,passeport-9-0,ECHANTILLON,cour,1,7,passeport,0.9999995
+test/passeport/g9_00_n2.jpg,passeport,test,9,passeport-9-0,ECHANTILLON,cour,2,7,passeport,0.99999976
+test/passeport/g9_00_n3.jpg,passeport,test,9,passeport-9-0,ECHANTILLON,cour,3,7,passeport,0.99999964
+test/passeport/g9_01_n0.jpg,passeport,test,9,passeport-9-1,EL MAQUETTE,cour,0,7,passeport,1.0
+test/passeport/g9_01_n1.jpg,passeport,test,9,passeport-9-1,EL MAQUETTE,cour,1,7,passeport,1.0
+test/passeport/g9_01_n2.jpg,passeport,test,9,passeport-9-1,EL MAQUETTE,cour,2,7,passeport,0.9999999
+test/passeport/g9_01_n3.jpg,passeport,test,9,passeport-9-1,EL MAQUETTE,cour,3,7,passeport,0.9999999
+test/passeport/g9_02_n0.jpg,passeport,test,9,passeport-9-2,ECHANTILLON,cour,0,7,passeport,0.9999999
+test/passeport/g9_02_n1.jpg,passeport,test,9,passeport-9-2,ECHANTILLON,cour,1,7,passeport,0.9999999
+test/passeport/g9_02_n2.jpg,passeport,test,9,passeport-9-2,ECHANTILLON,cour,2,7,passeport,0.99999964
+test/passeport/g9_02_n3.jpg,passeport,test,9,passeport-9-2,ECHANTILLON,cour,3,7,passeport,0.9999999
+test/passeport/g9_03_n0.jpg,passeport,test,9,passeport-9-3,ECHANTILLON,cour,0,7,passeport,1.0
+test/passeport/g9_03_n1.jpg,passeport,test,9,passeport-9-3,ECHANTILLON,cour,1,7,passeport,0.9999993
+test/passeport/g9_03_n2.jpg,passeport,test,9,passeport-9-3,ECHANTILLON,cour,2,7,passeport,1.0
+test/passeport/g9_03_n3.jpg,passeport,test,9,passeport-9-3,ECHANTILLON,cour,3,7,passeport,0.9999999
+test/passeport/g9_04_n0.jpg,passeport,test,9,passeport-9-4,EL MAQUETTE,cour,0,7,passeport,0.9999999
+test/passeport/g9_04_n1.jpg,passeport,test,9,passeport-9-4,EL MAQUETTE,cour,1,7,passeport,0.99999976
+test/passeport/g9_04_n2.jpg,passeport,test,9,passeport-9-4,EL MAQUETTE,cour,2,7,passeport,0.9999999
+test/passeport/g9_04_n3.jpg,passeport,test,9,passeport-9-4,EL MAQUETTE,cour,3,7,passeport,0.9999999
+test/permis/g8_00_n0.jpg,permis,test,8,permis-8-0,FACTICE,trebuc,0,8,permis,1.0
+test/permis/g8_00_n1.jpg,permis,test,8,permis-8-0,FACTICE,trebuc,1,8,permis,0.9999999
+test/permis/g8_00_n2.jpg,permis,test,8,permis-8-0,FACTICE,trebuc,2,8,permis,1.0
+test/permis/g8_00_n3.jpg,permis,test,8,permis-8-0,FACTICE,trebuc,3,8,permis,1.0
+test/permis/g8_01_n0.jpg,permis,test,8,permis-8-1,EL MAQUETTE,trebuc,0,8,permis,1.0
+test/permis/g8_01_n1.jpg,permis,test,8,permis-8-1,EL MAQUETTE,trebuc,1,8,permis,1.0
+test/permis/g8_01_n2.jpg,permis,test,8,permis-8-1,EL MAQUETTE,trebuc,2,8,permis,1.0
+test/permis/g8_01_n3.jpg,permis,test,8,permis-8-1,EL MAQUETTE,trebuc,3,8,permis,1.0
+test/permis/g8_02_n0.jpg,permis,test,8,permis-8-2,FACTICE,trebuc,0,8,permis,1.0
+test/permis/g8_02_n1.jpg,permis,test,8,permis-8-2,FACTICE,trebuc,1,8,permis,1.0
+test/permis/g8_02_n2.jpg,permis,test,8,permis-8-2,FACTICE,trebuc,2,8,permis,1.0
+test/permis/g8_02_n3.jpg,permis,test,8,permis-8-2,FACTICE,trebuc,3,8,permis,0.9999999
+test/permis/g8_03_n0.jpg,permis,test,8,permis-8-3,ECHANTILLON,trebuc,0,8,permis,1.0
+test/permis/g8_03_n1.jpg,permis,test,8,permis-8-3,ECHANTILLON,trebuc,1,8,permis,1.0
+test/permis/g8_03_n2.jpg,permis,test,8,permis-8-3,ECHANTILLON,trebuc,2,8,permis,0.9999999
+test/permis/g8_03_n3.jpg,permis,test,8,permis-8-3,ECHANTILLON,trebuc,3,8,permis,1.0
+test/permis/g8_04_n0.jpg,permis,test,8,permis-8-4,EL MAQUETTE,trebuc,0,8,permis,1.0
+test/permis/g8_04_n1.jpg,permis,test,8,permis-8-4,EL MAQUETTE,trebuc,1,8,permis,1.0
+test/permis/g8_04_n2.jpg,permis,test,8,permis-8-4,EL MAQUETTE,trebuc,2,8,permis,1.0
+test/permis/g8_04_n3.jpg,permis,test,8,permis-8-4,EL MAQUETTE,trebuc,3,8,permis,1.0
+test/permis/g9_00_n0.jpg,permis,test,9,permis-9-0,FACTICE,cour,0,8,permis,1.0
+test/permis/g9_00_n1.jpg,permis,test,9,permis-9-0,FACTICE,cour,1,8,permis,0.9999999
+test/permis/g9_00_n2.jpg,permis,test,9,permis-9-0,FACTICE,cour,2,8,permis,1.0
+test/permis/g9_00_n3.jpg,permis,test,9,permis-9-0,FACTICE,cour,3,8,permis,1.0
+test/permis/g9_01_n0.jpg,permis,test,9,permis-9-1,FACTICE,cour,0,8,permis,1.0
+test/permis/g9_01_n1.jpg,permis,test,9,permis-9-1,FACTICE,cour,1,8,permis,1.0
+test/permis/g9_01_n2.jpg,permis,test,9,permis-9-1,FACTICE,cour,2,8,permis,0.9999999
+test/permis/g9_01_n3.jpg,permis,test,9,permis-9-1,FACTICE,cour,3,8,permis,1.0
+test/permis/g9_02_n0.jpg,permis,test,9,permis-9-2,EL MAQUETTE,cour,0,8,permis,1.0
+test/permis/g9_02_n1.jpg,permis,test,9,permis-9-2,EL MAQUETTE,cour,1,8,permis,1.0
+test/permis/g9_02_n2.jpg,permis,test,9,permis-9-2,EL MAQUETTE,cour,2,8,permis,1.0
+test/permis/g9_02_n3.jpg,permis,test,9,permis-9-2,EL MAQUETTE,cour,3,8,permis,1.0
+test/permis/g9_03_n0.jpg,permis,test,9,permis-9-3,FACTICE,cour,0,8,permis,1.0
+test/permis/g9_03_n1.jpg,permis,test,9,permis-9-3,FACTICE,cour,1,8,permis,1.0
+test/permis/g9_03_n2.jpg,permis,test,9,permis-9-3,FACTICE,cour,2,8,permis,1.0
+test/permis/g9_03_n3.jpg,permis,test,9,permis-9-3,FACTICE,cour,3,8,permis,1.0
+test/permis/g9_04_n0.jpg,permis,test,9,permis-9-4,ECHANTILLON,cour,0,8,permis,1.0
+test/permis/g9_04_n1.jpg,permis,test,9,permis-9-4,ECHANTILLON,cour,1,8,permis,1.0
+test/permis/g9_04_n2.jpg,permis,test,9,permis-9-4,ECHANTILLON,cour,2,8,permis,1.0
+test/permis/g9_04_n3.jpg,permis,test,9,permis-9-4,ECHANTILLON,cour,3,8,permis,0.9999999
+test/photo_identite/g8_00_n0.jpg,photo_identite,test,8,photo_identite-8-0,FACTICE,trebuc,0,9,photo_identite,1.0
+test/photo_identite/g8_00_n1.jpg,photo_identite,test,8,photo_identite-8-0,FACTICE,trebuc,1,9,photo_identite,0.99999964
+test/photo_identite/g8_00_n2.jpg,photo_identite,test,8,photo_identite-8-0,FACTICE,trebuc,2,9,photo_identite,0.9999999
+test/photo_identite/g8_00_n3.jpg,photo_identite,test,8,photo_identite-8-0,FACTICE,trebuc,3,9,photo_identite,0.99999964
+test/photo_identite/g8_01_n0.jpg,photo_identite,test,8,photo_identite-8-1,EL MAQUETTE,trebuc,0,9,photo_identite,0.9999999
+test/photo_identite/g8_01_n1.jpg,photo_identite,test,8,photo_identite-8-1,EL MAQUETTE,trebuc,1,9,photo_identite,1.0
+test/photo_identite/g8_01_n2.jpg,photo_identite,test,8,photo_identite-8-1,EL MAQUETTE,trebuc,2,9,photo_identite,0.99999976
+test/photo_identite/g8_01_n3.jpg,photo_identite,test,8,photo_identite-8-1,EL MAQUETTE,trebuc,3,9,photo_identite,1.0
+test/photo_identite/g8_02_n0.jpg,photo_identite,test,8,photo_identite-8-2,FACTICE,trebuc,0,9,photo_identite,1.0
+test/photo_identite/g8_02_n1.jpg,photo_identite,test,8,photo_identite-8-2,FACTICE,trebuc,1,9,photo_identite,0.9999994
+test/photo_identite/g8_02_n2.jpg,photo_identite,test,8,photo_identite-8-2,FACTICE,trebuc,2,9,photo_identite,0.9999999
+test/photo_identite/g8_02_n3.jpg,photo_identite,test,8,photo_identite-8-2,FACTICE,trebuc,3,9,photo_identite,0.9999999
+test/photo_identite/g8_03_n0.jpg,photo_identite,test,8,photo_identite-8-3,ECHANTILLON,trebuc,0,9,photo_identite,0.9999999
+test/photo_identite/g8_03_n1.jpg,photo_identite,test,8,photo_identite-8-3,ECHANTILLON,trebuc,1,9,photo_identite,0.9999999
+test/photo_identite/g8_03_n2.jpg,photo_identite,test,8,photo_identite-8-3,ECHANTILLON,trebuc,2,9,photo_identite,0.9999999
+test/photo_identite/g8_03_n3.jpg,photo_identite,test,8,photo_identite-8-3,ECHANTILLON,trebuc,3,9,photo_identite,1.0
+test/photo_identite/g8_04_n0.jpg,photo_identite,test,8,photo_identite-8-4,ECHANTILLON,trebuc,0,9,photo_identite,0.9999999
+test/photo_identite/g8_04_n1.jpg,photo_identite,test,8,photo_identite-8-4,ECHANTILLON,trebuc,1,9,photo_identite,0.99999976
+test/photo_identite/g8_04_n2.jpg,photo_identite,test,8,photo_identite-8-4,ECHANTILLON,trebuc,2,9,photo_identite,0.9999999
+test/photo_identite/g8_04_n3.jpg,photo_identite,test,8,photo_identite-8-4,ECHANTILLON,trebuc,3,9,photo_identite,1.0
+test/photo_identite/g9_00_n0.jpg,photo_identite,test,9,photo_identite-9-0,ECHANTILLON,cour,0,9,photo_identite,0.99999964
+test/photo_identite/g9_00_n1.jpg,photo_identite,test,9,photo_identite-9-0,ECHANTILLON,cour,1,9,photo_identite,0.9999988
+test/photo_identite/g9_00_n2.jpg,photo_identite,test,9,photo_identite-9-0,ECHANTILLON,cour,2,9,photo_identite,0.9999974
+test/photo_identite/g9_00_n3.jpg,photo_identite,test,9,photo_identite-9-0,ECHANTILLON,cour,3,9,photo_identite,1.0
+test/photo_identite/g9_01_n0.jpg,photo_identite,test,9,photo_identite-9-1,FACTICE,cour,0,9,photo_identite,0.9999993
+test/photo_identite/g9_01_n1.jpg,photo_identite,test,9,photo_identite-9-1,FACTICE,cour,1,9,photo_identite,0.999997
+test/photo_identite/g9_01_n2.jpg,photo_identite,test,9,photo_identite-9-1,FACTICE,cour,2,9,photo_identite,0.9999994
+test/photo_identite/g9_01_n3.jpg,photo_identite,test,9,photo_identite-9-1,FACTICE,cour,3,9,photo_identite,0.99999774
+test/photo_identite/g9_02_n0.jpg,photo_identite,test,9,photo_identite-9-2,FACTICE,cour,0,9,photo_identite,1.0
+test/photo_identite/g9_02_n1.jpg,photo_identite,test,9,photo_identite-9-2,FACTICE,cour,1,9,photo_identite,0.9999999
+test/photo_identite/g9_02_n2.jpg,photo_identite,test,9,photo_identite-9-2,FACTICE,cour,2,9,photo_identite,0.9999999
+test/photo_identite/g9_02_n3.jpg,photo_identite,test,9,photo_identite-9-2,FACTICE,cour,3,9,photo_identite,0.9999999
+test/photo_identite/g9_03_n0.jpg,photo_identite,test,9,photo_identite-9-3,EL MAQUETTE,cour,0,9,photo_identite,0.99999726
+test/photo_identite/g9_03_n1.jpg,photo_identite,test,9,photo_identite-9-3,EL MAQUETTE,cour,1,9,photo_identite,0.9999975
+test/photo_identite/g9_03_n2.jpg,photo_identite,test,9,photo_identite-9-3,EL MAQUETTE,cour,2,9,photo_identite,0.9999993
+test/photo_identite/g9_03_n3.jpg,photo_identite,test,9,photo_identite-9-3,EL MAQUETTE,cour,3,9,photo_identite,0.9999995
+test/photo_identite/g9_04_n0.jpg,photo_identite,test,9,photo_identite-9-4,FACTICE,cour,0,9,photo_identite,0.9999999
+test/photo_identite/g9_04_n1.jpg,photo_identite,test,9,photo_identite-9-4,FACTICE,cour,1,9,photo_identite,0.9999999
+test/photo_identite/g9_04_n2.jpg,photo_identite,test,9,photo_identite-9-4,FACTICE,cour,2,9,photo_identite,0.9999999
+test/photo_identite/g9_04_n3.jpg,photo_identite,test,9,photo_identite-9-4,FACTICE,cour,3,9,photo_identite,1.0
+test/timbre/g8_00_n0.jpg,timbre,test,8,timbre-8-0,ECHANTILLON,trebuc,0,10,timbre,0.9999999
+test/timbre/g8_00_n1.jpg,timbre,test,8,timbre-8-0,ECHANTILLON,trebuc,1,10,timbre,0.99999964
+test/timbre/g8_00_n2.jpg,timbre,test,8,timbre-8-0,ECHANTILLON,trebuc,2,10,timbre,0.9999999
+test/timbre/g8_00_n3.jpg,timbre,test,8,timbre-8-0,ECHANTILLON,trebuc,3,10,timbre,0.99999976
+test/timbre/g8_01_n0.jpg,timbre,test,8,timbre-8-1,FACTICE,trebuc,0,10,timbre,0.9999999
+test/timbre/g8_01_n1.jpg,timbre,test,8,timbre-8-1,FACTICE,trebuc,1,10,timbre,0.99999976
+test/timbre/g8_01_n2.jpg,timbre,test,8,timbre-8-1,FACTICE,trebuc,2,10,timbre,0.99999774
+test/timbre/g8_01_n3.jpg,timbre,test,8,timbre-8-1,FACTICE,trebuc,3,10,timbre,0.99999845
+test/timbre/g8_02_n0.jpg,timbre,test,8,timbre-8-2,EL MAQUETTE,trebuc,0,10,timbre,0.9999999
+test/timbre/g8_02_n1.jpg,timbre,test,8,timbre-8-2,EL MAQUETTE,trebuc,1,10,timbre,0.99999964
+test/timbre/g8_02_n2.jpg,timbre,test,8,timbre-8-2,EL MAQUETTE,trebuc,2,10,timbre,0.9999962
+test/timbre/g8_02_n3.jpg,timbre,test,8,timbre-8-2,EL MAQUETTE,trebuc,3,10,timbre,0.99999905
+test/timbre/g8_03_n0.jpg,timbre,test,8,timbre-8-3,FACTICE,trebuc,0,10,timbre,0.9999999
+test/timbre/g8_03_n1.jpg,timbre,test,8,timbre-8-3,FACTICE,trebuc,1,10,timbre,0.9999995
+test/timbre/g8_03_n2.jpg,timbre,test,8,timbre-8-3,FACTICE,trebuc,2,10,timbre,0.9999988
+test/timbre/g8_03_n3.jpg,timbre,test,8,timbre-8-3,FACTICE,trebuc,3,10,timbre,0.99999833
+test/timbre/g8_04_n0.jpg,timbre,test,8,timbre-8-4,FACTICE,trebuc,0,10,timbre,0.9999999
+test/timbre/g8_04_n1.jpg,timbre,test,8,timbre-8-4,FACTICE,trebuc,1,10,timbre,0.99999964
+test/timbre/g8_04_n2.jpg,timbre,test,8,timbre-8-4,FACTICE,trebuc,2,10,timbre,0.99999714
+test/timbre/g8_04_n3.jpg,timbre,test,8,timbre-8-4,FACTICE,trebuc,3,10,timbre,0.9999844
+test/timbre/g9_00_n0.jpg,timbre,test,9,timbre-9-0,FACTICE,cour,0,10,timbre,0.999997
+test/timbre/g9_00_n1.jpg,timbre,test,9,timbre-9-0,FACTICE,cour,1,10,timbre,0.9999962
+test/timbre/g9_00_n2.jpg,timbre,test,9,timbre-9-0,FACTICE,cour,2,10,timbre,0.99999535
+test/timbre/g9_00_n3.jpg,timbre,test,9,timbre-9-0,FACTICE,cour,3,10,timbre,0.9999976
+test/timbre/g9_01_n0.jpg,timbre,test,9,timbre-9-1,FACTICE,cour,0,10,timbre,0.99999726
+test/timbre/g9_01_n1.jpg,timbre,test,9,timbre-9-1,FACTICE,cour,1,10,timbre,0.9999987
+test/timbre/g9_01_n2.jpg,timbre,test,9,timbre-9-1,FACTICE,cour,2,10,timbre,0.9999958
+test/timbre/g9_01_n3.jpg,timbre,test,9,timbre-9-1,FACTICE,cour,3,10,timbre,0.9999962
+test/timbre/g9_02_n0.jpg,timbre,test,9,timbre-9-2,FACTICE,cour,0,10,timbre,0.99999607
+test/timbre/g9_02_n1.jpg,timbre,test,9,timbre-9-2,FACTICE,cour,1,10,timbre,0.9999982
+test/timbre/g9_02_n2.jpg,timbre,test,9,timbre-9-2,FACTICE,cour,2,10,timbre,0.99999475
+test/timbre/g9_02_n3.jpg,timbre,test,9,timbre-9-2,FACTICE,cour,3,10,timbre,0.99999917
+test/timbre/g9_03_n0.jpg,timbre,test,9,timbre-9-3,EL MAQUETTE,cour,0,10,timbre,0.9999968
+test/timbre/g9_03_n1.jpg,timbre,test,9,timbre-9-3,EL MAQUETTE,cour,1,10,timbre,0.99999833
+test/timbre/g9_03_n2.jpg,timbre,test,9,timbre-9-3,EL MAQUETTE,cour,2,10,timbre,0.99999726
+test/timbre/g9_03_n3.jpg,timbre,test,9,timbre-9-3,EL MAQUETTE,cour,3,10,timbre,0.9999968
+test/timbre/g9_04_n0.jpg,timbre,test,9,timbre-9-4,FACTICE,cour,0,10,timbre,0.999997
+test/timbre/g9_04_n1.jpg,timbre,test,9,timbre-9-4,FACTICE,cour,1,10,timbre,0.9999969
+test/timbre/g9_04_n2.jpg,timbre,test,9,timbre-9-4,FACTICE,cour,2,10,timbre,0.9999794
+test/timbre/g9_04_n3.jpg,timbre,test,9,timbre-9-4,FACTICE,cour,3,10,timbre,0.99999976

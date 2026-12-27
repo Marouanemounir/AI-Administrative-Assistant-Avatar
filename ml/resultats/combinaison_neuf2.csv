@@ -1,0 +1,353 @@
+fichier,classe,jeu,gabarit,document,nom,police,niveau,image,conf_image,texte_lu,conf_texte,decision
+neuf2/acte_naissance/g40_00_n0.jpg,acte_naissance,neuf2,40,acte_naissance-40-0,FIGURANT,ebrima,0,acte_naissance,0.978,acte_naissance,0.982,acte_naissance
+neuf2/acte_naissance/g40_00_n2.jpg,acte_naissance,neuf2,40,acte_naissance-40-0,FIGURANT,ebrima,2,acte_naissance,0.96,acte_naissance,0.98,acte_naissance
+neuf2/acte_naissance/g40_01_n1.jpg,acte_naissance,neuf2,40,acte_naissance-40-1,FIGURANT,ebrima,1,acte_naissance,0.972,acte_naissance,0.965,acte_naissance
+neuf2/acte_naissance/g40_01_n3.jpg,acte_naissance,neuf2,40,acte_naissance-40-1,FIGURANT,ebrima,3,acte_naissance,0.959,acte_naissance,0.313,demander
+neuf2/acte_naissance/g41_00_n0.jpg,acte_naissance,neuf2,41,acte_naissance-41-0,IRREEL,gadugi,0,acte_naissance,0.975,acte_naissance,0.975,acte_naissance
+neuf2/acte_naissance/g41_00_n2.jpg,acte_naissance,neuf2,41,acte_naissance-41-0,IRREEL,gadugi,2,acte_naissance,0.938,acte_naissance,0.974,acte_naissance
+neuf2/acte_naissance/g41_01_n1.jpg,acte_naissance,neuf2,41,acte_naissance-41-1,IRREEL,gadugi,1,acte_naissance,0.962,acte_naissance,0.959,acte_naissance
+neuf2/acte_naissance/g41_01_n3.jpg,acte_naissance,neuf2,41,acte_naissance-41-1,IRREEL,gadugi,3,acte_naissance,0.965,acte_naissance,0.929,acte_naissance
+neuf2/acte_naissance/g42_00_n0.jpg,acte_naissance,neuf2,42,acte_naissance-42-0,EL PASTICHE,malgun,0,acte_naissance,0.944,acte_naissance,0.967,acte_naissance
+neuf2/acte_naissance/g42_00_n2.jpg,acte_naissance,neuf2,42,acte_naissance-42-0,EL PASTICHE,malgun,2,acte_naissance,0.958,acte_naissance,0.968,acte_naissance
+neuf2/acte_naissance/g42_01_n1.jpg,acte_naissance,neuf2,42,acte_naissance-42-1,FIGURANT,malgun,1,acte_naissance,0.929,acte_naissance,0.958,acte_naissance
+neuf2/acte_naissance/g42_01_n3.jpg,acte_naissance,neuf2,42,acte_naissance-42-1,FIGURANT,malgun,3,acte_naissance,0.931,acte_naissance,0.289,demander
+neuf2/acte_naissance/g43_00_n0.jpg,acte_naissance,neuf2,43,acte_naissance-43-0,EL PASTICHE,pala,0,acte_naissance,0.963,acte_naissance,0.973,acte_naissance
+neuf2/acte_naissance/g43_00_n2.jpg,acte_naissance,neuf2,43,acte_naissance-43-0,EL PASTICHE,pala,2,acte_naissance,0.96,acte_naissance,0.969,acte_naissance
+neuf2/acte_naissance/g43_01_n1.jpg,acte_naissance,neuf2,43,acte_naissance-43-1,FIGURANT,pala,1,acte_naissance,0.95,acte_naissance,0.977,acte_naissance
+neuf2/acte_naissance/g43_01_n3.jpg,acte_naissance,neuf2,43,acte_naissance-43-1,FIGURANT,pala,3,acte_naissance,0.962,acte_naissance,0.962,acte_naissance
+neuf2/acte_naissance/g44_00_n0.jpg,acte_naissance,neuf2,44,acte_naissance-44-0,FIGURANT,ebrima,0,acte_naissance,0.977,acte_naissance,0.934,acte_naissance
+neuf2/acte_naissance/g44_00_n2.jpg,acte_naissance,neuf2,44,acte_naissance-44-0,FIGURANT,ebrima,2,acte_naissance,0.947,acte_naissance,0.932,acte_naissance
+neuf2/acte_naissance/g44_01_n1.jpg,acte_naissance,neuf2,44,acte_naissance-44-1,IRREEL,ebrima,1,acte_naissance,0.976,acte_naissance,0.943,acte_naissance
+neuf2/acte_naissance/g44_01_n3.jpg,acte_naissance,neuf2,44,acte_naissance-44-1,IRREEL,ebrima,3,acte_naissance,0.968,acte_naissance,0.959,acte_naissance
+neuf2/acte_naissance/g45_00_n0.jpg,acte_naissance,neuf2,45,acte_naissance-45-0,IRREEL,gadugi,0,acte_naissance,0.937,acte_naissance,0.932,acte_naissance
+neuf2/acte_naissance/g45_00_n2.jpg,acte_naissance,neuf2,45,acte_naissance-45-0,IRREEL,gadugi,2,acte_naissance,0.962,acte_naissance,0.936,acte_naissance
+neuf2/acte_naissance/g45_01_n1.jpg,acte_naissance,neuf2,45,acte_naissance-45-1,BENLEURRE,gadugi,1,acte_naissance,0.957,acte_naissance,0.937,acte_naissance
+neuf2/acte_naissance/g45_01_n3.jpg,acte_naissance,neuf2,45,acte_naissance-45-1,BENLEURRE,gadugi,3,acte_naissance,0.946,acte_naissance,0.924,acte_naissance
+neuf2/acte_naissance/g46_00_n0.jpg,acte_naissance,neuf2,46,acte_naissance-46-0,EL PASTICHE,malgun,0,acte_naissance,0.986,acte_naissance,0.938,acte_naissance
+neuf2/acte_naissance/g46_00_n2.jpg,acte_naissance,neuf2,46,acte_naissance-46-0,EL PASTICHE,malgun,2,acte_naissance,0.974,acte_naissance,0.938,acte_naissance
+neuf2/acte_naissance/g46_01_n1.jpg,acte_naissance,neuf2,46,acte_naissance-46-1,EL PASTICHE,malgun,1,acte_naissance,0.968,acte_naissance,0.935,acte_naissance
+neuf2/acte_naissance/g46_01_n3.jpg,acte_naissance,neuf2,46,acte_naissance-46-1,EL PASTICHE,malgun,3,acte_naissance,0.939,acte_naissance,0.932,acte_naissance
+neuf2/acte_naissance/g47_00_n0.jpg,acte_naissance,neuf2,47,acte_naissance-47-0,FIGURANT,pala,0,acte_naissance,0.948,acte_naissance,0.924,acte_naissance
+neuf2/acte_naissance/g47_00_n2.jpg,acte_naissance,neuf2,47,acte_naissance-47-0,FIGURANT,pala,2,acte_naissance,0.966,acte_naissance,0.901,acte_naissance
+neuf2/acte_naissance/g47_01_n1.jpg,acte_naissance,neuf2,47,acte_naissance-47-1,FIGURANT,pala,1,acte_naissance,0.95,acte_naissance,0.927,acte_naissance
+neuf2/acte_naissance/g47_01_n3.jpg,acte_naissance,neuf2,47,acte_naissance-47-1,FIGURANT,pala,3,acte_naissance,0.949,acte_naissance,0.896,acte_naissance
+neuf2/autre/g40_00_n0.jpg,autre,neuf2,40,autre-40-0,FIGURANT,ebrima,0,timbre,0.755,autre,0.336,demander
+neuf2/autre/g40_00_n2.jpg,autre,neuf2,40,autre-40-0,FIGURANT,ebrima,2,timbre,0.887,autre,0.336,demander
+neuf2/autre/g40_01_n1.jpg,autre,neuf2,40,autre-40-1,EL PASTICHE,ebrima,1,autre,0.545,timbre,0.337,demander
+neuf2/autre/g40_01_n3.jpg,autre,neuf2,40,autre-40-1,EL PASTICHE,ebrima,3,autre,0.884,timbre,0.337,demander
+neuf2/autre/g41_00_n0.jpg,autre,neuf2,41,autre-41-0,EL PASTICHE,gadugi,0,declaration_perte,0.98,autre,0.208,demander
+neuf2/autre/g41_00_n2.jpg,autre,neuf2,41,autre-41-0,EL PASTICHE,gadugi,2,declaration_perte,0.957,autre,0.209,demander
+neuf2/autre/g41_01_n1.jpg,autre,neuf2,41,autre-41-1,BENLEURRE,gadugi,1,declaration_perte,0.844,certificat_residence,0.244,demander
+neuf2/autre/g41_01_n3.jpg,autre,neuf2,41,autre-41-1,BENLEURRE,gadugi,3,declaration_perte,0.943,certificat_residence,0.208,demander
+neuf2/autre/g42_00_n0.jpg,autre,neuf2,42,autre-42-0,FIGURANT,malgun,0,declaration_perte,0.952,certificat_residence,0.621,demander
+neuf2/autre/g42_00_n2.jpg,autre,neuf2,42,autre-42-0,FIGURANT,malgun,2,declaration_perte,0.561,certificat_residence,0.606,demander
+neuf2/autre/g42_01_n1.jpg,autre,neuf2,42,autre-42-1,FIGURANT,malgun,1,declaration_perte,0.948,certificat_residence,0.61,demander
+neuf2/autre/g42_01_n3.jpg,autre,neuf2,42,autre-42-1,FIGURANT,malgun,3,declaration_perte,0.745,certificat_residence,0.61,demander
+neuf2/autre/g43_00_n0.jpg,autre,neuf2,43,autre-43-0,FIGURANT,pala,0,autre,0.482,autre,0.483,demander
+neuf2/autre/g43_00_n2.jpg,autre,neuf2,43,autre-43-0,FIGURANT,pala,2,timbre,0.717,autre,0.491,demander
+neuf2/autre/g43_01_n1.jpg,autre,neuf2,43,autre-43-1,IRREEL,pala,1,timbre,0.614,autre,0.51,demander
+neuf2/autre/g43_01_n3.jpg,autre,neuf2,43,autre-43-1,IRREEL,pala,3,timbre,0.623,autre,0.479,demander
+neuf2/autre/g44_00_n0.jpg,autre,neuf2,44,autre-44-0,EL PASTICHE,ebrima,0,autre,0.971,autre,0.38,demander
+neuf2/autre/g44_00_n2.jpg,autre,neuf2,44,autre-44-0,EL PASTICHE,ebrima,2,autre,0.857,autre,0.38,demander
+neuf2/autre/g44_01_n1.jpg,autre,neuf2,44,autre-44-1,IRREEL,ebrima,1,autre,0.953,autre,0.488,demander
+neuf2/autre/g44_01_n3.jpg,autre,neuf2,44,autre-44-1,IRREEL,ebrima,3,autre,0.947,autre,0.488,demander
+neuf2/autre/g45_00_n0.jpg,autre,neuf2,45,autre-45-0,BENLEURRE,gadugi,0,declaration_perte,0.896,autre,0.244,demander
+neuf2/autre/g45_00_n2.jpg,autre,neuf2,45,autre-45-0,BENLEURRE,gadugi,2,declaration_perte,0.784,autre,0.236,demander
+neuf2/autre/g45_01_n1.jpg,autre,neuf2,45,autre-45-1,IRREEL,gadugi,1,declaration_perte,0.844,autre,0.212,demander
+neuf2/autre/g45_01_n3.jpg,autre,neuf2,45,autre-45-1,IRREEL,gadugi,3,acte_naissance,0.491,autre,0.212,demander
+neuf2/autre/g46_00_n0.jpg,autre,neuf2,46,autre-46-0,EL PASTICHE,malgun,0,timbre,0.781,autre,0.454,demander
+neuf2/autre/g46_00_n2.jpg,autre,neuf2,46,autre-46-0,EL PASTICHE,malgun,2,timbre,0.818,autre,0.454,demander
+neuf2/autre/g46_01_n1.jpg,autre,neuf2,46,autre-46-1,FIGURANT,malgun,1,timbre,0.624,autre,0.357,demander
+neuf2/autre/g46_01_n3.jpg,autre,neuf2,46,autre-46-1,FIGURANT,malgun,3,declaration_perte,0.38,autre,0.357,demander
+neuf2/autre/g47_00_n0.jpg,autre,neuf2,47,autre-47-0,BENLEURRE,pala,0,autre,0.988,photo_identite,0.312,demander
+neuf2/autre/g47_00_n2.jpg,autre,neuf2,47,autre-47-0,BENLEURRE,pala,2,autre,0.971,photo_identite,0.312,demander
+neuf2/autre/g47_01_n1.jpg,autre,neuf2,47,autre-47-1,IRREEL,pala,1,autre,0.974,photo_identite,0.305,demander
+neuf2/autre/g47_01_n3.jpg,autre,neuf2,47,autre-47-1,IRREEL,pala,3,autre,0.98,photo_identite,0.305,demander
+neuf2/certificat_medical/g40_00_n0.jpg,certificat_medical,neuf2,40,certificat_medical-40-0,EL PASTICHE,ebrima,0,certificat_medical,0.973,certificat_medical,0.987,certificat_medical
+neuf2/certificat_medical/g40_00_n2.jpg,certificat_medical,neuf2,40,certificat_medical-40-0,EL PASTICHE,ebrima,2,certificat_medical,0.958,certificat_medical,0.987,certificat_medical
+neuf2/certificat_medical/g40_01_n1.jpg,certificat_medical,neuf2,40,certificat_medical-40-1,FIGURANT,ebrima,1,certificat_medical,0.977,certificat_medical,0.987,certificat_medical
+neuf2/certificat_medical/g40_01_n3.jpg,certificat_medical,neuf2,40,certificat_medical-40-1,FIGURANT,ebrima,3,certificat_medical,0.97,certificat_medical,0.491,demander
+neuf2/certificat_medical/g41_00_n0.jpg,certificat_medical,neuf2,41,certificat_medical-41-0,FIGURANT,gadugi,0,certificat_medical,0.965,certificat_medical,0.982,certificat_medical
+neuf2/certificat_medical/g41_00_n2.jpg,certificat_medical,neuf2,41,certificat_medical-41-0,FIGURANT,gadugi,2,certificat_medical,0.966,certificat_medical,0.983,certificat_medical
+neuf2/certificat_medical/g41_01_n1.jpg,certificat_medical,neuf2,41,certificat_medical-41-1,FIGURANT,gadugi,1,certificat_medical,0.963,certificat_medical,0.987,certificat_medical
+neuf2/certificat_medical/g41_01_n3.jpg,certificat_medical,neuf2,41,certificat_medical-41-1,FIGURANT,gadugi,3,certificat_medical,0.937,certificat_medical,0.985,certificat_medical
+neuf2/certificat_medical/g42_00_n0.jpg,certificat_medical,neuf2,42,certificat_medical-42-0,BENLEURRE,malgun,0,certificat_medical,0.965,certificat_medical,0.983,certificat_medical
+neuf2/certificat_medical/g42_00_n2.jpg,certificat_medical,neuf2,42,certificat_medical-42-0,BENLEURRE,malgun,2,certificat_medical,0.969,certificat_medical,0.984,certificat_medical
+neuf2/certificat_medical/g42_01_n1.jpg,certificat_medical,neuf2,42,certificat_medical-42-1,BENLEURRE,malgun,1,certificat_medical,0.962,certificat_medical,0.986,certificat_medical
+neuf2/certificat_medical/g42_01_n3.jpg,certificat_medical,neuf2,42,certificat_medical-42-1,BENLEURRE,malgun,3,certificat_medical,0.955,certificat_medical,0.983,certificat_medical
+neuf2/certificat_medical/g43_00_n0.jpg,certificat_medical,neuf2,43,certificat_medical-43-0,FIGURANT,pala,0,certificat_medical,0.981,certificat_medical,0.984,certificat_medical
+neuf2/certificat_medical/g43_00_n2.jpg,certificat_medical,neuf2,43,certificat_medical-43-0,FIGURANT,pala,2,certificat_medical,0.973,certificat_medical,0.985,certificat_medical
+neuf2/certificat_medical/g43_01_n1.jpg,certificat_medical,neuf2,43,certificat_medical-43-1,BENLEURRE,pala,1,certificat_medical,0.976,certificat_medical,0.984,certificat_medical
+neuf2/certificat_medical/g43_01_n3.jpg,certificat_medical,neuf2,43,certificat_medical-43-1,BENLEURRE,pala,3,certificat_medical,0.972,certificat_medical,0.894,certificat_medical
+neuf2/certificat_medical/g44_00_n0.jpg,certificat_medical,neuf2,44,certificat_medical-44-0,FIGURANT,ebrima,0,certificat_medical,0.978,certificat_medical,0.976,certificat_medical
+neuf2/certificat_medical/g44_00_n2.jpg,certificat_medical,neuf2,44,certificat_medical-44-0,FIGURANT,ebrima,2,certificat_medical,0.957,certificat_medical,0.975,certificat_medical
+neuf2/certificat_medical/g44_01_n1.jpg,certificat_medical,neuf2,44,certificat_medical-44-1,IRREEL,ebrima,1,certificat_medical,0.955,certificat_medical,0.977,certificat_medical
+neuf2/certificat_medical/g44_01_n3.jpg,certificat_medical,neuf2,44,certificat_medical-44-1,IRREEL,ebrima,3,certificat_medical,0.969,certificat_medical,0.976,certificat_medical
+neuf2/certificat_medical/g45_00_n0.jpg,certificat_medical,neuf2,45,certificat_medical-45-0,EL PASTICHE,gadugi,0,certificat_medical,0.975,certificat_medical,0.978,certificat_medical
+neuf2/certificat_medical/g45_00_n2.jpg,certificat_medical,neuf2,45,certificat_medical-45-0,EL PASTICHE,gadugi,2,certificat_medical,0.967,certificat_medical,0.98,certificat_medical
+neuf2/certificat_medical/g45_01_n1.jpg,certificat_medical,neuf2,45,certificat_medical-45-1,IRREEL,gadugi,1,certificat_medical,0.963,certificat_medical,0.98,certificat_medical
+neuf2/certificat_medical/g45_01_n3.jpg,certificat_medical,neuf2,45,certificat_medical-45-1,IRREEL,gadugi,3,certificat_medical,0.966,certificat_medical,0.98,certificat_medical
+neuf2/certificat_medical/g46_00_n0.jpg,certificat_medical,neuf2,46,certificat_medical-46-0,IRREEL,malgun,0,certificat_medical,0.977,certificat_medical,0.988,certificat_medical
+neuf2/certificat_medical/g46_00_n2.jpg,certificat_medical,neuf2,46,certificat_medical-46-0,IRREEL,malgun,2,certificat_medical,0.971,certificat_medical,0.986,certificat_medical
+neuf2/certificat_medical/g46_01_n1.jpg,certificat_medical,neuf2,46,certificat_medical-46-1,BENLEURRE,malgun,1,certificat_medical,0.976,certificat_medical,0.98,certificat_medical
+neuf2/certificat_medical/g46_01_n3.jpg,certificat_medical,neuf2,46,certificat_medical-46-1,BENLEURRE,malgun,3,certificat_medical,0.969,photo_identite,0.568,demander
+neuf2/certificat_medical/g47_00_n0.jpg,certificat_medical,neuf2,47,certificat_medical-47-0,FIGURANT,pala,0,certificat_medical,0.974,certificat_medical,0.978,certificat_medical
+neuf2/certificat_medical/g47_00_n2.jpg,certificat_medical,neuf2,47,certificat_medical-47-0,FIGURANT,pala,2,certificat_medical,0.972,certificat_medical,0.98,certificat_medical
+neuf2/certificat_medical/g47_01_n1.jpg,certificat_medical,neuf2,47,certificat_medical-47-1,BENLEURRE,pala,1,certificat_medical,0.961,certificat_medical,0.985,certificat_medical
+neuf2/certificat_medical/g47_01_n3.jpg,certificat_medical,neuf2,47,certificat_medical-47-1,BENLEURRE,pala,3,certificat_medical,0.972,certificat_medical,0.985,certificat_medical
+neuf2/certificat_residence/g40_00_n0.jpg,certificat_residence,neuf2,40,certificat_residence-40-0,FIGURANT,ebrima,0,certificat_residence,0.976,certificat_residence,0.988,certificat_residence
+neuf2/certificat_residence/g40_00_n2.jpg,certificat_residence,neuf2,40,certificat_residence-40-0,FIGURANT,ebrima,2,certificat_residence,0.954,certificat_residence,0.988,certificat_residence
+neuf2/certificat_residence/g40_01_n1.jpg,certificat_residence,neuf2,40,certificat_residence-40-1,BENLEURRE,ebrima,1,certificat_residence,0.964,certificat_residence,0.978,certificat_residence
+neuf2/certificat_residence/g40_01_n3.jpg,certificat_residence,neuf2,40,certificat_residence-40-1,BENLEURRE,ebrima,3,certificat_residence,0.95,certificat_residence,0.975,certificat_residence
+neuf2/certificat_residence/g41_00_n0.jpg,certificat_residence,neuf2,41,certificat_residence-41-0,IRREEL,gadugi,0,certificat_residence,0.904,certificat_residence,0.973,certificat_residence
+neuf2/certificat_residence/g41_00_n2.jpg,certificat_residence,neuf2,41,certificat_residence-41-0,IRREEL,gadugi,2,certificat_residence,0.718,certificat_residence,0.973,certificat_residence
+neuf2/certificat_residence/g41_01_n1.jpg,certificat_residence,neuf2,41,certificat_residence-41-1,IRREEL,gadugi,1,certificat_residence,0.743,certificat_residence,0.965,certificat_residence
+neuf2/certificat_residence/g41_01_n3.jpg,certificat_residence,neuf2,41,certificat_residence-41-1,IRREEL,gadugi,3,certificat_residence,0.89,certificat_residence,0.953,certificat_residence
+neuf2/certificat_residence/g42_00_n0.jpg,certificat_residence,neuf2,42,certificat_residence-42-0,FIGURANT,malgun,0,certificat_residence,0.956,certificat_residence,0.983,certificat_residence
+neuf2/certificat_residence/g42_00_n2.jpg,certificat_residence,neuf2,42,certificat_residence-42-0,FIGURANT,malgun,2,certificat_residence,0.974,certificat_residence,0.983,certificat_residence
+neuf2/certificat_residence/g42_01_n1.jpg,certificat_residence,neuf2,42,certificat_residence-42-1,EL PASTICHE,malgun,1,certificat_residence,0.955,certificat_residence,0.982,certificat_residence
+neuf2/certificat_residence/g42_01_n3.jpg,certificat_residence,neuf2,42,certificat_residence-42-1,EL PASTICHE,malgun,3,certificat_residence,0.942,certificat_residence,0.94,certificat_residence
+neuf2/certificat_residence/g43_00_n0.jpg,certificat_residence,neuf2,43,certificat_residence-43-0,EL PASTICHE,pala,0,certificat_residence,0.937,certificat_residence,0.987,certificat_residence
+neuf2/certificat_residence/g43_00_n2.jpg,certificat_residence,neuf2,43,certificat_residence-43-0,EL PASTICHE,pala,2,certificat_residence,0.944,certificat_residence,0.986,certificat_residence
+neuf2/certificat_residence/g43_01_n1.jpg,certificat_residence,neuf2,43,certificat_residence-43-1,IRREEL,pala,1,certificat_residence,0.962,certificat_residence,0.981,certificat_residence
+neuf2/certificat_residence/g43_01_n3.jpg,certificat_residence,neuf2,43,certificat_residence-43-1,IRREEL,pala,3,certificat_residence,0.942,certificat_residence,0.801,certificat_residence
+neuf2/certificat_residence/g44_00_n0.jpg,certificat_residence,neuf2,44,certificat_residence-44-0,BENLEURRE,ebrima,0,certificat_residence,0.953,certificat_residence,0.935,certificat_residence
+neuf2/certificat_residence/g44_00_n2.jpg,certificat_residence,neuf2,44,certificat_residence-44-0,BENLEURRE,ebrima,2,certificat_residence,0.884,certificat_residence,0.937,certificat_residence
+neuf2/certificat_residence/g44_01_n1.jpg,certificat_residence,neuf2,44,certificat_residence-44-1,BENLEURRE,ebrima,1,certificat_residence,0.963,certificat_residence,0.933,certificat_residence
+neuf2/certificat_residence/g44_01_n3.jpg,certificat_residence,neuf2,44,certificat_residence-44-1,BENLEURRE,ebrima,3,certificat_residence,0.928,certificat_residence,0.699,certificat_residence
+neuf2/certificat_residence/g45_00_n0.jpg,certificat_residence,neuf2,45,certificat_residence-45-0,EL PASTICHE,gadugi,0,certificat_residence,0.947,certificat_residence,0.98,certificat_residence
+neuf2/certificat_residence/g45_00_n2.jpg,certificat_residence,neuf2,45,certificat_residence-45-0,EL PASTICHE,gadugi,2,certificat_residence,0.827,certificat_residence,0.98,certificat_residence
+neuf2/certificat_residence/g45_01_n1.jpg,certificat_residence,neuf2,45,certificat_residence-45-1,EL PASTICHE,gadugi,1,certificat_residence,0.92,certificat_residence,0.976,certificat_residence
+neuf2/certificat_residence/g45_01_n3.jpg,certificat_residence,neuf2,45,certificat_residence-45-1,EL PASTICHE,gadugi,3,certificat_residence,0.628,certificat_residence,0.976,certificat_residence
+neuf2/certificat_residence/g46_00_n0.jpg,certificat_residence,neuf2,46,certificat_residence-46-0,EL PASTICHE,malgun,0,certificat_residence,0.962,certificat_residence,0.954,certificat_residence
+neuf2/certificat_residence/g46_00_n2.jpg,certificat_residence,neuf2,46,certificat_residence-46-0,EL PASTICHE,malgun,2,certificat_residence,0.934,certificat_residence,0.954,certificat_residence
+neuf2/certificat_residence/g46_01_n1.jpg,certificat_residence,neuf2,46,certificat_residence-46-1,EL PASTICHE,malgun,1,certificat_residence,0.949,certificat_residence,0.971,certificat_residence
+neuf2/certificat_residence/g46_01_n3.jpg,certificat_residence,neuf2,46,certificat_residence-46-1,EL PASTICHE,malgun,3,certificat_residence,0.955,certificat_residence,0.967,certificat_residence
+neuf2/certificat_residence/g47_00_n0.jpg,certificat_residence,neuf2,47,certificat_residence-47-0,EL PASTICHE,pala,0,certificat_residence,0.914,certificat_residence,0.929,certificat_residence
+neuf2/certificat_residence/g47_00_n2.jpg,certificat_residence,neuf2,47,certificat_residence-47-0,EL PASTICHE,pala,2,certificat_residence,0.934,certificat_residence,0.922,certificat_residence
+neuf2/certificat_residence/g47_01_n1.jpg,certificat_residence,neuf2,47,certificat_residence-47-1,EL PASTICHE,pala,1,certificat_residence,0.898,certificat_residence,0.936,certificat_residence
+neuf2/certificat_residence/g47_01_n3.jpg,certificat_residence,neuf2,47,certificat_residence-47-1,EL PASTICHE,pala,3,certificat_residence,0.934,certificat_residence,0.934,certificat_residence
+neuf2/cnie/g40_00_n0.jpg,cnie,neuf2,40,cnie-40-0,FIGURANT,ebrima,0,cnie,0.969,cnie,0.959,cnie
+neuf2/cnie/g40_00_n2.jpg,cnie,neuf2,40,cnie-40-0,FIGURANT,ebrima,2,cnie,0.962,cnie,0.952,cnie
+neuf2/cnie/g40_01_n1.jpg,cnie,neuf2,40,cnie-40-1,BENLEURRE,ebrima,1,cnie,0.93,cnie,0.964,cnie
+neuf2/cnie/g40_01_n3.jpg,cnie,neuf2,40,cnie-40-1,BENLEURRE,ebrima,3,cnie,0.97,cnie,0.372,demander
+neuf2/cnie/g41_00_n0.jpg,cnie,neuf2,41,cnie-41-0,IRREEL,gadugi,0,cnie,0.953,cnie,0.983,cnie
+neuf2/cnie/g41_00_n2.jpg,cnie,neuf2,41,cnie-41-0,IRREEL,gadugi,2,cnie,0.98,cnie,0.983,cnie
+neuf2/cnie/g41_01_n1.jpg,cnie,neuf2,41,cnie-41-1,EL PASTICHE,gadugi,1,cnie,0.97,cnie,0.982,cnie
+neuf2/cnie/g41_01_n3.jpg,cnie,neuf2,41,cnie-41-1,EL PASTICHE,gadugi,3,cnie,0.716,cnie,0.982,cnie
+neuf2/cnie/g42_00_n0.jpg,cnie,neuf2,42,cnie-42-0,EL PASTICHE,malgun,0,cnie,0.897,cnie,0.802,cnie
+neuf2/cnie/g42_00_n2.jpg,cnie,neuf2,42,cnie-42-0,EL PASTICHE,malgun,2,cnie,0.791,cnie,0.945,cnie
+neuf2/cnie/g42_01_n1.jpg,cnie,neuf2,42,cnie-42-1,EL PASTICHE,malgun,1,cnie,0.917,cnie,0.922,cnie
+neuf2/cnie/g42_01_n3.jpg,cnie,neuf2,42,cnie-42-1,EL PASTICHE,malgun,3,cnie,0.792,cnie,0.576,cnie
+neuf2/cnie/g43_00_n0.jpg,cnie,neuf2,43,cnie-43-0,IRREEL,pala,0,cnie,0.986,cnie,0.964,cnie
+neuf2/cnie/g43_00_n2.jpg,cnie,neuf2,43,cnie-43-0,IRREEL,pala,2,cnie,0.964,cnie,0.964,cnie
+neuf2/cnie/g43_01_n1.jpg,cnie,neuf2,43,cnie-43-1,FIGURANT,pala,1,cnie,0.977,cnie,0.966,cnie
+neuf2/cnie/g43_01_n3.jpg,cnie,neuf2,43,cnie-43-1,FIGURANT,pala,3,cnie,0.987,cnie,0.926,cnie
+neuf2/cnie/g44_00_n0.jpg,cnie,neuf2,44,cnie-44-0,BENLEURRE,ebrima,0,cnie,0.968,cnie,0.917,cnie
+neuf2/cnie/g44_00_n2.jpg,cnie,neuf2,44,cnie-44-0,BENLEURRE,ebrima,2,cnie,0.952,cnie,0.917,cnie
+neuf2/cnie/g44_01_n1.jpg,cnie,neuf2,44,cnie-44-1,EL PASTICHE,ebrima,1,cnie,0.962,cnie,0.928,cnie
+neuf2/cnie/g44_01_n3.jpg,cnie,neuf2,44,cnie-44-1,EL PASTICHE,ebrima,3,cnie,0.961,cnie,0.413,demander
+neuf2/cnie/g45_00_n0.jpg,cnie,neuf2,45,cnie-45-0,BENLEURRE,gadugi,0,cnie,0.984,cnie,0.98,cnie
+neuf2/cnie/g45_00_n2.jpg,cnie,neuf2,45,cnie-45-0,BENLEURRE,gadugi,2,cnie,0.988,cnie,0.98,cnie
+neuf2/cnie/g45_01_n1.jpg,cnie,neuf2,45,cnie-45-1,FIGURANT,gadugi,1,cnie,0.976,cnie,0.978,cnie
+neuf2/cnie/g45_01_n3.jpg,cnie,neuf2,45,cnie-45-1,FIGURANT,gadugi,3,cnie,0.986,cnie,0.978,cnie
+neuf2/cnie/g46_00_n0.jpg,cnie,neuf2,46,cnie-46-0,EL PASTICHE,malgun,0,cnie,0.991,cnie,0.786,cnie
+neuf2/cnie/g46_00_n2.jpg,cnie,neuf2,46,cnie-46-0,EL PASTICHE,malgun,2,cnie,0.977,cnie,0.786,cnie
+neuf2/cnie/g46_01_n1.jpg,cnie,neuf2,46,cnie-46-1,EL PASTICHE,malgun,1,cnie,0.981,cnie,0.773,cnie
+neuf2/cnie/g46_01_n3.jpg,cnie,neuf2,46,cnie-46-1,EL PASTICHE,malgun,3,cnie,0.972,cnie,0.615,cnie
+neuf2/cnie/g47_00_n0.jpg,cnie,neuf2,47,cnie-47-0,BENLEURRE,pala,0,cnie,0.855,cnie,0.88,cnie
+neuf2/cnie/g47_00_n2.jpg,cnie,neuf2,47,cnie-47-0,BENLEURRE,pala,2,cnie,0.464,cnie,0.632,demander
+neuf2/cnie/g47_01_n1.jpg,cnie,neuf2,47,cnie-47-1,EL PASTICHE,pala,1,cnie,0.586,cnie,0.848,cnie
+neuf2/cnie/g47_01_n3.jpg,cnie,neuf2,47,cnie-47-1,EL PASTICHE,pala,3,cnie,0.905,cnie,0.833,cnie
+neuf2/declaration_perte/g40_00_n0.jpg,declaration_perte,neuf2,40,declaration_perte-40-0,FIGURANT,ebrima,0,declaration_perte,0.98,declaration_perte,0.967,declaration_perte
+neuf2/declaration_perte/g40_00_n2.jpg,declaration_perte,neuf2,40,declaration_perte-40-0,FIGURANT,ebrima,2,declaration_perte,0.914,declaration_perte,0.97,declaration_perte
+neuf2/declaration_perte/g40_01_n1.jpg,declaration_perte,neuf2,40,declaration_perte-40-1,BENLEURRE,ebrima,1,declaration_perte,0.966,declaration_perte,0.968,declaration_perte
+neuf2/declaration_perte/g40_01_n3.jpg,declaration_perte,neuf2,40,declaration_perte-40-1,BENLEURRE,ebrima,3,declaration_perte,0.964,declaration_perte,0.983,declaration_perte
+neuf2/declaration_perte/g41_00_n0.jpg,declaration_perte,neuf2,41,declaration_perte-41-0,IRREEL,gadugi,0,declaration_perte,0.973,declaration_perte,0.984,declaration_perte
+neuf2/declaration_perte/g41_00_n2.jpg,declaration_perte,neuf2,41,declaration_perte-41-0,IRREEL,gadugi,2,declaration_perte,0.967,declaration_perte,0.986,declaration_perte
+neuf2/declaration_perte/g41_01_n1.jpg,declaration_perte,neuf2,41,declaration_perte-41-1,BENLEURRE,gadugi,1,declaration_perte,0.97,declaration_perte,0.984,declaration_perte
+neuf2/declaration_perte/g41_01_n3.jpg,declaration_perte,neuf2,41,declaration_perte-41-1,BENLEURRE,gadugi,3,declaration_perte,0.94,declaration_perte,0.982,declaration_perte
+neuf2/declaration_perte/g42_00_n0.jpg,declaration_perte,neuf2,42,declaration_perte-42-0,IRREEL,malgun,0,declaration_perte,0.937,declaration_perte,0.974,declaration_perte
+neuf2/declaration_perte/g42_00_n2.jpg,declaration_perte,neuf2,42,declaration_perte-42-0,IRREEL,malgun,2,declaration_perte,0.779,declaration_perte,0.96,declaration_perte
+neuf2/declaration_perte/g42_01_n1.jpg,declaration_perte,neuf2,42,declaration_perte-42-1,BENLEURRE,malgun,1,declaration_perte,0.756,declaration_perte,0.98,declaration_perte
+neuf2/declaration_perte/g42_01_n3.jpg,declaration_perte,neuf2,42,declaration_perte-42-1,BENLEURRE,malgun,3,declaration_perte,0.905,declaration_perte,0.953,declaration_perte
+neuf2/declaration_perte/g43_00_n0.jpg,declaration_perte,neuf2,43,declaration_perte-43-0,IRREEL,pala,0,timbre,0.699,declaration_perte,0.971,demander
+neuf2/declaration_perte/g43_00_n2.jpg,declaration_perte,neuf2,43,declaration_perte-43-0,IRREEL,pala,2,timbre,0.673,declaration_perte,0.98,demander
+neuf2/declaration_perte/g43_01_n1.jpg,declaration_perte,neuf2,43,declaration_perte-43-1,IRREEL,pala,1,declaration_perte,0.636,declaration_perte,0.977,declaration_perte
+neuf2/declaration_perte/g43_01_n3.jpg,declaration_perte,neuf2,43,declaration_perte-43-1,IRREEL,pala,3,declaration_perte,0.525,declaration_perte,0.946,declaration_perte
+neuf2/declaration_perte/g44_00_n0.jpg,declaration_perte,neuf2,44,declaration_perte-44-0,FIGURANT,ebrima,0,declaration_perte,0.951,declaration_perte,0.968,declaration_perte
+neuf2/declaration_perte/g44_00_n2.jpg,declaration_perte,neuf2,44,declaration_perte-44-0,FIGURANT,ebrima,2,declaration_perte,0.665,declaration_perte,0.982,declaration_perte
+neuf2/declaration_perte/g44_01_n1.jpg,declaration_perte,neuf2,44,declaration_perte-44-1,IRREEL,ebrima,1,declaration_perte,0.955,declaration_perte,0.982,declaration_perte
+neuf2/declaration_perte/g44_01_n3.jpg,declaration_perte,neuf2,44,declaration_perte-44-1,IRREEL,ebrima,3,declaration_perte,0.768,declaration_perte,0.98,declaration_perte
+neuf2/declaration_perte/g45_00_n0.jpg,declaration_perte,neuf2,45,declaration_perte-45-0,EL PASTICHE,gadugi,0,timbre,0.965,declaration_perte,0.897,demander
+neuf2/declaration_perte/g45_00_n2.jpg,declaration_perte,neuf2,45,declaration_perte-45-0,EL PASTICHE,gadugi,2,timbre,0.976,declaration_perte,0.906,demander
+neuf2/declaration_perte/g45_01_n1.jpg,declaration_perte,neuf2,45,declaration_perte-45-1,FIGURANT,gadugi,1,timbre,0.967,declaration_perte,0.907,demander
+neuf2/declaration_perte/g45_01_n3.jpg,declaration_perte,neuf2,45,declaration_perte-45-1,FIGURANT,gadugi,3,timbre,0.97,declaration_perte,0.918,demander
+neuf2/declaration_perte/g46_00_n0.jpg,declaration_perte,neuf2,46,declaration_perte-46-0,FIGURANT,malgun,0,declaration_perte,0.981,declaration_perte,0.947,declaration_perte
+neuf2/declaration_perte/g46_00_n2.jpg,declaration_perte,neuf2,46,declaration_perte-46-0,FIGURANT,malgun,2,declaration_perte,0.982,declaration_perte,0.951,declaration_perte
+neuf2/declaration_perte/g46_01_n1.jpg,declaration_perte,neuf2,46,declaration_perte-46-1,BENLEURRE,malgun,1,declaration_perte,0.967,declaration_perte,0.926,declaration_perte
+neuf2/declaration_perte/g46_01_n3.jpg,declaration_perte,neuf2,46,declaration_perte-46-1,BENLEURRE,malgun,3,declaration_perte,0.966,passeport,0.671,demander
+neuf2/declaration_perte/g47_00_n0.jpg,declaration_perte,neuf2,47,declaration_perte-47-0,BENLEURRE,pala,0,declaration_perte,0.968,declaration_perte,0.971,declaration_perte
+neuf2/declaration_perte/g47_00_n2.jpg,declaration_perte,neuf2,47,declaration_perte-47-0,BENLEURRE,pala,2,declaration_perte,0.966,declaration_perte,0.971,declaration_perte
+neuf2/declaration_perte/g47_01_n1.jpg,declaration_perte,neuf2,47,declaration_perte-47-1,IRREEL,pala,1,declaration_perte,0.967,declaration_perte,0.98,declaration_perte
+neuf2/declaration_perte/g47_01_n3.jpg,declaration_perte,neuf2,47,declaration_perte-47-1,IRREEL,pala,3,declaration_perte,0.969,declaration_perte,0.974,declaration_perte
+neuf2/formulaire/g40_00_n0.jpg,formulaire,neuf2,40,formulaire-40-0,FIGURANT,ebrima,0,formulaire,0.977,formulaire,0.962,formulaire
+neuf2/formulaire/g40_00_n2.jpg,formulaire,neuf2,40,formulaire-40-0,FIGURANT,ebrima,2,formulaire,0.948,formulaire,0.967,formulaire
+neuf2/formulaire/g40_01_n1.jpg,formulaire,neuf2,40,formulaire-40-1,IRREEL,ebrima,1,formulaire,0.972,formulaire,0.966,formulaire
+neuf2/formulaire/g40_01_n3.jpg,formulaire,neuf2,40,formulaire-40-1,IRREEL,ebrima,3,formulaire,0.964,formulaire,0.966,formulaire
+neuf2/formulaire/g41_00_n0.jpg,formulaire,neuf2,41,formulaire-41-0,EL PASTICHE,gadugi,0,formulaire,0.968,formulaire,0.975,formulaire
+neuf2/formulaire/g41_00_n2.jpg,formulaire,neuf2,41,formulaire-41-0,EL PASTICHE,gadugi,2,formulaire,0.957,formulaire,0.972,formulaire
+neuf2/formulaire/g41_01_n1.jpg,formulaire,neuf2,41,formulaire-41-1,EL PASTICHE,gadugi,1,formulaire,0.965,formulaire,0.984,formulaire
+neuf2/formulaire/g41_01_n3.jpg,formulaire,neuf2,41,formulaire-41-1,EL PASTICHE,gadugi,3,formulaire,0.971,formulaire,0.967,formulaire
+neuf2/formulaire/g42_00_n0.jpg,formulaire,neuf2,42,formulaire-42-0,IRREEL,malgun,0,formulaire,0.986,formulaire,0.99,formulaire
+neuf2/formulaire/g42_00_n2.jpg,formulaire,neuf2,42,formulaire-42-0,IRREEL,malgun,2,formulaire,0.981,formulaire,0.988,formulaire
+neuf2/formulaire/g42_01_n1.jpg,formulaire,neuf2,42,formulaire-42-1,IRREEL,malgun,1,formulaire,0.977,formulaire,0.986,formulaire
+neuf2/formulaire/g42_01_n3.jpg,formulaire,neuf2,42,formulaire-42-1,IRREEL,malgun,3,formulaire,0.979,formulaire,0.985,formulaire
+neuf2/formulaire/g43_00_n0.jpg,formulaire,neuf2,43,formulaire-43-0,IRREEL,pala,0,formulaire,0.965,formulaire,0.98,formulaire
+neuf2/formulaire/g43_00_n2.jpg,formulaire,neuf2,43,formulaire-43-0,IRREEL,pala,2,formulaire,0.959,formulaire,0.979,formulaire
+neuf2/formulaire/g43_01_n1.jpg,formulaire,neuf2,43,formulaire-43-1,IRREEL,pala,1,formulaire,0.957,formulaire,0.988,formulaire
+neuf2/formulaire/g43_01_n3.jpg,formulaire,neuf2,43,formulaire-43-1,IRREEL,pala,3,formulaire,0.951,formulaire,0.48,demander
+neuf2/formulaire/g44_00_n0.jpg,formulaire,neuf2,44,formulaire-44-0,BENLEURRE,ebrima,0,formulaire,0.968,formulaire,0.975,formulaire
+neuf2/formulaire/g44_00_n2.jpg,formulaire,neuf2,44,formulaire-44-0,BENLEURRE,ebrima,2,formulaire,0.967,formulaire,0.976,formulaire
+neuf2/formulaire/g44_01_n1.jpg,formulaire,neuf2,44,formulaire-44-1,BENLEURRE,ebrima,1,formulaire,0.951,formulaire,0.967,formulaire
+neuf2/formulaire/g44_01_n3.jpg,formulaire,neuf2,44,formulaire-44-1,BENLEURRE,ebrima,3,formulaire,0.937,formulaire,0.962,formulaire
+neuf2/formulaire/g45_00_n0.jpg,formulaire,neuf2,45,formulaire-45-0,BENLEURRE,gadugi,0,formulaire,0.96,formulaire,0.925,formulaire
+neuf2/formulaire/g45_00_n2.jpg,formulaire,neuf2,45,formulaire-45-0,BENLEURRE,gadugi,2,formulaire,0.947,formulaire,0.861,formulaire
+neuf2/formulaire/g45_01_n1.jpg,formulaire,neuf2,45,formulaire-45-1,EL PASTICHE,gadugi,1,formulaire,0.935,formulaire,0.948,formulaire
+neuf2/formulaire/g45_01_n3.jpg,formulaire,neuf2,45,formulaire-45-1,EL PASTICHE,gadugi,3,formulaire,0.964,formulaire,0.949,formulaire
+neuf2/formulaire/g46_00_n0.jpg,formulaire,neuf2,46,formulaire-46-0,EL PASTICHE,malgun,0,formulaire,0.953,formulaire,0.947,formulaire
+neuf2/formulaire/g46_00_n2.jpg,formulaire,neuf2,46,formulaire-46-0,EL PASTICHE,malgun,2,formulaire,0.958,formulaire,0.94,formulaire
+neuf2/formulaire/g46_01_n1.jpg,formulaire,neuf2,46,formulaire-46-1,IRREEL,malgun,1,formulaire,0.962,formulaire,0.932,formulaire
+neuf2/formulaire/g46_01_n3.jpg,formulaire,neuf2,46,formulaire-46-1,IRREEL,malgun,3,formulaire,0.956,formulaire,0.412,demander
+neuf2/formulaire/g47_00_n0.jpg,formulaire,neuf2,47,formulaire-47-0,EL PASTICHE,pala,0,formulaire,0.97,formulaire,0.981,formulaire
+neuf2/formulaire/g47_00_n2.jpg,formulaire,neuf2,47,formulaire-47-0,EL PASTICHE,pala,2,formulaire,0.967,formulaire,0.973,formulaire
+neuf2/formulaire/g47_01_n1.jpg,formulaire,neuf2,47,formulaire-47-1,EL PASTICHE,pala,1,formulaire,0.966,formulaire,0.981,formulaire
+neuf2/formulaire/g47_01_n3.jpg,formulaire,neuf2,47,formulaire-47-1,EL PASTICHE,pala,3,formulaire,0.965,formulaire,0.911,formulaire
+neuf2/passeport/g40_00_n0.jpg,passeport,neuf2,40,passeport-40-0,BENLEURRE,ebrima,0,passeport,0.951,passeport,0.99,passeport
+neuf2/passeport/g40_00_n2.jpg,passeport,neuf2,40,passeport-40-0,BENLEURRE,ebrima,2,passeport,0.979,passeport,0.869,passeport
+neuf2/passeport/g40_01_n1.jpg,passeport,neuf2,40,passeport-40-1,FIGURANT,ebrima,1,passeport,0.956,passeport,0.969,passeport
+neuf2/passeport/g40_01_n3.jpg,passeport,neuf2,40,passeport-40-1,FIGURANT,ebrima,3,passeport,0.977,passeport,0.803,passeport
+neuf2/passeport/g41_00_n0.jpg,passeport,neuf2,41,passeport-41-0,EL PASTICHE,gadugi,0,passeport,0.911,passeport,0.936,passeport
+neuf2/passeport/g41_00_n2.jpg,passeport,neuf2,41,passeport-41-0,EL PASTICHE,gadugi,2,passeport,0.777,passeport,0.95,passeport
+neuf2/passeport/g41_01_n1.jpg,passeport,neuf2,41,passeport-41-1,FIGURANT,gadugi,1,passeport,0.722,passeport,0.957,passeport
+neuf2/passeport/g41_01_n3.jpg,passeport,neuf2,41,passeport-41-1,FIGURANT,gadugi,3,passeport,0.944,passeport,0.836,passeport
+neuf2/passeport/g42_00_n0.jpg,passeport,neuf2,42,passeport-42-0,BENLEURRE,malgun,0,passeport,0.955,passeport,0.975,passeport
+neuf2/passeport/g42_00_n2.jpg,passeport,neuf2,42,passeport-42-0,BENLEURRE,malgun,2,passeport,0.968,passeport,0.964,passeport
+neuf2/passeport/g42_01_n1.jpg,passeport,neuf2,42,passeport-42-1,IRREEL,malgun,1,passeport,0.969,passeport,0.976,passeport
+neuf2/passeport/g42_01_n3.jpg,passeport,neuf2,42,passeport-42-1,IRREEL,malgun,3,passeport,0.933,passeport,0.971,passeport
+neuf2/passeport/g43_00_n0.jpg,passeport,neuf2,43,passeport-43-0,IRREEL,pala,0,cnie,0.962,passeport,0.963,demander
+neuf2/passeport/g43_00_n2.jpg,passeport,neuf2,43,passeport-43-0,IRREEL,pala,2,cnie,0.951,passeport,0.963,demander
+neuf2/passeport/g43_01_n1.jpg,passeport,neuf2,43,passeport-43-1,FIGURANT,pala,1,cnie,0.955,passeport,0.973,demander
+neuf2/passeport/g43_01_n3.jpg,passeport,neuf2,43,passeport-43-1,FIGURANT,pala,3,cnie,0.939,passeport,0.973,demander
+neuf2/passeport/g44_00_n0.jpg,passeport,neuf2,44,passeport-44-0,BENLEURRE,ebrima,0,passeport,0.931,passeport,0.967,passeport
+neuf2/passeport/g44_00_n2.jpg,passeport,neuf2,44,passeport-44-0,BENLEURRE,ebrima,2,passeport,0.971,passeport,0.949,passeport
+neuf2/passeport/g44_01_n1.jpg,passeport,neuf2,44,passeport-44-1,EL PASTICHE,ebrima,1,passeport,0.956,passeport,0.958,passeport
+neuf2/passeport/g44_01_n3.jpg,passeport,neuf2,44,passeport-44-1,EL PASTICHE,ebrima,3,passeport,0.972,passeport,0.942,passeport
+neuf2/passeport/g45_00_n0.jpg,passeport,neuf2,45,passeport-45-0,BENLEURRE,gadugi,0,passeport,0.83,passeport,0.891,passeport
+neuf2/passeport/g45_00_n2.jpg,passeport,neuf2,45,passeport-45-0,BENLEURRE,gadugi,2,passeport,0.902,passeport,0.798,passeport
+neuf2/passeport/g45_01_n1.jpg,passeport,neuf2,45,passeport-45-1,EL PASTICHE,gadugi,1,passeport,0.772,passeport,0.872,passeport
+neuf2/passeport/g45_01_n3.jpg,passeport,neuf2,45,passeport-45-1,EL PASTICHE,gadugi,3,passeport,0.867,passeport,0.872,passeport
+neuf2/passeport/g46_00_n0.jpg,passeport,neuf2,46,passeport-46-0,IRREEL,malgun,0,passeport,0.951,passeport,0.924,passeport
+neuf2/passeport/g46_00_n2.jpg,passeport,neuf2,46,passeport-46-0,IRREEL,malgun,2,passeport,0.964,passeport,0.924,passeport
+neuf2/passeport/g46_01_n1.jpg,passeport,neuf2,46,passeport-46-1,FIGURANT,malgun,1,passeport,0.948,passeport,0.906,passeport
+neuf2/passeport/g46_01_n3.jpg,passeport,neuf2,46,passeport-46-1,FIGURANT,malgun,3,passeport,0.975,passeport,0.756,passeport
+neuf2/passeport/g47_00_n0.jpg,passeport,neuf2,47,passeport-47-0,BENLEURRE,pala,0,cnie,0.892,passeport,0.92,demander
+neuf2/passeport/g47_00_n2.jpg,passeport,neuf2,47,passeport-47-0,BENLEURRE,pala,2,cnie,0.838,passeport,0.92,demander
+neuf2/passeport/g47_01_n1.jpg,passeport,neuf2,47,passeport-47-1,FIGURANT,pala,1,cnie,0.938,passeport,0.927,demander
+neuf2/passeport/g47_01_n3.jpg,passeport,neuf2,47,passeport-47-1,FIGURANT,pala,3,cnie,0.854,passeport,0.634,demander
+neuf2/permis/g40_00_n0.jpg,permis,neuf2,40,permis-40-0,EL PASTICHE,ebrima,0,permis,0.955,permis,0.978,permis
+neuf2/permis/g40_00_n2.jpg,permis,neuf2,40,permis-40-0,EL PASTICHE,ebrima,2,permis,0.949,permis,0.978,permis
+neuf2/permis/g40_01_n1.jpg,permis,neuf2,40,permis-40-1,EL PASTICHE,ebrima,1,permis,0.958,permis,0.98,permis
+neuf2/permis/g40_01_n3.jpg,permis,neuf2,40,permis-40-1,EL PASTICHE,ebrima,3,permis,0.958,permis,0.906,permis
+neuf2/permis/g41_00_n0.jpg,permis,neuf2,41,permis-41-0,EL PASTICHE,gadugi,0,permis,0.967,permis,0.979,permis
+neuf2/permis/g41_00_n2.jpg,permis,neuf2,41,permis-41-0,EL PASTICHE,gadugi,2,permis,0.953,permis,0.92,permis
+neuf2/permis/g41_01_n1.jpg,permis,neuf2,41,permis-41-1,FIGURANT,gadugi,1,permis,0.97,permis,0.967,permis
+neuf2/permis/g41_01_n3.jpg,permis,neuf2,41,permis-41-1,FIGURANT,gadugi,3,permis,0.967,permis,0.964,permis
+neuf2/permis/g42_00_n0.jpg,permis,neuf2,42,permis-42-0,EL PASTICHE,malgun,0,permis,0.937,permis,0.983,permis
+neuf2/permis/g42_00_n2.jpg,permis,neuf2,42,permis-42-0,EL PASTICHE,malgun,2,permis,0.925,permis,0.983,permis
+neuf2/permis/g42_01_n1.jpg,permis,neuf2,42,permis-42-1,BENLEURRE,malgun,1,permis,0.93,permis,0.99,permis
+neuf2/permis/g42_01_n3.jpg,permis,neuf2,42,permis-42-1,BENLEURRE,malgun,3,permis,0.962,permis,0.969,permis
+neuf2/permis/g43_00_n0.jpg,permis,neuf2,43,permis-43-0,BENLEURRE,pala,0,permis,0.955,permis,0.969,permis
+neuf2/permis/g43_00_n2.jpg,permis,neuf2,43,permis-43-0,BENLEURRE,pala,2,permis,0.957,permis,0.971,permis
+neuf2/permis/g43_01_n1.jpg,permis,neuf2,43,permis-43-1,IRREEL,pala,1,permis,0.961,permis,0.98,permis
+neuf2/permis/g43_01_n3.jpg,permis,neuf2,43,permis-43-1,IRREEL,pala,3,permis,0.94,permis,0.972,permis
+neuf2/permis/g44_00_n0.jpg,permis,neuf2,44,permis-44-0,IRREEL,ebrima,0,permis,0.959,permis,0.866,permis
+neuf2/permis/g44_00_n2.jpg,permis,neuf2,44,permis-44-0,IRREEL,ebrima,2,permis,0.952,permis,0.884,permis
+neuf2/permis/g44_01_n1.jpg,permis,neuf2,44,permis-44-1,FIGURANT,ebrima,1,permis,0.937,permis,0.92,permis
+neuf2/permis/g44_01_n3.jpg,permis,neuf2,44,permis-44-1,FIGURANT,ebrima,3,permis,0.936,permis,0.919,permis
+neuf2/permis/g45_00_n0.jpg,permis,neuf2,45,permis-45-0,IRREEL,gadugi,0,permis,0.927,permis,0.951,permis
+neuf2/permis/g45_00_n2.jpg,permis,neuf2,45,permis-45-0,IRREEL,gadugi,2,permis,0.955,permis,0.95,permis
+neuf2/permis/g45_01_n1.jpg,permis,neuf2,45,permis-45-1,EL PASTICHE,gadugi,1,permis,0.951,permis,0.943,permis
+neuf2/permis/g45_01_n3.jpg,permis,neuf2,45,permis-45-1,EL PASTICHE,gadugi,3,permis,0.947,permis,0.943,permis
+neuf2/permis/g46_00_n0.jpg,permis,neuf2,46,permis-46-0,BENLEURRE,malgun,0,permis,0.875,permis,0.956,permis
+neuf2/permis/g46_00_n2.jpg,permis,neuf2,46,permis-46-0,BENLEURRE,malgun,2,permis,0.945,permis,0.956,permis
+neuf2/permis/g46_01_n1.jpg,permis,neuf2,46,permis-46-1,IRREEL,malgun,1,permis,0.951,permis,0.943,permis
+neuf2/permis/g46_01_n3.jpg,permis,neuf2,46,permis-46-1,IRREEL,malgun,3,permis,0.968,permis,0.943,permis
+neuf2/permis/g47_00_n0.jpg,permis,neuf2,47,permis-47-0,FIGURANT,pala,0,permis,0.956,permis,0.937,permis
+neuf2/permis/g47_00_n2.jpg,permis,neuf2,47,permis-47-0,FIGURANT,pala,2,permis,0.96,permis,0.937,permis
+neuf2/permis/g47_01_n1.jpg,permis,neuf2,47,permis-47-1,BENLEURRE,pala,1,permis,0.96,permis,0.969,permis
+neuf2/permis/g47_01_n3.jpg,permis,neuf2,47,permis-47-1,BENLEURRE,pala,3,permis,0.939,permis,0.969,permis
+neuf2/photo_identite/g40_00_n0.jpg,photo_identite,neuf2,40,photo_identite-40-0,BENLEURRE,ebrima,0,photo_identite,0.95,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g40_00_n2.jpg,photo_identite,neuf2,40,photo_identite-40-0,BENLEURRE,ebrima,2,photo_identite,0.97,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g40_01_n1.jpg,photo_identite,neuf2,40,photo_identite-40-1,IRREEL,ebrima,1,photo_identite,0.951,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g40_01_n3.jpg,photo_identite,neuf2,40,photo_identite-40-1,IRREEL,ebrima,3,photo_identite,0.947,photo_identite,0.98,photo_identite
+neuf2/photo_identite/g41_00_n0.jpg,photo_identite,neuf2,41,photo_identite-41-0,EL PASTICHE,gadugi,0,photo_identite,0.962,photo_identite,0.662,photo_identite
+neuf2/photo_identite/g41_00_n2.jpg,photo_identite,neuf2,41,photo_identite-41-0,EL PASTICHE,gadugi,2,photo_identite,0.953,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g41_01_n1.jpg,photo_identite,neuf2,41,photo_identite-41-1,IRREEL,gadugi,1,photo_identite,0.953,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g41_01_n3.jpg,photo_identite,neuf2,41,photo_identite-41-1,IRREEL,gadugi,3,photo_identite,0.965,photo_identite,0.98,photo_identite
+neuf2/photo_identite/g42_00_n0.jpg,photo_identite,neuf2,42,photo_identite-42-0,FIGURANT,malgun,0,photo_identite,0.962,photo_identite,0.947,photo_identite
+neuf2/photo_identite/g42_00_n2.jpg,photo_identite,neuf2,42,photo_identite-42-0,FIGURANT,malgun,2,photo_identite,0.94,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g42_01_n1.jpg,photo_identite,neuf2,42,photo_identite-42-1,BENLEURRE,malgun,1,photo_identite,0.947,photo_identite,0.934,photo_identite
+neuf2/photo_identite/g42_01_n3.jpg,photo_identite,neuf2,42,photo_identite-42-1,BENLEURRE,malgun,3,photo_identite,0.965,photo_identite,0.945,photo_identite
+neuf2/photo_identite/g43_00_n0.jpg,photo_identite,neuf2,43,photo_identite-43-0,FIGURANT,pala,0,photo_identite,0.951,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g43_00_n2.jpg,photo_identite,neuf2,43,photo_identite-43-0,FIGURANT,pala,2,photo_identite,0.957,photo_identite,0.98,photo_identite
+neuf2/photo_identite/g43_01_n1.jpg,photo_identite,neuf2,43,photo_identite-43-1,FIGURANT,pala,1,photo_identite,0.961,photo_identite,0.98,photo_identite
+neuf2/photo_identite/g43_01_n3.jpg,photo_identite,neuf2,43,photo_identite-43-1,FIGURANT,pala,3,photo_identite,0.967,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g44_00_n0.jpg,photo_identite,neuf2,44,photo_identite-44-0,EL PASTICHE,ebrima,0,photo_identite,0.951,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g44_00_n2.jpg,photo_identite,neuf2,44,photo_identite-44-0,EL PASTICHE,ebrima,2,photo_identite,0.954,photo_identite,0.98,photo_identite
+neuf2/photo_identite/g44_01_n1.jpg,photo_identite,neuf2,44,photo_identite-44-1,IRREEL,ebrima,1,photo_identite,0.942,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g44_01_n3.jpg,photo_identite,neuf2,44,photo_identite-44-1,IRREEL,ebrima,3,photo_identite,0.955,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g45_00_n0.jpg,photo_identite,neuf2,45,photo_identite-45-0,EL PASTICHE,gadugi,0,photo_identite,0.959,photo_identite,0.914,photo_identite
+neuf2/photo_identite/g45_00_n2.jpg,photo_identite,neuf2,45,photo_identite-45-0,EL PASTICHE,gadugi,2,photo_identite,0.955,photo_identite,0.98,photo_identite
+neuf2/photo_identite/g45_01_n1.jpg,photo_identite,neuf2,45,photo_identite-45-1,BENLEURRE,gadugi,1,photo_identite,0.946,photo_identite,0.98,photo_identite
+neuf2/photo_identite/g45_01_n3.jpg,photo_identite,neuf2,45,photo_identite-45-1,BENLEURRE,gadugi,3,photo_identite,0.959,photo_identite,0.98,photo_identite
+neuf2/photo_identite/g46_00_n0.jpg,photo_identite,neuf2,46,photo_identite-46-0,IRREEL,malgun,0,photo_identite,0.953,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g46_00_n2.jpg,photo_identite,neuf2,46,photo_identite-46-0,IRREEL,malgun,2,photo_identite,0.929,photo_identite,0.98,photo_identite
+neuf2/photo_identite/g46_01_n1.jpg,photo_identite,neuf2,46,photo_identite-46-1,EL PASTICHE,malgun,1,photo_identite,0.954,photo_identite,0.904,photo_identite
+neuf2/photo_identite/g46_01_n3.jpg,photo_identite,neuf2,46,photo_identite-46-1,EL PASTICHE,malgun,3,photo_identite,0.961,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g47_00_n0.jpg,photo_identite,neuf2,47,photo_identite-47-0,FIGURANT,pala,0,photo_identite,0.96,photo_identite,0.753,photo_identite
+neuf2/photo_identite/g47_00_n2.jpg,photo_identite,neuf2,47,photo_identite-47-0,FIGURANT,pala,2,photo_identite,0.968,photo_identite,0.752,photo_identite
+neuf2/photo_identite/g47_01_n1.jpg,photo_identite,neuf2,47,photo_identite-47-1,FIGURANT,pala,1,photo_identite,0.957,photo_identite,0.741,photo_identite
+neuf2/photo_identite/g47_01_n3.jpg,photo_identite,neuf2,47,photo_identite-47-1,FIGURANT,pala,3,photo_identite,0.95,photo_identite,0.941,photo_identite
+neuf2/timbre/g40_00_n0.jpg,timbre,neuf2,40,timbre-40-0,FIGURANT,ebrima,0,timbre,0.981,timbre,0.978,timbre
+neuf2/timbre/g40_00_n2.jpg,timbre,neuf2,40,timbre-40-0,FIGURANT,ebrima,2,timbre,0.935,timbre,0.978,timbre
+neuf2/timbre/g40_01_n1.jpg,timbre,neuf2,40,timbre-40-1,FIGURANT,ebrima,1,timbre,0.97,timbre,0.978,timbre
+neuf2/timbre/g40_01_n3.jpg,timbre,neuf2,40,timbre-40-1,FIGURANT,ebrima,3,timbre,0.958,timbre,0.879,timbre
+neuf2/timbre/g41_00_n0.jpg,timbre,neuf2,41,timbre-41-0,FIGURANT,gadugi,0,autre,0.984,timbre,0.96,demander
+neuf2/timbre/g41_00_n2.jpg,timbre,neuf2,41,timbre-41-0,FIGURANT,gadugi,2,autre,0.924,timbre,0.96,demander
+neuf2/timbre/g41_01_n1.jpg,timbre,neuf2,41,timbre-41-1,EL PASTICHE,gadugi,1,autre,0.881,timbre,0.932,demander
+neuf2/timbre/g41_01_n3.jpg,timbre,neuf2,41,timbre-41-1,EL PASTICHE,gadugi,3,autre,0.953,timbre,0.932,demander
+neuf2/timbre/g42_00_n0.jpg,timbre,neuf2,42,timbre-42-0,FIGURANT,malgun,0,timbre,0.981,timbre,0.971,timbre
+neuf2/timbre/g42_00_n2.jpg,timbre,neuf2,42,timbre-42-0,FIGURANT,malgun,2,timbre,0.872,timbre,0.971,timbre
+neuf2/timbre/g42_01_n1.jpg,timbre,neuf2,42,timbre-42-1,FIGURANT,malgun,1,timbre,0.915,timbre,0.983,timbre
+neuf2/timbre/g42_01_n3.jpg,timbre,neuf2,42,timbre-42-1,FIGURANT,malgun,3,timbre,0.937,timbre,0.983,timbre
+neuf2/timbre/g43_00_n0.jpg,timbre,neuf2,43,timbre-43-0,BENLEURRE,pala,0,timbre,0.904,timbre,0.945,timbre
+neuf2/timbre/g43_00_n2.jpg,timbre,neuf2,43,timbre-43-0,BENLEURRE,pala,2,timbre,0.954,timbre,0.945,timbre
+neuf2/timbre/g43_01_n1.jpg,timbre,neuf2,43,timbre-43-1,FIGURANT,pala,1,timbre,0.663,timbre,0.91,timbre
+neuf2/timbre/g43_01_n3.jpg,timbre,neuf2,43,timbre-43-1,FIGURANT,pala,3,timbre,0.945,timbre,0.91,timbre
+neuf2/timbre/g44_00_n0.jpg,timbre,neuf2,44,timbre-44-0,BENLEURRE,ebrima,0,timbre,0.988,timbre,0.99,timbre
+neuf2/timbre/g44_00_n2.jpg,timbre,neuf2,44,timbre-44-0,BENLEURRE,ebrima,2,timbre,0.975,timbre,0.99,timbre
+neuf2/timbre/g44_01_n1.jpg,timbre,neuf2,44,timbre-44-1,IRREEL,ebrima,1,timbre,0.962,timbre,0.987,timbre
+neuf2/timbre/g44_01_n3.jpg,timbre,neuf2,44,timbre-44-1,IRREEL,ebrima,3,timbre,0.974,timbre,0.94,timbre
+neuf2/timbre/g45_00_n0.jpg,timbre,neuf2,45,timbre-45-0,IRREEL,gadugi,0,declaration_perte,0.613,timbre,0.971,demander
+neuf2/timbre/g45_00_n2.jpg,timbre,neuf2,45,timbre-45-0,IRREEL,gadugi,2,declaration_perte,0.449,timbre,0.971,demander
+neuf2/timbre/g45_01_n1.jpg,timbre,neuf2,45,timbre-45-1,FIGURANT,gadugi,1,declaration_perte,0.696,timbre,0.972,demander
+neuf2/timbre/g45_01_n3.jpg,timbre,neuf2,45,timbre-45-1,FIGURANT,gadugi,3,declaration_perte,0.855,timbre,0.965,demander
+neuf2/timbre/g46_00_n0.jpg,timbre,neuf2,46,timbre-46-0,EL PASTICHE,malgun,0,timbre,0.965,timbre,0.974,timbre
+neuf2/timbre/g46_00_n2.jpg,timbre,neuf2,46,timbre-46-0,EL PASTICHE,malgun,2,timbre,0.972,timbre,0.974,timbre
+neuf2/timbre/g46_01_n1.jpg,timbre,neuf2,46,timbre-46-1,IRREEL,malgun,1,timbre,0.971,timbre,0.979,timbre
+neuf2/timbre/g46_01_n3.jpg,timbre,neuf2,46,timbre-46-1,IRREEL,malgun,3,timbre,0.977,timbre,0.876,timbre
+neuf2/timbre/g47_00_n0.jpg,timbre,neuf2,47,timbre-47-0,FIGURANT,pala,0,declaration_perte,0.426,timbre,0.987,demander
+neuf2/timbre/g47_00_n2.jpg,timbre,neuf2,47,timbre-47-0,FIGURANT,pala,2,autre,0.599,timbre,0.964,demander
+neuf2/timbre/g47_01_n1.jpg,timbre,neuf2,47,timbre-47-1,FIGURANT,pala,1,autre,0.45,timbre,0.987,demander
+neuf2/timbre/g47_01_n3.jpg,timbre,neuf2,47,timbre-47-1,FIGURANT,pala,3,autre,0.661,timbre,0.987,demander

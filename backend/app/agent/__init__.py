@@ -1,0 +1,181 @@
+"""Agent d'accueil : un graphe d'états explicites. Chaque état n'a droit qu'à ses outils.
+
+Au jalon J1 le choix est guidé par le code, sans LLM. Au jalon J2, Mistral remplacera `intentions.comprendre`
+et choisira parmi les mêmes outils ; le verdict restera celui du moteur de règles.
+"""
+from typing import Literal, TypedDict
+
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import START, StateGraph
+from langgraph.types import Command, interrupt
+
+from ..contrats import Citation, Demande, Tour
+from ..dossiers import RESERVE, Dossier
+from . import intentions, outils
+
+ETAPES_MAX = 12
+
+
+class Etat(TypedDict):
+    dossier_id: str
+    evenement: dict
+    phrases: list[dict]
+    citations: list[dict]
+
+
+def _dire(e: Etat, *phrases: Demande) -> list[dict]:
+    return e["phrases"] + [p.model_dump() for p in phrases]
+
+
+def _phrase(texte: str, expression="neutre", geste="expliquer") -> Demande:
+    return Demande(texte=texte, expression=expression, geste=geste, reutilisable=True)
+
+
+def _outils(e: Etat, etat: str) -> outils.Boite:
+    return outils.Boite(RESERVE.tous[e["dossier_id"]], etat)
+
+
+def _suite(ev: dict) -> str:
+    return {"documents": "analyse", "identification": "analyse", "question": "reponse", "validation": "export"}.get(ev["type"], "verification")
+
+
+# --- États ---
+
+def accueil(e: Etat) -> Command[Literal["collecte"]]:
+    return Command(goto="collecte", update={"phrases": _dire(
+        e, _phrase("Bonjour ! Je vous aide à préparer votre dossier de passeport.", "souriante", "saluer"),
+        _phrase("Est-ce une première demande, un renouvellement, ou une perte ?", "interrogative"))})
+
+
+def collecte(e: Etat) -> Command[Literal["analyse", "reponse", "verification"]]:
+    """Attend la personne. Le graphe s'arrête ici et reprend avec son action."""
+    ev = interrupt("collecte")
+    if ev["type"] == "validation":  # impossible depuis cet état, même si l'API se trompait
+        raise outils.OutilInterdit("validation demandée hors de l'état ValidationHumaine")
+    return Command(goto=_suite(ev), update={"evenement": ev, "phrases": [], "citations": []})
+
+
+def analyse(e: Etat) -> Command[Literal["precision", "verification"]]:
+    b, rates, lus = _outils(e, "analyse"), [], 0
+    if e["evenement"]["type"] == "documents":
+        b.dossier.oublier_rates()
+    while b.dossier.recues:
+        d = b.appeler("analyser_document")
+        if d is not None and d.type == "autre":
+            rates.append(d)
+        elif d is not None and d.type != "inconnu":
+            lus += 1
+    e = {**e, "evenement": {"type": "analyse", "rates": [{"id": d.id, "lisible": d.lisible} for d in rates], "lus": lus}}
+    return Command(goto="precision" if rates or _inconnu(b.dossier) else "verification", update={"evenement": e["evenement"]})
+
+
+def _inconnu(d: Dossier) -> str | None:
+    return next((x.id for x in d.documents if x.type == "inconnu"), None)
+
+
+def precision(e: Etat) -> Command[Literal["collecte", "verification"]]:
+    """Une question à la fois : on vérifie le dossier seulement quand chaque document est identifié."""
+    b = _outils(e, "precision")
+    phrases = [b.appeler("demander_precision", document_id=x["id"], lisible=x["lisible"]) for x in e["evenement"]["rates"][:2]]
+    if inconnu := _inconnu(b.dossier):
+        b.dossier.etape = "collecte"
+        return Command(goto="collecte", update={"phrases": _dire(e, *phrases, b.appeler("demander_type", document_id=inconnu))})
+    return Command(goto="verification" if e["evenement"]["lus"] or any(x.type != "autre" for x in b.dossier.documents) else "collecte", update={"phrases": _dire(e, *phrases)})
+
+
+def verification(e: Etat) -> Command[Literal["collecte", "preparation", "precision"]]:
+    b = _outils(e, "verification")
+    if _inconnu(b.dossier) and b.dossier.motif:
+        return Command(goto="precision", update={"evenement": {"type": "analyse", "rates": [], "lus": 0}})
+    r = b.appeler("verifier_dossier")
+    b.dossier.etape = "collecte"
+    if r.verdict is None:
+        return Command(goto="collecte", update={"phrases": _dire(e, _phrase(
+            "Dites-moi d'abord le motif : première demande, renouvellement, ou perte ?", "interrogative"))})
+    if r.verdict == "COMPLET":
+        return Command(goto="preparation")
+    vide = not any(p.document_id for p in r.pieces)
+    if vide:
+        return Command(goto="collecte", update={"phrases": _dire(
+            e, _phrase("D'accord. Voici les pièces à fournir."), b.appeler("montrer_champ", demande=None),
+            _phrase("Déposez vos documents, je les lirai avec vous.", "souriante"))})
+    # Le plus bloquant d'abord, trois points au plus : la liste à l'écran montre le reste
+    ordre = {"a_corriger": 0, "manquante": 1, "a_verifier": 2}
+    demandes = [d for p in sorted(r.pieces, key=lambda p: ordre.get(p.etat, 9)) for d in p.demandes]
+    intro = _phrase("Votre dossier est incomplet.", "preoccupee") if r.verdict == "INCOMPLET" else _phrase("Tout est là, mais j'ai un doute.", "interrogative")
+    montrees = [b.appeler("montrer_champ", demande=d) for d in demandes[:4 if len(demandes) == 4 else 3]]
+    fin = _phrase("Corrigez ces points, puis déposez les nouveaux documents.") if r.verdict == "INCOMPLET" else _phrase("Dès que c'est confirmé, je prépare votre dossier.")
+    return Command(goto="collecte", update={"phrases": _dire(e, intro, *montrees, fin)})
+
+
+def preparation(e: Etat) -> Command[Literal["validation_humaine"]]:
+    b = _outils(e, "preparation")
+    b.appeler("preremplir_formulaire")
+    return Command(goto="validation_humaine", update={"phrases": _dire(
+        e, _phrase("Votre dossier est complet. J'ai prérempli le formulaire.", "souriante"),
+        _phrase("Relisez-le, puis validez-le vous-même. Rien ne part sans votre accord."))})
+
+
+def validation_humaine(e: Etat) -> Command[Literal["analyse", "reponse", "verification", "export"]]:
+    RESERVE.tous[e["dossier_id"]].etape = "validation"
+    ev = interrupt("validation_humaine")
+    return Command(goto=_suite(ev), update={"evenement": ev, "phrases": [], "citations": []})
+
+
+def export(e: Etat) -> Command[Literal["collecte"]]:
+    b = _outils(e, "export")
+    b.dossier.version_validee = e["evenement"]["version"]
+    b.appeler("exporter_dossier")
+    b.dossier.etape = "export"
+    return Command(goto="collecte", update={"phrases": _dire(e, _phrase("Merci. Votre dossier est validé, vous pouvez le télécharger.", "souriante"))})
+
+
+def reponse(e: Etat) -> Command[Literal["collecte", "validation_humaine", "verification"]]:
+    b, q = _outils(e, "reponse"), e["evenement"]["texte"]
+    but, motif = intentions.comprendre(q)
+    if but == "motif":
+        b.dossier.motif = motif
+        b.dossier.change()
+        return Command(goto="verification")
+    if but == "statut":
+        return Command(goto="verification")
+    c: Citation | None = b.appeler("chercher_procedure", question=q)
+    retour = "validation_humaine" if b.dossier.etape == "validation" else "collecte"
+    if c is None:
+        return Command(goto=retour, update={"phrases": _dire(e, _phrase("Je ne sais pas. La fiche officielle que je consulte n'en parle pas.", "preoccupee"))})
+    return Command(goto=retour, update={"phrases": _dire(e, _phrase(c.texte)), "citations": [c.model_dump()]})
+
+
+_g = StateGraph(Etat)
+for _n in (accueil, collecte, analyse, precision, verification, preparation, validation_humaine, export, reponse):
+    _g.add_node(_n.__name__, _n)
+_g.add_conditional_edges(START, lambda e: "accueil" if e["evenement"]["type"] == "accueil" else "collecte", ["accueil", "collecte"])
+_memoire = InMemorySaver()
+GRAPHE = _g.compile(checkpointer=_memoire)
+RESERVE.a_la_suppression = _memoire.delete_thread
+
+
+def _lancer(d: Dossier, entree) -> Tour:
+    etat = GRAPHE.invoke(entree, {"configurable": {"thread_id": d.id}, "recursion_limit": ETAPES_MAX})
+    return Tour(dossier=d.vue(), phrases=etat["phrases"], citations=etat["citations"])
+
+
+def _debut(d: Dossier, type_: str) -> dict:
+    return {"dossier_id": d.id, "evenement": {"type": type_}, "phrases": [], "citations": []}
+
+
+def commencer(d: Dossier) -> Tour:
+    return _lancer(d, _debut(d, "accueil"))
+
+
+def agir(d: Dossier, evenement: dict) -> Tour:
+    """Une action de la personne, puis tout ce que l'agent fait jusqu'à la prochaine attente."""
+    try:
+        return _lancer(d, Command(resume=evenement))
+    except Exception:
+        # Une panne ne doit pas laisser le graphe au milieu d'un état : on repart de la collecte
+        _memoire.delete_thread(d.id)
+        d.recues.clear()
+        d.etape = "collecte"
+        _lancer(d, _debut(d, "reprise"))
+        raise

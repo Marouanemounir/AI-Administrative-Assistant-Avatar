@@ -1,0 +1,17 @@
+.env
+outils/
+.venv/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+.local/
+.claude/
+skills-lock.json
+ml/modeles/
+ml/donnees/
+*.onnx
+*.safetensors
+*.fbx
+ml/paquet_ami/*.zip
+ml/paquet_ami/*.ipynb

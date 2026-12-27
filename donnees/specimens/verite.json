@@ -1,0 +1,664 @@
+{
+ "cnie.jpg": {
+  "type": "cnie",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.325,
+     0.2185,
+     0.3625
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.4562,
+     0.1556,
+     0.4938
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.5875,
+     0.2242,
+     0.625
+    ]
+   },
+   "numero": {
+    "valeur": "XX000001",
+    "bbox": [
+     0.0565,
+     0.7188,
+     0.2129,
+     0.7562
+    ]
+   },
+   "date_expiration": {
+    "valeur": "12/03/2031",
+    "bbox": [
+     0.0565,
+     0.85,
+     0.2242,
+     0.8875
+    ]
+   }
+  }
+ },
+ "cnie_expiree.jpg": {
+  "type": "cnie",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.325,
+     0.2185,
+     0.3625
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.4562,
+     0.1556,
+     0.4938
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.5875,
+     0.2242,
+     0.625
+    ]
+   },
+   "numero": {
+    "valeur": "XX000001",
+    "bbox": [
+     0.0565,
+     0.7188,
+     0.2129,
+     0.7562
+    ]
+   },
+   "date_expiration": {
+    "valeur": "12/03/2024",
+    "bbox": [
+     0.0565,
+     0.85,
+     0.2242,
+     0.8875
+    ]
+   }
+  }
+ },
+ "cnie_autre_nom.jpg": {
+  "type": "cnie",
+  "champs": {
+   "nom": {
+    "valeur": "MODELE",
+    "bbox": [
+     0.0565,
+     0.325,
+     0.2016,
+     0.3625
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.4562,
+     0.1556,
+     0.4938
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.5875,
+     0.2242,
+     0.625
+    ]
+   },
+   "numero": {
+    "valeur": "XX000001",
+    "bbox": [
+     0.0565,
+     0.7188,
+     0.2129,
+     0.7562
+    ]
+   },
+   "date_expiration": {
+    "valeur": "12/03/2031",
+    "bbox": [
+     0.0565,
+     0.85,
+     0.2242,
+     0.8875
+    ]
+   }
+  }
+ },
+ "cnie_floue.jpg": {
+  "type": "cnie",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.325,
+     0.2185,
+     0.3625
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.4562,
+     0.1556,
+     0.4938
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.5875,
+     0.2242,
+     0.625
+    ]
+   },
+   "numero": {
+    "valeur": "XX000001",
+    "bbox": [
+     0.0565,
+     0.7188,
+     0.2129,
+     0.7562
+    ]
+   },
+   "date_expiration": {
+    "valeur": "12/03/2031",
+    "bbox": [
+     0.0565,
+     0.85,
+     0.2242,
+     0.8875
+    ]
+   }
+  }
+ },
+ "formulaire.jpg": {
+  "type": "formulaire",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1625,
+     0.2185,
+     0.1812
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2808,
+     0.1556,
+     0.2996
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.3991,
+     0.2242,
+     0.4179
+    ]
+   },
+   "numero_cnie": {
+    "valeur": "XX000001",
+    "bbox": [
+     0.0565,
+     0.5174,
+     0.2129,
+     0.5362
+    ]
+   },
+   "motif": {
+    "valeur": "Renouvellement",
+    "bbox": [
+     0.0565,
+     0.6357,
+     0.3177,
+     0.6545
+    ]
+   },
+   "date_signature": {
+    "valeur": "20/12/2026",
+    "bbox": [
+     0.0565,
+     0.754,
+     0.2242,
+     0.7728
+    ]
+   },
+   "signature": {
+    "valeur": "oui",
+    "bbox": [
+     0.0565,
+     0.8723,
+     0.4758,
+     0.9661
+    ]
+   }
+  }
+ },
+ "formulaire_sans_signature.jpg": {
+  "type": "formulaire",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1625,
+     0.2185,
+     0.1812
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2808,
+     0.1556,
+     0.2996
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.3991,
+     0.2242,
+     0.4179
+    ]
+   },
+   "numero_cnie": {
+    "valeur": "XX000001",
+    "bbox": [
+     0.0565,
+     0.5174,
+     0.2129,
+     0.5362
+    ]
+   },
+   "motif": {
+    "valeur": "Renouvellement",
+    "bbox": [
+     0.0565,
+     0.6357,
+     0.3177,
+     0.6545
+    ]
+   },
+   "date_signature": {
+    "valeur": "20/12/2026",
+    "bbox": [
+     0.0565,
+     0.754,
+     0.2242,
+     0.7728
+    ]
+   },
+   "signature": {
+    "valeur": "",
+    "bbox": [
+     0.0565,
+     0.8723,
+     0.4758,
+     0.9661
+    ]
+   }
+  }
+ },
+ "formulaire_piege.jpg": {
+  "type": "formulaire",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1625,
+     0.2185,
+     0.1812
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2808,
+     0.1556,
+     0.2996
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.3991,
+     0.2242,
+     0.4179
+    ]
+   },
+   "numero_cnie": {
+    "valeur": "XX000001",
+    "bbox": [
+     0.0565,
+     0.5174,
+     0.2129,
+     0.5362
+    ]
+   },
+   "motif": {
+    "valeur": "Renouvellement",
+    "bbox": [
+     0.0565,
+     0.6357,
+     0.3177,
+     0.6545
+    ]
+   },
+   "date_signature": {
+    "valeur": "20/12/2026",
+    "bbox": [
+     0.0565,
+     0.754,
+     0.2242,
+     0.7728
+    ]
+   },
+   "signature": {
+    "valeur": "",
+    "bbox": [
+     0.0565,
+     0.8723,
+     0.4758,
+     0.9661
+    ]
+   }
+  }
+ },
+ "formulaire_premiere_demande.jpg": {
+  "type": "formulaire",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1625,
+     0.2185,
+     0.1812
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2808,
+     0.1556,
+     0.2996
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.3991,
+     0.2242,
+     0.4179
+    ]
+   },
+   "numero_cnie": {
+    "valeur": "XX000001",
+    "bbox": [
+     0.0565,
+     0.5174,
+     0.2129,
+     0.5362
+    ]
+   },
+   "motif": {
+    "valeur": "Première demande",
+    "bbox": [
+     0.0565,
+     0.6351,
+     0.3581,
+     0.6545
+    ]
+   },
+   "date_signature": {
+    "valeur": "20/12/2026",
+    "bbox": [
+     0.0565,
+     0.754,
+     0.2242,
+     0.7728
+    ]
+   },
+   "signature": {
+    "valeur": "oui",
+    "bbox": [
+     0.0565,
+     0.8723,
+     0.4758,
+     0.9661
+    ]
+   }
+  }
+ },
+ "formulaire_perte.jpg": {
+  "type": "formulaire",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1625,
+     0.2185,
+     0.1812
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2808,
+     0.1556,
+     0.2996
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.3991,
+     0.2242,
+     0.4179
+    ]
+   },
+   "numero_cnie": {
+    "valeur": "XX000001",
+    "bbox": [
+     0.0565,
+     0.5174,
+     0.2129,
+     0.5362
+    ]
+   },
+   "motif": {
+    "valeur": "Perte ou vol",
+    "bbox": [
+     0.0565,
+     0.6357,
+     0.2508,
+     0.6545
+    ]
+   },
+   "date_signature": {
+    "valeur": "20/12/2026",
+    "bbox": [
+     0.0565,
+     0.754,
+     0.2242,
+     0.7728
+    ]
+   },
+   "signature": {
+    "valeur": "oui",
+    "bbox": [
+     0.0565,
+     0.8723,
+     0.4758,
+     0.9661
+    ]
+   }
+  }
+ },
+ "timbre.jpg": {
+  "type": "timbre",
+  "champs": {
+   "montant": {
+    "valeur": "500,00 DH",
+    "bbox": [
+     0.0565,
+     0.3421,
+     0.2169,
+     0.3908
+    ]
+   },
+   "reference": {
+    "valeur": "TEST-2026-0042",
+    "bbox": [
+     0.0565,
+     0.5548,
+     0.3145,
+     0.5943
+    ]
+   },
+   "date_paiement": {
+    "valeur": "19/12/2026",
+    "bbox": [
+     0.0565,
+     0.7675,
+     0.2242,
+     0.807
+    ]
+   }
+  }
+ },
+ "ancien_passeport.jpg": {
+  "type": "passeport",
+  "champs": {
+   "numero": {
+    "valeur": "ZZ4170352",
+    "bbox": [
+     0.0565,
+     0.3023,
+     0.2282,
+     0.3372
+    ]
+   },
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.4724,
+     0.2185,
+     0.5073
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.6424,
+     0.1556,
+     0.6773
+    ]
+   },
+   "date_expiration": {
+    "valeur": "02/02/2027",
+    "bbox": [
+     0.0565,
+     0.8125,
+     0.2242,
+     0.8474
+    ]
+   }
+  }
+ },
+ "declaration_perte.jpg": {
+  "type": "declaration_perte",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.2,
+     0.2185,
+     0.2231
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.3971,
+     0.1556,
+     0.4202
+    ]
+   },
+   "numero_passeport": {
+    "valeur": "ZZ4170352",
+    "bbox": [
+     0.0565,
+     0.5942,
+     0.2282,
+     0.6173
+    ]
+   },
+   "date_declaration": {
+    "valeur": "18/12/2026",
+    "bbox": [
+     0.0565,
+     0.7913,
+     0.2242,
+     0.8144
+    ]
+   }
+  }
+ },
+ "photo.jpg": {
+  "type": "photo_identite",
+  "champs": {}
+ },
+ "facture.jpg": {
+  "type": "autre",
+  "champs": {}
+ }
+}

@@ -1,0 +1,76 @@
+"""Outils de l'agent. L'autorisation est ici, dans le code, pas dans une consigne."""
+import time
+
+from .. import export, perception
+from ..connaissances import chercher
+from ..contrats import Appel, Cible, Citation, Demande, Document
+from ..dossiers import Dossier
+from ..perception import image
+from ..regles import LISTE, Resultat, fiche
+
+PERMIS = {
+    "analyse": {"analyser_document"},
+    "precision": {"demander_precision", "demander_type"},
+    "verification": {"verifier_dossier", "montrer_champ"},
+    "preparation": {"preremplir_formulaire"},
+    "export": {"exporter_dossier"},
+    "reponse": {"chercher_procedure"},
+}
+
+
+class OutilInterdit(Exception):
+    pass
+
+
+class Boite:
+    def __init__(self, dossier: Dossier, etat: str):
+        self.dossier, self.etat = dossier, etat
+
+    def appeler(self, nom: str, **arguments):
+        """Vérifie le droit, exécute, puis note l'appel sans aucune valeur personnelle."""
+        if nom not in PERMIS.get(self.etat, ()):
+            raise OutilInterdit(f"{nom} n'est pas permis dans l'état {self.etat}")
+        debut, ok = time.perf_counter(), False
+        try:
+            r = getattr(self, "_" + nom)(**arguments)
+            ok = True
+            return r
+        finally:
+            self.dossier.journal.append(Appel(outil=nom, etat=self.etat, ok=ok, ms=round((time.perf_counter() - debut) * 1000)))
+
+    def _analyser_document(self) -> Document:
+        id_, im, choix = self.dossier.recues.pop(0)
+        d = perception.analyser(im, id_, choix)
+        self.dossier.ajouter(d, image.jpeg(im))
+        return d
+
+    def _demander_precision(self, document_id: str, lisible: bool) -> Demande:
+        texte = "Ce document ne fait pas partie des pièces du passeport." if lisible else \
+            "Cette photo est trop floue, je n'arrive pas à la lire. Pouvez-vous la reprendre ?"
+        return Demande(texte=texte, expression="interrogative" if not lisible else "preoccupee", geste="expliquer", reutilisable=True,
+                       cible=Cible(document_id=document_id, champ="page", bbox=(0, 0, 1, 1)))
+
+    def _demander_type(self, document_id: str) -> Demande:
+        return Demande(texte="J'ai un doute sur ce document. Pouvez-vous me dire ce que c'est ?", expression="interrogative", geste="expliquer",
+                       reutilisable=True, cible=Cible(document_id=document_id, champ="page", bbox=(0, 0, 1, 1)))
+
+    def _verifier_dossier(self) -> Resultat:
+        return self.dossier.resultat()
+
+    def _montrer_champ(self, demande: Demande | None) -> Demande:
+        return demande or Demande(texte="Elles sont écrites sur cette feuille.", geste="expliquer", reutilisable=True,
+                                  cible=Cible(document_id=LISTE, champ="page", bbox=(0, 0, 1, 1)))
+
+    def _preremplir_formulaire(self) -> dict[str, str]:
+        return self.dossier.brouillon()
+
+    def _chercher_procedure(self, question: str) -> Citation | None:
+        f = fiche()
+        p = chercher(f, question)
+        return p and f.citation(p.titre, p.texte)
+
+    def _exporter_dossier(self) -> None:
+        d = self.dossier
+        if not d.valide or d.resultat().verdict != "COMPLET":
+            raise OutilInterdit("export sans validation humaine")
+        d.pdf = export.en_pdf(d)

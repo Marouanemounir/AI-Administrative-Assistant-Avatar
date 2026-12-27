@@ -1,0 +1,353 @@
+fichier,classe,jeu,gabarit,document,nom,police,niveau,image,conf_image,texte_lu,conf_texte,decision
+neuf/acte_naissance/g10_00_n0.jpg,acte_naissance,neuf,10,acte_naissance-10-0,EL COPIE,corbel,0,acte_naissance,0.83,acte_naissance,0.96,acte_naissance
+neuf/acte_naissance/g10_00_n2.jpg,acte_naissance,neuf,10,acte_naissance-10-0,EL COPIE,corbel,2,acte_naissance,0.879,acte_naissance,0.959,acte_naissance
+neuf/acte_naissance/g10_01_n1.jpg,acte_naissance,neuf,10,acte_naissance-10-1,BENFAUX,corbel,1,acte_naissance,0.824,acte_naissance,0.972,acte_naissance
+neuf/acte_naissance/g10_01_n3.jpg,acte_naissance,neuf,10,acte_naissance-10-1,BENFAUX,corbel,3,acte_naissance,0.748,acte_naissance,0.968,acte_naissance
+neuf/acte_naissance/g11_00_n0.jpg,acte_naissance,neuf,11,acte_naissance-11-0,INVENTE,segoeui,0,declaration_perte,0.85,acte_naissance,0.967,demander
+neuf/acte_naissance/g11_00_n2.jpg,acte_naissance,neuf,11,acte_naissance-11-0,INVENTE,segoeui,2,acte_naissance,0.604,acte_naissance,0.96,acte_naissance
+neuf/acte_naissance/g11_01_n1.jpg,acte_naissance,neuf,11,acte_naissance-11-1,INVENTE,segoeui,1,declaration_perte,0.825,acte_naissance,0.978,demander
+neuf/acte_naissance/g11_01_n3.jpg,acte_naissance,neuf,11,acte_naissance-11-1,INVENTE,segoeui,3,declaration_perte,0.534,acte_naissance,0.328,demander
+neuf/acte_naissance/g12_00_n0.jpg,acte_naissance,neuf,12,acte_naissance-12-0,BENFAUX,Candara,0,declaration_perte,0.988,acte_naissance,0.971,demander
+neuf/acte_naissance/g12_00_n2.jpg,acte_naissance,neuf,12,acte_naissance-12-0,BENFAUX,Candara,2,declaration_perte,0.934,acte_naissance,0.968,demander
+neuf/acte_naissance/g12_01_n1.jpg,acte_naissance,neuf,12,acte_naissance-12-1,BENFAUX,Candara,1,declaration_perte,0.986,acte_naissance,0.969,demander
+neuf/acte_naissance/g12_01_n3.jpg,acte_naissance,neuf,12,acte_naissance-12-1,BENFAUX,Candara,3,declaration_perte,0.787,acte_naissance,0.454,demander
+neuf/acte_naissance/g13_00_n0.jpg,acte_naissance,neuf,13,acte_naissance-13-0,SIMULACRE,constan,0,declaration_perte,0.988,acte_naissance,0.959,demander
+neuf/acte_naissance/g13_00_n2.jpg,acte_naissance,neuf,13,acte_naissance-13-0,SIMULACRE,constan,2,declaration_perte,0.859,acte_naissance,0.932,demander
+neuf/acte_naissance/g13_01_n1.jpg,acte_naissance,neuf,13,acte_naissance-13-1,SIMULACRE,constan,1,declaration_perte,0.994,acte_naissance,0.954,demander
+neuf/acte_naissance/g13_01_n3.jpg,acte_naissance,neuf,13,acte_naissance-13-1,SIMULACRE,constan,3,declaration_perte,0.988,acte_naissance,0.902,demander
+neuf/acte_naissance/g14_00_n0.jpg,acte_naissance,neuf,14,acte_naissance-14-0,INVENTE,corbel,0,declaration_perte,0.766,acte_naissance,0.912,demander
+neuf/acte_naissance/g14_00_n2.jpg,acte_naissance,neuf,14,acte_naissance-14-0,INVENTE,corbel,2,declaration_perte,0.601,acte_naissance,0.854,demander
+neuf/acte_naissance/g14_01_n1.jpg,acte_naissance,neuf,14,acte_naissance-14-1,INVENTE,corbel,1,declaration_perte,0.89,acte_naissance,0.941,demander
+neuf/acte_naissance/g14_01_n3.jpg,acte_naissance,neuf,14,acte_naissance-14-1,INVENTE,corbel,3,declaration_perte,0.612,acte_naissance,0.557,demander
+neuf/acte_naissance/g15_00_n0.jpg,acte_naissance,neuf,15,acte_naissance-15-0,INVENTE,segoeui,0,declaration_perte,0.884,acte_naissance,0.97,demander
+neuf/acte_naissance/g15_00_n2.jpg,acte_naissance,neuf,15,acte_naissance-15-0,INVENTE,segoeui,2,declaration_perte,0.552,acte_naissance,0.97,demander
+neuf/acte_naissance/g15_01_n1.jpg,acte_naissance,neuf,15,acte_naissance-15-1,BENFAUX,segoeui,1,declaration_perte,0.833,acte_naissance,0.976,demander
+neuf/acte_naissance/g15_01_n3.jpg,acte_naissance,neuf,15,acte_naissance-15-1,BENFAUX,segoeui,3,declaration_perte,0.637,acte_naissance,0.979,demander
+neuf/acte_naissance/g16_00_n0.jpg,acte_naissance,neuf,16,acte_naissance-16-0,SIMULACRE,Candara,0,acte_naissance,0.816,acte_naissance,0.96,acte_naissance
+neuf/acte_naissance/g16_00_n2.jpg,acte_naissance,neuf,16,acte_naissance-16-0,SIMULACRE,Candara,2,acte_naissance,0.666,acte_naissance,0.941,acte_naissance
+neuf/acte_naissance/g16_01_n1.jpg,acte_naissance,neuf,16,acte_naissance-16-1,INVENTE,Candara,1,acte_naissance,0.477,acte_naissance,0.948,demander
+neuf/acte_naissance/g16_01_n3.jpg,acte_naissance,neuf,16,acte_naissance-16-1,INVENTE,Candara,3,acte_naissance,0.717,acte_naissance,0.883,acte_naissance
+neuf/acte_naissance/g17_00_n0.jpg,acte_naissance,neuf,17,acte_naissance-17-0,INVENTE,constan,0,acte_naissance,0.882,acte_naissance,0.962,acte_naissance
+neuf/acte_naissance/g17_00_n2.jpg,acte_naissance,neuf,17,acte_naissance-17-0,INVENTE,constan,2,acte_naissance,0.894,acte_naissance,0.553,acte_naissance
+neuf/acte_naissance/g17_01_n1.jpg,acte_naissance,neuf,17,acte_naissance-17-1,BENFAUX,constan,1,acte_naissance,0.947,acte_naissance,0.959,acte_naissance
+neuf/acte_naissance/g17_01_n3.jpg,acte_naissance,neuf,17,acte_naissance-17-1,BENFAUX,constan,3,acte_naissance,0.943,acte_naissance,0.946,acte_naissance
+neuf/autre/g10_00_n0.jpg,autre,neuf,10,autre-10-0,INVENTE,corbel,0,declaration_perte,0.519,certificat_residence,0.712,demander
+neuf/autre/g10_00_n2.jpg,autre,neuf,10,autre-10-0,INVENTE,corbel,2,declaration_perte,0.815,certificat_residence,0.696,demander
+neuf/autre/g10_01_n1.jpg,autre,neuf,10,autre-10-1,EL COPIE,corbel,1,declaration_perte,0.533,certificat_residence,0.657,demander
+neuf/autre/g10_01_n3.jpg,autre,neuf,10,autre-10-1,EL COPIE,corbel,3,declaration_perte,0.667,certificat_residence,0.356,demander
+neuf/autre/g11_00_n0.jpg,autre,neuf,11,autre-11-0,EL COPIE,segoeui,0,declaration_perte,0.856,formulaire,0.279,demander
+neuf/autre/g11_00_n2.jpg,autre,neuf,11,autre-11-0,EL COPIE,segoeui,2,declaration_perte,0.693,formulaire,0.288,demander
+neuf/autre/g11_01_n1.jpg,autre,neuf,11,autre-11-1,SIMULACRE,segoeui,1,declaration_perte,0.79,formulaire,0.309,demander
+neuf/autre/g11_01_n3.jpg,autre,neuf,11,autre-11-1,SIMULACRE,segoeui,3,declaration_perte,0.888,formulaire,0.289,demander
+neuf/autre/g12_00_n0.jpg,autre,neuf,12,autre-12-0,BENFAUX,Candara,0,certificat_residence,0.928,autre,0.382,demander
+neuf/autre/g12_00_n2.jpg,autre,neuf,12,autre-12-0,BENFAUX,Candara,2,certificat_residence,0.976,autre,0.368,demander
+neuf/autre/g12_01_n1.jpg,autre,neuf,12,autre-12-1,EL COPIE,Candara,1,certificat_residence,0.778,autre,0.343,demander
+neuf/autre/g12_01_n3.jpg,autre,neuf,12,autre-12-1,EL COPIE,Candara,3,certificat_residence,0.967,autre,0.327,demander
+neuf/autre/g13_00_n0.jpg,autre,neuf,13,autre-13-0,EL COPIE,constan,0,declaration_perte,0.902,autre,0.393,demander
+neuf/autre/g13_00_n2.jpg,autre,neuf,13,autre-13-0,EL COPIE,constan,2,declaration_perte,0.967,autre,0.397,demander
+neuf/autre/g13_01_n1.jpg,autre,neuf,13,autre-13-1,BENFAUX,constan,1,declaration_perte,0.861,autre,0.362,demander
+neuf/autre/g13_01_n3.jpg,autre,neuf,13,autre-13-1,BENFAUX,constan,3,declaration_perte,0.971,autre,0.345,demander
+neuf/autre/g14_00_n0.jpg,autre,neuf,14,autre-14-0,INVENTE,corbel,0,autre,0.83,autre,0.443,demander
+neuf/autre/g14_00_n2.jpg,autre,neuf,14,autre-14-0,INVENTE,corbel,2,autre,0.843,autre,0.443,demander
+neuf/autre/g14_01_n1.jpg,autre,neuf,14,autre-14-1,EL COPIE,corbel,1,autre,0.771,autre,0.431,demander
+neuf/autre/g14_01_n3.jpg,autre,neuf,14,autre-14-1,EL COPIE,corbel,3,autre,0.637,photo_identite,0.439,demander
+neuf/autre/g15_00_n0.jpg,autre,neuf,15,autre-15-0,SIMULACRE,segoeui,0,autre,0.967,autre,0.342,demander
+neuf/autre/g15_00_n2.jpg,autre,neuf,15,autre-15-0,SIMULACRE,segoeui,2,autre,0.9,autre,0.342,demander
+neuf/autre/g15_01_n1.jpg,autre,neuf,15,autre-15-1,EL COPIE,segoeui,1,autre,0.939,autre,0.347,demander
+neuf/autre/g15_01_n3.jpg,autre,neuf,15,autre-15-1,EL COPIE,segoeui,3,autre,0.742,autre,0.326,demander
+neuf/autre/g16_00_n0.jpg,autre,neuf,16,autre-16-0,EL COPIE,Candara,0,declaration_perte,0.377,autre,0.314,demander
+neuf/autre/g16_00_n2.jpg,autre,neuf,16,autre-16-0,EL COPIE,Candara,2,declaration_perte,0.56,autre,0.314,demander
+neuf/autre/g16_01_n1.jpg,autre,neuf,16,autre-16-1,EL COPIE,Candara,1,declaration_perte,0.687,autre,0.279,demander
+neuf/autre/g16_01_n3.jpg,autre,neuf,16,autre-16-1,EL COPIE,Candara,3,declaration_perte,0.52,autre,0.365,demander
+neuf/autre/g17_00_n0.jpg,autre,neuf,17,autre-17-0,BENFAUX,constan,0,autre,0.71,autre,0.803,autre
+neuf/autre/g17_00_n2.jpg,autre,neuf,17,autre-17-0,BENFAUX,constan,2,autre,0.703,autre,0.803,autre
+neuf/autre/g17_01_n1.jpg,autre,neuf,17,autre-17-1,EL COPIE,constan,1,declaration_perte,0.444,autre,0.789,demander
+neuf/autre/g17_01_n3.jpg,autre,neuf,17,autre-17-1,EL COPIE,constan,3,declaration_perte,0.459,autre,0.612,demander
+neuf/certificat_medical/g10_00_n0.jpg,certificat_medical,neuf,10,certificat_medical-10-0,INVENTE,corbel,0,certificat_medical,0.942,certificat_medical,0.984,certificat_medical
+neuf/certificat_medical/g10_00_n2.jpg,certificat_medical,neuf,10,certificat_medical-10-0,INVENTE,corbel,2,certificat_medical,0.939,certificat_medical,0.959,certificat_medical
+neuf/certificat_medical/g10_01_n1.jpg,certificat_medical,neuf,10,certificat_medical-10-1,SIMULACRE,corbel,1,certificat_medical,0.939,certificat_medical,0.978,certificat_medical
+neuf/certificat_medical/g10_01_n3.jpg,certificat_medical,neuf,10,certificat_medical-10-1,SIMULACRE,corbel,3,certificat_medical,0.967,certificat_medical,0.922,certificat_medical
+neuf/certificat_medical/g11_00_n0.jpg,certificat_medical,neuf,11,certificat_medical-11-0,INVENTE,segoeui,0,certificat_medical,0.939,certificat_medical,0.979,certificat_medical
+neuf/certificat_medical/g11_00_n2.jpg,certificat_medical,neuf,11,certificat_medical-11-0,INVENTE,segoeui,2,certificat_medical,0.965,certificat_medical,0.982,certificat_medical
+neuf/certificat_medical/g11_01_n1.jpg,certificat_medical,neuf,11,certificat_medical-11-1,SIMULACRE,segoeui,1,certificat_medical,0.955,certificat_medical,0.983,certificat_medical
+neuf/certificat_medical/g11_01_n3.jpg,certificat_medical,neuf,11,certificat_medical-11-1,SIMULACRE,segoeui,3,certificat_medical,0.97,certificat_medical,0.983,certificat_medical
+neuf/certificat_medical/g12_00_n0.jpg,certificat_medical,neuf,12,certificat_medical-12-0,SIMULACRE,Candara,0,certificat_medical,0.986,certificat_medical,0.982,certificat_medical
+neuf/certificat_medical/g12_00_n2.jpg,certificat_medical,neuf,12,certificat_medical-12-0,SIMULACRE,Candara,2,certificat_medical,0.972,certificat_medical,0.984,certificat_medical
+neuf/certificat_medical/g12_01_n1.jpg,certificat_medical,neuf,12,certificat_medical-12-1,EL COPIE,Candara,1,certificat_medical,0.978,certificat_medical,0.986,certificat_medical
+neuf/certificat_medical/g12_01_n3.jpg,certificat_medical,neuf,12,certificat_medical-12-1,EL COPIE,Candara,3,certificat_medical,0.979,certificat_medical,0.987,certificat_medical
+neuf/certificat_medical/g13_00_n0.jpg,certificat_medical,neuf,13,certificat_medical-13-0,SIMULACRE,constan,0,certificat_medical,0.962,certificat_medical,0.987,certificat_medical
+neuf/certificat_medical/g13_00_n2.jpg,certificat_medical,neuf,13,certificat_medical-13-0,SIMULACRE,constan,2,certificat_medical,0.942,certificat_medical,0.986,certificat_medical
+neuf/certificat_medical/g13_01_n1.jpg,certificat_medical,neuf,13,certificat_medical-13-1,BENFAUX,constan,1,certificat_medical,0.978,certificat_medical,0.982,certificat_medical
+neuf/certificat_medical/g13_01_n3.jpg,certificat_medical,neuf,13,certificat_medical-13-1,BENFAUX,constan,3,certificat_medical,0.963,certificat_medical,0.972,certificat_medical
+neuf/certificat_medical/g14_00_n0.jpg,certificat_medical,neuf,14,certificat_medical-14-0,INVENTE,corbel,0,certificat_medical,0.969,certificat_medical,0.978,certificat_medical
+neuf/certificat_medical/g14_00_n2.jpg,certificat_medical,neuf,14,certificat_medical-14-0,INVENTE,corbel,2,certificat_medical,0.971,certificat_medical,0.977,certificat_medical
+neuf/certificat_medical/g14_01_n1.jpg,certificat_medical,neuf,14,certificat_medical-14-1,BENFAUX,corbel,1,certificat_medical,0.965,certificat_medical,0.978,certificat_medical
+neuf/certificat_medical/g14_01_n3.jpg,certificat_medical,neuf,14,certificat_medical-14-1,BENFAUX,corbel,3,certificat_medical,0.971,certificat_medical,0.372,demander
+neuf/certificat_medical/g15_00_n0.jpg,certificat_medical,neuf,15,certificat_medical-15-0,EL COPIE,segoeui,0,certificat_medical,0.967,certificat_medical,0.987,certificat_medical
+neuf/certificat_medical/g15_00_n2.jpg,certificat_medical,neuf,15,certificat_medical-15-0,EL COPIE,segoeui,2,certificat_medical,0.966,certificat_medical,0.987,certificat_medical
+neuf/certificat_medical/g15_01_n1.jpg,certificat_medical,neuf,15,certificat_medical-15-1,EL COPIE,segoeui,1,certificat_medical,0.96,certificat_medical,0.986,certificat_medical
+neuf/certificat_medical/g15_01_n3.jpg,certificat_medical,neuf,15,certificat_medical-15-1,EL COPIE,segoeui,3,certificat_medical,0.98,certificat_medical,0.988,certificat_medical
+neuf/certificat_medical/g16_00_n0.jpg,certificat_medical,neuf,16,certificat_medical-16-0,SIMULACRE,Candara,0,certificat_medical,0.963,certificat_medical,0.983,certificat_medical
+neuf/certificat_medical/g16_00_n2.jpg,certificat_medical,neuf,16,certificat_medical-16-0,SIMULACRE,Candara,2,certificat_medical,0.979,certificat_medical,0.979,certificat_medical
+neuf/certificat_medical/g16_01_n1.jpg,certificat_medical,neuf,16,certificat_medical-16-1,EL COPIE,Candara,1,certificat_medical,0.966,certificat_medical,0.985,certificat_medical
+neuf/certificat_medical/g16_01_n3.jpg,certificat_medical,neuf,16,certificat_medical-16-1,EL COPIE,Candara,3,certificat_medical,0.972,certificat_medical,0.966,certificat_medical
+neuf/certificat_medical/g17_00_n0.jpg,certificat_medical,neuf,17,certificat_medical-17-0,SIMULACRE,constan,0,certificat_medical,0.972,certificat_medical,0.986,certificat_medical
+neuf/certificat_medical/g17_00_n2.jpg,certificat_medical,neuf,17,certificat_medical-17-0,SIMULACRE,constan,2,certificat_medical,0.921,certificat_medical,0.945,certificat_medical
+neuf/certificat_medical/g17_01_n1.jpg,certificat_medical,neuf,17,certificat_medical-17-1,INVENTE,constan,1,certificat_medical,0.963,certificat_medical,0.983,certificat_medical
+neuf/certificat_medical/g17_01_n3.jpg,certificat_medical,neuf,17,certificat_medical-17-1,INVENTE,constan,3,certificat_medical,0.935,certificat_medical,0.983,certificat_medical
+neuf/certificat_residence/g10_00_n0.jpg,certificat_residence,neuf,10,certificat_residence-10-0,EL COPIE,corbel,0,certificat_residence,0.686,certificat_residence,0.984,certificat_residence
+neuf/certificat_residence/g10_00_n2.jpg,certificat_residence,neuf,10,certificat_residence-10-0,EL COPIE,corbel,2,certificat_residence,0.704,certificat_residence,0.983,certificat_residence
+neuf/certificat_residence/g10_01_n1.jpg,certificat_residence,neuf,10,certificat_residence-10-1,INVENTE,corbel,1,certificat_residence,0.653,certificat_residence,0.985,certificat_residence
+neuf/certificat_residence/g10_01_n3.jpg,certificat_residence,neuf,10,certificat_residence-10-1,INVENTE,corbel,3,certificat_residence,0.504,certificat_residence,0.986,certificat_residence
+neuf/certificat_residence/g11_00_n0.jpg,certificat_residence,neuf,11,certificat_residence-11-0,INVENTE,segoeui,0,declaration_perte,0.981,certificat_residence,0.941,demander
+neuf/certificat_residence/g11_00_n2.jpg,certificat_residence,neuf,11,certificat_residence-11-0,INVENTE,segoeui,2,declaration_perte,0.987,certificat_residence,0.944,demander
+neuf/certificat_residence/g11_01_n1.jpg,certificat_residence,neuf,11,certificat_residence-11-1,SIMULACRE,segoeui,1,declaration_perte,0.989,certificat_residence,0.943,demander
+neuf/certificat_residence/g11_01_n3.jpg,certificat_residence,neuf,11,certificat_residence-11-1,SIMULACRE,segoeui,3,declaration_perte,0.964,certificat_residence,0.955,demander
+neuf/certificat_residence/g12_00_n0.jpg,certificat_residence,neuf,12,certificat_residence-12-0,BENFAUX,Candara,0,certificat_residence,0.739,certificat_residence,0.98,certificat_residence
+neuf/certificat_residence/g12_00_n2.jpg,certificat_residence,neuf,12,certificat_residence-12-0,BENFAUX,Candara,2,certificat_residence,0.728,certificat_residence,0.977,certificat_residence
+neuf/certificat_residence/g12_01_n1.jpg,certificat_residence,neuf,12,certificat_residence-12-1,BENFAUX,Candara,1,certificat_residence,0.536,certificat_residence,0.991,certificat_residence
+neuf/certificat_residence/g12_01_n3.jpg,certificat_residence,neuf,12,certificat_residence-12-1,BENFAUX,Candara,3,certificat_residence,0.653,certificat_residence,0.992,certificat_residence
+neuf/certificat_residence/g13_00_n0.jpg,certificat_residence,neuf,13,certificat_residence-13-0,BENFAUX,constan,0,certificat_residence,0.7,certificat_residence,0.989,certificat_residence
+neuf/certificat_residence/g13_00_n2.jpg,certificat_residence,neuf,13,certificat_residence-13-0,BENFAUX,constan,2,certificat_residence,0.728,certificat_residence,0.985,certificat_residence
+neuf/certificat_residence/g13_01_n1.jpg,certificat_residence,neuf,13,certificat_residence-13-1,SIMULACRE,constan,1,declaration_perte,0.603,certificat_residence,0.989,demander
+neuf/certificat_residence/g13_01_n3.jpg,certificat_residence,neuf,13,certificat_residence-13-1,SIMULACRE,constan,3,certificat_residence,0.495,certificat_residence,0.986,demander
+neuf/certificat_residence/g14_00_n0.jpg,certificat_residence,neuf,14,certificat_residence-14-0,SIMULACRE,corbel,0,declaration_perte,0.993,certificat_residence,0.97,demander
+neuf/certificat_residence/g14_00_n2.jpg,certificat_residence,neuf,14,certificat_residence-14-0,SIMULACRE,corbel,2,declaration_perte,0.991,certificat_residence,0.976,demander
+neuf/certificat_residence/g14_01_n1.jpg,certificat_residence,neuf,14,certificat_residence-14-1,BENFAUX,corbel,1,declaration_perte,0.994,certificat_residence,0.957,demander
+neuf/certificat_residence/g14_01_n3.jpg,certificat_residence,neuf,14,certificat_residence-14-1,BENFAUX,corbel,3,declaration_perte,0.98,autre,0.399,demander
+neuf/certificat_residence/g15_00_n0.jpg,certificat_residence,neuf,15,certificat_residence-15-0,EL COPIE,segoeui,0,declaration_perte,0.968,certificat_residence,0.954,demander
+neuf/certificat_residence/g15_00_n2.jpg,certificat_residence,neuf,15,certificat_residence-15-0,EL COPIE,segoeui,2,declaration_perte,0.921,certificat_residence,0.951,demander
+neuf/certificat_residence/g15_01_n1.jpg,certificat_residence,neuf,15,certificat_residence-15-1,INVENTE,segoeui,1,declaration_perte,0.959,certificat_residence,0.954,demander
+neuf/certificat_residence/g15_01_n3.jpg,certificat_residence,neuf,15,certificat_residence-15-1,INVENTE,segoeui,3,declaration_perte,0.717,certificat_residence,0.937,demander
+neuf/certificat_residence/g16_00_n0.jpg,certificat_residence,neuf,16,certificat_residence-16-0,INVENTE,Candara,0,declaration_perte,0.781,certificat_residence,0.943,demander
+neuf/certificat_residence/g16_00_n2.jpg,certificat_residence,neuf,16,certificat_residence-16-0,INVENTE,Candara,2,declaration_perte,0.701,certificat_residence,0.949,demander
+neuf/certificat_residence/g16_01_n1.jpg,certificat_residence,neuf,16,certificat_residence-16-1,SIMULACRE,Candara,1,declaration_perte,0.766,certificat_residence,0.919,demander
+neuf/certificat_residence/g16_01_n3.jpg,certificat_residence,neuf,16,certificat_residence-16-1,SIMULACRE,Candara,3,certificat_residence,0.837,certificat_residence,0.899,certificat_residence
+neuf/certificat_residence/g17_00_n0.jpg,certificat_residence,neuf,17,certificat_residence-17-0,SIMULACRE,constan,0,declaration_perte,0.979,certificat_residence,0.967,demander
+neuf/certificat_residence/g17_00_n2.jpg,certificat_residence,neuf,17,certificat_residence-17-0,SIMULACRE,constan,2,declaration_perte,0.983,certificat_residence,0.969,demander
+neuf/certificat_residence/g17_01_n1.jpg,certificat_residence,neuf,17,certificat_residence-17-1,INVENTE,constan,1,declaration_perte,0.985,certificat_residence,0.966,demander
+neuf/certificat_residence/g17_01_n3.jpg,certificat_residence,neuf,17,certificat_residence-17-1,INVENTE,constan,3,declaration_perte,0.958,certificat_residence,0.912,demander
+neuf/cnie/g10_00_n0.jpg,cnie,neuf,10,cnie-10-0,INVENTE,corbel,0,cnie,0.984,cnie,0.964,cnie
+neuf/cnie/g10_00_n2.jpg,cnie,neuf,10,cnie-10-0,INVENTE,corbel,2,cnie,0.939,cnie,0.916,cnie
+neuf/cnie/g10_01_n1.jpg,cnie,neuf,10,cnie-10-1,SIMULACRE,corbel,1,cnie,0.957,cnie,0.974,cnie
+neuf/cnie/g10_01_n3.jpg,cnie,neuf,10,cnie-10-1,SIMULACRE,corbel,3,cnie,0.958,cnie,0.96,cnie
+neuf/cnie/g11_00_n0.jpg,cnie,neuf,11,cnie-11-0,INVENTE,segoeui,0,cnie,0.976,cnie,0.985,cnie
+neuf/cnie/g11_00_n2.jpg,cnie,neuf,11,cnie-11-0,INVENTE,segoeui,2,cnie,0.954,cnie,0.985,cnie
+neuf/cnie/g11_01_n1.jpg,cnie,neuf,11,cnie-11-1,BENFAUX,segoeui,1,cnie,0.974,cnie,0.984,cnie
+neuf/cnie/g11_01_n3.jpg,cnie,neuf,11,cnie-11-1,BENFAUX,segoeui,3,cnie,0.959,cnie,0.856,cnie
+neuf/cnie/g12_00_n0.jpg,cnie,neuf,12,cnie-12-0,EL COPIE,Candara,0,cnie,0.97,cnie,0.811,cnie
+neuf/cnie/g12_00_n2.jpg,cnie,neuf,12,cnie-12-0,EL COPIE,Candara,2,cnie,0.959,cnie,0.945,cnie
+neuf/cnie/g12_01_n1.jpg,cnie,neuf,12,cnie-12-1,EL COPIE,Candara,1,cnie,0.982,cnie,0.947,cnie
+neuf/cnie/g12_01_n3.jpg,cnie,neuf,12,cnie-12-1,EL COPIE,Candara,3,cnie,0.934,cnie,0.953,cnie
+neuf/cnie/g13_00_n0.jpg,cnie,neuf,13,cnie-13-0,EL COPIE,constan,0,cnie,0.983,cnie,0.963,cnie
+neuf/cnie/g13_00_n2.jpg,cnie,neuf,13,cnie-13-0,EL COPIE,constan,2,cnie,0.962,cnie,0.963,cnie
+neuf/cnie/g13_01_n1.jpg,cnie,neuf,13,cnie-13-1,BENFAUX,constan,1,cnie,0.981,cnie,0.971,cnie
+neuf/cnie/g13_01_n3.jpg,cnie,neuf,13,cnie-13-1,BENFAUX,constan,3,cnie,0.925,cnie,0.919,cnie
+neuf/cnie/g14_00_n0.jpg,cnie,neuf,14,cnie-14-0,INVENTE,corbel,0,cnie,0.986,cnie,0.958,cnie
+neuf/cnie/g14_00_n2.jpg,cnie,neuf,14,cnie-14-0,INVENTE,corbel,2,cnie,0.957,cnie,0.958,cnie
+neuf/cnie/g14_01_n1.jpg,cnie,neuf,14,cnie-14-1,EL COPIE,corbel,1,cnie,0.981,cnie,0.939,cnie
+neuf/cnie/g14_01_n3.jpg,cnie,neuf,14,cnie-14-1,EL COPIE,corbel,3,cnie,0.969,cnie,0.457,demander
+neuf/cnie/g15_00_n0.jpg,cnie,neuf,15,cnie-15-0,INVENTE,segoeui,0,cnie,0.964,cnie,0.989,cnie
+neuf/cnie/g15_00_n2.jpg,cnie,neuf,15,cnie-15-0,INVENTE,segoeui,2,cnie,0.961,cnie,0.987,cnie
+neuf/cnie/g15_01_n1.jpg,cnie,neuf,15,cnie-15-1,INVENTE,segoeui,1,cnie,0.957,cnie,0.986,cnie
+neuf/cnie/g15_01_n3.jpg,cnie,neuf,15,cnie-15-1,INVENTE,segoeui,3,cnie,0.954,cnie,0.828,cnie
+neuf/cnie/g16_00_n0.jpg,cnie,neuf,16,cnie-16-0,BENFAUX,Candara,0,cnie,0.99,cnie,0.827,cnie
+neuf/cnie/g16_00_n2.jpg,cnie,neuf,16,cnie-16-0,BENFAUX,Candara,2,cnie,0.962,cnie,0.792,cnie
+neuf/cnie/g16_01_n1.jpg,cnie,neuf,16,cnie-16-1,BENFAUX,Candara,1,cnie,0.982,cnie,0.807,cnie
+neuf/cnie/g16_01_n3.jpg,cnie,neuf,16,cnie-16-1,BENFAUX,Candara,3,cnie,0.973,photo_identite,0.437,demander
+neuf/cnie/g17_00_n0.jpg,cnie,neuf,17,cnie-17-0,SIMULACRE,constan,0,cnie,0.975,cnie,0.941,cnie
+neuf/cnie/g17_00_n2.jpg,cnie,neuf,17,cnie-17-0,SIMULACRE,constan,2,cnie,0.969,cnie,0.937,cnie
+neuf/cnie/g17_01_n1.jpg,cnie,neuf,17,cnie-17-1,SIMULACRE,constan,1,cnie,0.985,cnie,0.518,cnie
+neuf/cnie/g17_01_n3.jpg,cnie,neuf,17,cnie-17-1,SIMULACRE,constan,3,cnie,0.958,cnie,0.906,cnie
+neuf/declaration_perte/g10_00_n0.jpg,declaration_perte,neuf,10,declaration_perte-10-0,INVENTE,corbel,0,declaration_perte,0.63,declaration_perte,0.953,declaration_perte
+neuf/declaration_perte/g10_00_n2.jpg,declaration_perte,neuf,10,declaration_perte-10-0,INVENTE,corbel,2,certificat_residence,0.494,declaration_perte,0.946,demander
+neuf/declaration_perte/g10_01_n1.jpg,declaration_perte,neuf,10,declaration_perte-10-1,BENFAUX,corbel,1,declaration_perte,0.351,declaration_perte,0.932,demander
+neuf/declaration_perte/g10_01_n3.jpg,declaration_perte,neuf,10,declaration_perte-10-1,BENFAUX,corbel,3,declaration_perte,0.342,declaration_perte,0.939,demander
+neuf/declaration_perte/g11_00_n0.jpg,declaration_perte,neuf,11,declaration_perte-11-0,SIMULACRE,segoeui,0,declaration_perte,0.939,declaration_perte,0.949,declaration_perte
+neuf/declaration_perte/g11_00_n2.jpg,declaration_perte,neuf,11,declaration_perte-11-0,SIMULACRE,segoeui,2,declaration_perte,0.891,declaration_perte,0.956,declaration_perte
+neuf/declaration_perte/g11_01_n1.jpg,declaration_perte,neuf,11,declaration_perte-11-1,EL COPIE,segoeui,1,declaration_perte,0.907,declaration_perte,0.949,declaration_perte
+neuf/declaration_perte/g11_01_n3.jpg,declaration_perte,neuf,11,declaration_perte-11-1,EL COPIE,segoeui,3,declaration_perte,0.913,declaration_perte,0.473,demander
+neuf/declaration_perte/g12_00_n0.jpg,declaration_perte,neuf,12,declaration_perte-12-0,EL COPIE,Candara,0,declaration_perte,0.995,declaration_perte,0.957,declaration_perte
+neuf/declaration_perte/g12_00_n2.jpg,declaration_perte,neuf,12,declaration_perte-12-0,EL COPIE,Candara,2,declaration_perte,0.992,declaration_perte,0.958,declaration_perte
+neuf/declaration_perte/g12_01_n1.jpg,declaration_perte,neuf,12,declaration_perte-12-1,SIMULACRE,Candara,1,declaration_perte,0.994,declaration_perte,0.97,declaration_perte
+neuf/declaration_perte/g12_01_n3.jpg,declaration_perte,neuf,12,declaration_perte-12-1,SIMULACRE,Candara,3,declaration_perte,0.906,declaration_perte,0.968,declaration_perte
+neuf/declaration_perte/g13_00_n0.jpg,declaration_perte,neuf,13,declaration_perte-13-0,BENFAUX,constan,0,declaration_perte,0.992,declaration_perte,0.948,declaration_perte
+neuf/declaration_perte/g13_00_n2.jpg,declaration_perte,neuf,13,declaration_perte-13-0,BENFAUX,constan,2,declaration_perte,0.99,declaration_perte,0.657,declaration_perte
+neuf/declaration_perte/g13_01_n1.jpg,declaration_perte,neuf,13,declaration_perte-13-1,BENFAUX,constan,1,declaration_perte,0.993,declaration_perte,0.952,declaration_perte
+neuf/declaration_perte/g13_01_n3.jpg,declaration_perte,neuf,13,declaration_perte-13-1,BENFAUX,constan,3,declaration_perte,0.989,declaration_perte,0.935,declaration_perte
+neuf/declaration_perte/g14_00_n0.jpg,declaration_perte,neuf,14,declaration_perte-14-0,INVENTE,corbel,0,declaration_perte,0.992,declaration_perte,0.952,declaration_perte
+neuf/declaration_perte/g14_00_n2.jpg,declaration_perte,neuf,14,declaration_perte-14-0,INVENTE,corbel,2,declaration_perte,0.993,declaration_perte,0.951,declaration_perte
+neuf/declaration_perte/g14_01_n1.jpg,declaration_perte,neuf,14,declaration_perte-14-1,SIMULACRE,corbel,1,declaration_perte,0.994,declaration_perte,0.951,declaration_perte
+neuf/declaration_perte/g14_01_n3.jpg,declaration_perte,neuf,14,declaration_perte-14-1,SIMULACRE,corbel,3,declaration_perte,0.992,declaration_perte,0.643,declaration_perte
+neuf/declaration_perte/g15_00_n0.jpg,declaration_perte,neuf,15,declaration_perte-15-0,BENFAUX,segoeui,0,declaration_perte,0.956,declaration_perte,0.967,declaration_perte
+neuf/declaration_perte/g15_00_n2.jpg,declaration_perte,neuf,15,declaration_perte-15-0,BENFAUX,segoeui,2,declaration_perte,0.943,declaration_perte,0.967,declaration_perte
+neuf/declaration_perte/g15_01_n1.jpg,declaration_perte,neuf,15,declaration_perte-15-1,EL COPIE,segoeui,1,declaration_perte,0.983,declaration_perte,0.956,declaration_perte
+neuf/declaration_perte/g15_01_n3.jpg,declaration_perte,neuf,15,declaration_perte-15-1,EL COPIE,segoeui,3,declaration_perte,0.899,photo_identite,0.277,demander
+neuf/declaration_perte/g16_00_n0.jpg,declaration_perte,neuf,16,declaration_perte-16-0,INVENTE,Candara,0,declaration_perte,0.931,declaration_perte,0.969,declaration_perte
+neuf/declaration_perte/g16_00_n2.jpg,declaration_perte,neuf,16,declaration_perte-16-0,INVENTE,Candara,2,declaration_perte,0.836,declaration_perte,0.977,declaration_perte
+neuf/declaration_perte/g16_01_n1.jpg,declaration_perte,neuf,16,declaration_perte-16-1,BENFAUX,Candara,1,declaration_perte,0.92,declaration_perte,0.96,declaration_perte
+neuf/declaration_perte/g16_01_n3.jpg,declaration_perte,neuf,16,declaration_perte-16-1,BENFAUX,Candara,3,declaration_perte,0.829,declaration_perte,0.766,declaration_perte
+neuf/declaration_perte/g17_00_n0.jpg,declaration_perte,neuf,17,declaration_perte-17-0,INVENTE,constan,0,declaration_perte,0.536,declaration_perte,0.942,declaration_perte
+neuf/declaration_perte/g17_00_n2.jpg,declaration_perte,neuf,17,declaration_perte-17-0,INVENTE,constan,2,declaration_perte,0.397,declaration_perte,0.942,demander
+neuf/declaration_perte/g17_01_n1.jpg,declaration_perte,neuf,17,declaration_perte-17-1,BENFAUX,constan,1,declaration_perte,0.308,declaration_perte,0.947,demander
+neuf/declaration_perte/g17_01_n3.jpg,declaration_perte,neuf,17,declaration_perte-17-1,BENFAUX,constan,3,acte_naissance,0.43,declaration_perte,0.85,demander
+neuf/formulaire/g10_00_n0.jpg,formulaire,neuf,10,formulaire-10-0,SIMULACRE,corbel,0,formulaire,0.962,formulaire,0.981,formulaire
+neuf/formulaire/g10_00_n2.jpg,formulaire,neuf,10,formulaire-10-0,SIMULACRE,corbel,2,formulaire,0.981,formulaire,0.972,formulaire
+neuf/formulaire/g10_01_n1.jpg,formulaire,neuf,10,formulaire-10-1,INVENTE,corbel,1,formulaire,0.978,formulaire,0.99,formulaire
+neuf/formulaire/g10_01_n3.jpg,formulaire,neuf,10,formulaire-10-1,INVENTE,corbel,3,formulaire,0.968,formulaire,0.988,formulaire
+neuf/formulaire/g11_00_n0.jpg,formulaire,neuf,11,formulaire-11-0,EL COPIE,segoeui,0,formulaire,0.972,formulaire,0.965,formulaire
+neuf/formulaire/g11_00_n2.jpg,formulaire,neuf,11,formulaire-11-0,EL COPIE,segoeui,2,formulaire,0.964,formulaire,0.966,formulaire
+neuf/formulaire/g11_01_n1.jpg,formulaire,neuf,11,formulaire-11-1,SIMULACRE,segoeui,1,formulaire,0.972,formulaire,0.98,formulaire
+neuf/formulaire/g11_01_n3.jpg,formulaire,neuf,11,formulaire-11-1,SIMULACRE,segoeui,3,formulaire,0.971,formulaire,0.982,formulaire
+neuf/formulaire/g12_00_n0.jpg,formulaire,neuf,12,formulaire-12-0,SIMULACRE,Candara,0,formulaire,0.974,formulaire,0.977,formulaire
+neuf/formulaire/g12_00_n2.jpg,formulaire,neuf,12,formulaire-12-0,SIMULACRE,Candara,2,formulaire,0.983,formulaire,0.901,formulaire
+neuf/formulaire/g12_01_n1.jpg,formulaire,neuf,12,formulaire-12-1,BENFAUX,Candara,1,formulaire,0.984,formulaire,0.973,formulaire
+neuf/formulaire/g12_01_n3.jpg,formulaire,neuf,12,formulaire-12-1,BENFAUX,Candara,3,formulaire,0.971,formulaire,0.962,formulaire
+neuf/formulaire/g13_00_n0.jpg,formulaire,neuf,13,formulaire-13-0,EL COPIE,constan,0,formulaire,0.979,formulaire,0.986,formulaire
+neuf/formulaire/g13_00_n2.jpg,formulaire,neuf,13,formulaire-13-0,EL COPIE,constan,2,formulaire,0.97,formulaire,0.985,formulaire
+neuf/formulaire/g13_01_n1.jpg,formulaire,neuf,13,formulaire-13-1,EL COPIE,constan,1,formulaire,0.963,formulaire,0.983,formulaire
+neuf/formulaire/g13_01_n3.jpg,formulaire,neuf,13,formulaire-13-1,EL COPIE,constan,3,formulaire,0.969,formulaire,0.715,formulaire
+neuf/formulaire/g14_00_n0.jpg,formulaire,neuf,14,formulaire-14-0,BENFAUX,corbel,0,formulaire,0.973,formulaire,0.982,formulaire
+neuf/formulaire/g14_00_n2.jpg,formulaire,neuf,14,formulaire-14-0,BENFAUX,corbel,2,formulaire,0.976,formulaire,0.975,formulaire
+neuf/formulaire/g14_01_n1.jpg,formulaire,neuf,14,formulaire-14-1,SIMULACRE,corbel,1,formulaire,0.985,formulaire,0.98,formulaire
+neuf/formulaire/g14_01_n3.jpg,formulaire,neuf,14,formulaire-14-1,SIMULACRE,corbel,3,formulaire,0.975,photo_identite,0.297,demander
+neuf/formulaire/g15_00_n0.jpg,formulaire,neuf,15,formulaire-15-0,EL COPIE,segoeui,0,formulaire,0.976,formulaire,0.951,formulaire
+neuf/formulaire/g15_00_n2.jpg,formulaire,neuf,15,formulaire-15-0,EL COPIE,segoeui,2,formulaire,0.98,formulaire,0.954,formulaire
+neuf/formulaire/g15_01_n1.jpg,formulaire,neuf,15,formulaire-15-1,SIMULACRE,segoeui,1,formulaire,0.957,formulaire,0.97,formulaire
+neuf/formulaire/g15_01_n3.jpg,formulaire,neuf,15,formulaire-15-1,SIMULACRE,segoeui,3,formulaire,0.961,formulaire,0.85,formulaire
+neuf/formulaire/g16_00_n0.jpg,formulaire,neuf,16,formulaire-16-0,INVENTE,Candara,0,formulaire,0.961,formulaire,0.969,formulaire
+neuf/formulaire/g16_00_n2.jpg,formulaire,neuf,16,formulaire-16-0,INVENTE,Candara,2,formulaire,0.986,formulaire,0.901,formulaire
+neuf/formulaire/g16_01_n1.jpg,formulaire,neuf,16,formulaire-16-1,SIMULACRE,Candara,1,formulaire,0.969,formulaire,0.95,formulaire
+neuf/formulaire/g16_01_n3.jpg,formulaire,neuf,16,formulaire-16-1,SIMULACRE,Candara,3,formulaire,0.975,formulaire,0.95,formulaire
+neuf/formulaire/g17_00_n0.jpg,formulaire,neuf,17,formulaire-17-0,EL COPIE,constan,0,formulaire,0.957,formulaire,0.981,formulaire
+neuf/formulaire/g17_00_n2.jpg,formulaire,neuf,17,formulaire-17-0,EL COPIE,constan,2,formulaire,0.975,formulaire,0.942,formulaire
+neuf/formulaire/g17_01_n1.jpg,formulaire,neuf,17,formulaire-17-1,INVENTE,constan,1,formulaire,0.964,formulaire,0.988,formulaire
+neuf/formulaire/g17_01_n3.jpg,formulaire,neuf,17,formulaire-17-1,INVENTE,constan,3,formulaire,0.988,formulaire,0.296,demander
+neuf/passeport/g10_00_n0.jpg,passeport,neuf,10,passeport-10-0,INVENTE,corbel,0,passeport,0.965,passeport,0.984,passeport
+neuf/passeport/g10_00_n2.jpg,passeport,neuf,10,passeport-10-0,INVENTE,corbel,2,passeport,0.948,passeport,0.988,passeport
+neuf/passeport/g10_01_n1.jpg,passeport,neuf,10,passeport-10-1,BENFAUX,corbel,1,passeport,0.968,passeport,0.994,passeport
+neuf/passeport/g10_01_n3.jpg,passeport,neuf,10,passeport-10-1,BENFAUX,corbel,3,passeport,0.946,passeport,0.831,passeport
+neuf/passeport/g11_00_n0.jpg,passeport,neuf,11,passeport-11-0,EL COPIE,segoeui,0,passeport,0.986,passeport,0.984,passeport
+neuf/passeport/g11_00_n2.jpg,passeport,neuf,11,passeport-11-0,EL COPIE,segoeui,2,passeport,0.986,passeport,0.963,passeport
+neuf/passeport/g11_01_n1.jpg,passeport,neuf,11,passeport-11-1,SIMULACRE,segoeui,1,passeport,0.942,passeport,0.986,passeport
+neuf/passeport/g11_01_n3.jpg,passeport,neuf,11,passeport-11-1,SIMULACRE,segoeui,3,passeport,0.969,passeport,0.561,passeport
+neuf/passeport/g12_00_n0.jpg,passeport,neuf,12,passeport-12-0,INVENTE,Candara,0,passeport,0.987,passeport,0.988,passeport
+neuf/passeport/g12_00_n2.jpg,passeport,neuf,12,passeport-12-0,INVENTE,Candara,2,passeport,0.987,passeport,0.987,passeport
+neuf/passeport/g12_01_n1.jpg,passeport,neuf,12,passeport-12-1,INVENTE,Candara,1,passeport,0.99,passeport,0.983,passeport
+neuf/passeport/g12_01_n3.jpg,passeport,neuf,12,passeport-12-1,INVENTE,Candara,3,passeport,0.985,passeport,0.473,demander
+neuf/passeport/g13_00_n0.jpg,passeport,neuf,13,passeport-13-0,EL COPIE,constan,0,passeport,0.947,passeport,0.994,passeport
+neuf/passeport/g13_00_n2.jpg,passeport,neuf,13,passeport-13-0,EL COPIE,constan,2,passeport,0.949,passeport,0.978,passeport
+neuf/passeport/g13_01_n1.jpg,passeport,neuf,13,passeport-13-1,INVENTE,constan,1,passeport,0.955,passeport,0.995,passeport
+neuf/passeport/g13_01_n3.jpg,passeport,neuf,13,passeport-13-1,INVENTE,constan,3,passeport,0.971,passeport,0.993,passeport
+neuf/passeport/g14_00_n0.jpg,passeport,neuf,14,passeport-14-0,EL COPIE,corbel,0,passeport,0.95,passeport,0.977,passeport
+neuf/passeport/g14_00_n2.jpg,passeport,neuf,14,passeport-14-0,EL COPIE,corbel,2,passeport,0.945,passeport,0.974,passeport
+neuf/passeport/g14_01_n1.jpg,passeport,neuf,14,passeport-14-1,BENFAUX,corbel,1,passeport,0.92,passeport,0.977,passeport
+neuf/passeport/g14_01_n3.jpg,passeport,neuf,14,passeport-14-1,BENFAUX,corbel,3,passeport,0.956,passeport,0.954,passeport
+neuf/passeport/g15_00_n0.jpg,passeport,neuf,15,passeport-15-0,EL COPIE,segoeui,0,passeport,0.946,passeport,0.979,passeport
+neuf/passeport/g15_00_n2.jpg,passeport,neuf,15,passeport-15-0,EL COPIE,segoeui,2,passeport,0.981,passeport,0.977,passeport
+neuf/passeport/g15_01_n1.jpg,passeport,neuf,15,passeport-15-1,BENFAUX,segoeui,1,passeport,0.921,passeport,0.988,passeport
+neuf/passeport/g15_01_n3.jpg,passeport,neuf,15,passeport-15-1,BENFAUX,segoeui,3,passeport,0.948,passeport,0.954,passeport
+neuf/passeport/g16_00_n0.jpg,passeport,neuf,16,passeport-16-0,INVENTE,Candara,0,passeport,0.973,passeport,0.976,passeport
+neuf/passeport/g16_00_n2.jpg,passeport,neuf,16,passeport-16-0,INVENTE,Candara,2,passeport,0.953,passeport,0.891,passeport
+neuf/passeport/g16_01_n1.jpg,passeport,neuf,16,passeport-16-1,SIMULACRE,Candara,1,passeport,0.971,passeport,0.923,passeport
+neuf/passeport/g16_01_n3.jpg,passeport,neuf,16,passeport-16-1,SIMULACRE,Candara,3,passeport,0.971,passeport,0.272,demander
+neuf/passeport/g17_00_n0.jpg,passeport,neuf,17,passeport-17-0,SIMULACRE,constan,0,passeport,0.978,passeport,0.958,passeport
+neuf/passeport/g17_00_n2.jpg,passeport,neuf,17,passeport-17-0,SIMULACRE,constan,2,passeport,0.966,passeport,0.977,passeport
+neuf/passeport/g17_01_n1.jpg,passeport,neuf,17,passeport-17-1,INVENTE,constan,1,passeport,0.977,passeport,0.983,passeport
+neuf/passeport/g17_01_n3.jpg,passeport,neuf,17,passeport-17-1,INVENTE,constan,3,passeport,0.981,passeport,0.737,passeport
+neuf/permis/g10_00_n0.jpg,permis,neuf,10,permis-10-0,EL COPIE,corbel,0,permis,0.983,permis,0.983,permis
+neuf/permis/g10_00_n2.jpg,permis,neuf,10,permis-10-0,EL COPIE,corbel,2,permis,0.978,permis,0.989,permis
+neuf/permis/g10_01_n1.jpg,permis,neuf,10,permis-10-1,BENFAUX,corbel,1,permis,0.973,permis,0.986,permis
+neuf/permis/g10_01_n3.jpg,permis,neuf,10,permis-10-1,BENFAUX,corbel,3,permis,0.967,permis,0.912,permis
+neuf/permis/g11_00_n0.jpg,permis,neuf,11,permis-11-0,SIMULACRE,segoeui,0,permis,0.974,permis,0.968,permis
+neuf/permis/g11_00_n2.jpg,permis,neuf,11,permis-11-0,SIMULACRE,segoeui,2,permis,0.978,permis,0.973,permis
+neuf/permis/g11_01_n1.jpg,permis,neuf,11,permis-11-1,SIMULACRE,segoeui,1,permis,0.947,permis,0.974,permis
+neuf/permis/g11_01_n3.jpg,permis,neuf,11,permis-11-1,SIMULACRE,segoeui,3,permis,0.93,permis,0.972,permis
+neuf/permis/g12_00_n0.jpg,permis,neuf,12,permis-12-0,INVENTE,Candara,0,permis,0.974,permis,0.989,permis
+neuf/permis/g12_00_n2.jpg,permis,neuf,12,permis-12-0,INVENTE,Candara,2,permis,0.971,permis,0.985,permis
+neuf/permis/g12_01_n1.jpg,permis,neuf,12,permis-12-1,SIMULACRE,Candara,1,permis,0.973,permis,0.991,permis
+neuf/permis/g12_01_n3.jpg,permis,neuf,12,permis-12-1,SIMULACRE,Candara,3,permis,0.96,permis,0.988,permis
+neuf/permis/g13_00_n0.jpg,permis,neuf,13,permis-13-0,BENFAUX,constan,0,permis,0.924,permis,0.984,permis
+neuf/permis/g13_00_n2.jpg,permis,neuf,13,permis-13-0,BENFAUX,constan,2,permis,0.948,permis,0.971,permis
+neuf/permis/g13_01_n1.jpg,permis,neuf,13,permis-13-1,INVENTE,constan,1,permis,0.972,permis,0.984,permis
+neuf/permis/g13_01_n3.jpg,permis,neuf,13,permis-13-1,INVENTE,constan,3,permis,0.957,permis,0.701,permis
+neuf/permis/g14_00_n0.jpg,permis,neuf,14,permis-14-0,BENFAUX,corbel,0,permis,0.988,permis,0.867,permis
+neuf/permis/g14_00_n2.jpg,permis,neuf,14,permis-14-0,BENFAUX,corbel,2,permis,0.98,permis,0.89,permis
+neuf/permis/g14_01_n1.jpg,permis,neuf,14,permis-14-1,BENFAUX,corbel,1,permis,0.985,permis,0.927,permis
+neuf/permis/g14_01_n3.jpg,permis,neuf,14,permis-14-1,BENFAUX,corbel,3,permis,0.984,permis,0.927,permis
+neuf/permis/g15_00_n0.jpg,permis,neuf,15,permis-15-0,BENFAUX,segoeui,0,permis,0.961,permis,0.974,permis
+neuf/permis/g15_00_n2.jpg,permis,neuf,15,permis-15-0,BENFAUX,segoeui,2,permis,0.956,permis,0.974,permis
+neuf/permis/g15_01_n1.jpg,permis,neuf,15,permis-15-1,EL COPIE,segoeui,1,permis,0.982,permis,0.973,permis
+neuf/permis/g15_01_n3.jpg,permis,neuf,15,permis-15-1,EL COPIE,segoeui,3,permis,0.972,permis,0.973,permis
+neuf/permis/g16_00_n0.jpg,permis,neuf,16,permis-16-0,SIMULACRE,Candara,0,permis,0.973,permis,0.963,permis
+neuf/permis/g16_00_n2.jpg,permis,neuf,16,permis-16-0,SIMULACRE,Candara,2,permis,0.982,permis,0.955,permis
+neuf/permis/g16_01_n1.jpg,permis,neuf,16,permis-16-1,INVENTE,Candara,1,permis,0.966,permis,0.975,permis
+neuf/permis/g16_01_n3.jpg,permis,neuf,16,permis-16-1,INVENTE,Candara,3,permis,0.974,permis,0.779,permis
+neuf/permis/g17_00_n0.jpg,permis,neuf,17,permis-17-0,BENFAUX,constan,0,permis,0.953,permis,0.951,permis
+neuf/permis/g17_00_n2.jpg,permis,neuf,17,permis-17-0,BENFAUX,constan,2,permis,0.914,permis,0.874,permis
+neuf/permis/g17_01_n1.jpg,permis,neuf,17,permis-17-1,BENFAUX,constan,1,permis,0.964,permis,0.871,permis
+neuf/permis/g17_01_n3.jpg,permis,neuf,17,permis-17-1,BENFAUX,constan,3,permis,0.953,permis,0.792,permis
+neuf/photo_identite/g10_00_n0.jpg,photo_identite,neuf,10,photo_identite-10-0,SIMULACRE,corbel,0,photo_identite,0.972,photo_identite,0.751,photo_identite
+neuf/photo_identite/g10_00_n2.jpg,photo_identite,neuf,10,photo_identite-10-0,SIMULACRE,corbel,2,photo_identite,0.97,photo_identite,0.751,photo_identite
+neuf/photo_identite/g10_01_n1.jpg,photo_identite,neuf,10,photo_identite-10-1,SIMULACRE,corbel,1,photo_identite,0.972,photo_identite,0.904,photo_identite
+neuf/photo_identite/g10_01_n3.jpg,photo_identite,neuf,10,photo_identite-10-1,SIMULACRE,corbel,3,photo_identite,0.976,photo_identite,0.751,photo_identite
+neuf/photo_identite/g11_00_n0.jpg,photo_identite,neuf,11,photo_identite-11-0,INVENTE,segoeui,0,photo_identite,0.971,photo_identite,0.751,photo_identite
+neuf/photo_identite/g11_00_n2.jpg,photo_identite,neuf,11,photo_identite-11-0,INVENTE,segoeui,2,photo_identite,0.971,photo_identite,0.979,photo_identite
+neuf/photo_identite/g11_01_n1.jpg,photo_identite,neuf,11,photo_identite-11-1,INVENTE,segoeui,1,photo_identite,0.977,photo_identite,0.751,photo_identite
+neuf/photo_identite/g11_01_n3.jpg,photo_identite,neuf,11,photo_identite-11-1,INVENTE,segoeui,3,photo_identite,0.968,photo_identite,0.751,photo_identite
+neuf/photo_identite/g12_00_n0.jpg,photo_identite,neuf,12,photo_identite-12-0,BENFAUX,Candara,0,photo_identite,0.963,photo_identite,0.898,photo_identite
+neuf/photo_identite/g12_00_n2.jpg,photo_identite,neuf,12,photo_identite-12-0,BENFAUX,Candara,2,photo_identite,0.955,photo_identite,0.871,photo_identite
+neuf/photo_identite/g12_01_n1.jpg,photo_identite,neuf,12,photo_identite-12-1,EL COPIE,Candara,1,photo_identite,0.947,photo_identite,0.918,photo_identite
+neuf/photo_identite/g12_01_n3.jpg,photo_identite,neuf,12,photo_identite-12-1,EL COPIE,Candara,3,photo_identite,0.953,photo_identite,0.545,photo_identite
+neuf/photo_identite/g13_00_n0.jpg,photo_identite,neuf,13,photo_identite-13-0,SIMULACRE,constan,0,photo_identite,0.944,photo_identite,0.751,photo_identite
+neuf/photo_identite/g13_00_n2.jpg,photo_identite,neuf,13,photo_identite-13-0,SIMULACRE,constan,2,photo_identite,0.986,photo_identite,0.979,photo_identite
+neuf/photo_identite/g13_01_n1.jpg,photo_identite,neuf,13,photo_identite-13-1,EL COPIE,constan,1,photo_identite,0.973,photo_identite,0.979,photo_identite
+neuf/photo_identite/g13_01_n3.jpg,photo_identite,neuf,13,photo_identite-13-1,EL COPIE,constan,3,photo_identite,0.983,photo_identite,0.979,photo_identite
+neuf/photo_identite/g14_00_n0.jpg,photo_identite,neuf,14,photo_identite-14-0,EL COPIE,corbel,0,photo_identite,0.98,autre,0.455,demander
+neuf/photo_identite/g14_00_n2.jpg,photo_identite,neuf,14,photo_identite-14-0,EL COPIE,corbel,2,photo_identite,0.984,photo_identite,0.751,photo_identite
+neuf/photo_identite/g14_01_n1.jpg,photo_identite,neuf,14,photo_identite-14-1,BENFAUX,corbel,1,photo_identite,0.957,photo_identite,0.904,photo_identite
+neuf/photo_identite/g14_01_n3.jpg,photo_identite,neuf,14,photo_identite-14-1,BENFAUX,corbel,3,photo_identite,0.973,photo_identite,0.979,photo_identite
+neuf/photo_identite/g15_00_n0.jpg,photo_identite,neuf,15,photo_identite-15-0,EL COPIE,segoeui,0,photo_identite,0.953,photo_identite,0.52,photo_identite
+neuf/photo_identite/g15_00_n2.jpg,photo_identite,neuf,15,photo_identite-15-0,EL COPIE,segoeui,2,photo_identite,0.939,photo_identite,0.751,photo_identite
+neuf/photo_identite/g15_01_n1.jpg,photo_identite,neuf,15,photo_identite-15-1,SIMULACRE,segoeui,1,photo_identite,0.972,photo_identite,0.751,photo_identite
+neuf/photo_identite/g15_01_n3.jpg,photo_identite,neuf,15,photo_identite-15-1,SIMULACRE,segoeui,3,photo_identite,0.981,photo_identite,0.751,photo_identite
+neuf/photo_identite/g16_00_n0.jpg,photo_identite,neuf,16,photo_identite-16-0,BENFAUX,Candara,0,photo_identite,0.979,photo_identite,0.751,photo_identite
+neuf/photo_identite/g16_00_n2.jpg,photo_identite,neuf,16,photo_identite-16-0,BENFAUX,Candara,2,photo_identite,0.98,photo_identite,0.979,photo_identite
+neuf/photo_identite/g16_01_n1.jpg,photo_identite,neuf,16,photo_identite-16-1,BENFAUX,Candara,1,photo_identite,0.962,photo_identite,0.979,photo_identite
+neuf/photo_identite/g16_01_n3.jpg,photo_identite,neuf,16,photo_identite-16-1,BENFAUX,Candara,3,photo_identite,0.976,photo_identite,0.751,photo_identite
+neuf/photo_identite/g17_00_n0.jpg,photo_identite,neuf,17,photo_identite-17-0,EL COPIE,constan,0,photo_identite,0.959,photo_identite,0.751,photo_identite
+neuf/photo_identite/g17_00_n2.jpg,photo_identite,neuf,17,photo_identite-17-0,EL COPIE,constan,2,photo_identite,0.971,photo_identite,0.947,photo_identite
+neuf/photo_identite/g17_01_n1.jpg,photo_identite,neuf,17,photo_identite-17-1,SIMULACRE,constan,1,photo_identite,0.978,photo_identite,0.947,photo_identite
+neuf/photo_identite/g17_01_n3.jpg,photo_identite,neuf,17,photo_identite-17-1,SIMULACRE,constan,3,photo_identite,0.99,photo_identite,0.707,photo_identite
+neuf/timbre/g10_00_n0.jpg,timbre,neuf,10,timbre-10-0,BENFAUX,corbel,0,timbre,0.971,timbre,0.984,timbre
+neuf/timbre/g10_00_n2.jpg,timbre,neuf,10,timbre-10-0,BENFAUX,corbel,2,timbre,0.935,timbre,0.984,timbre
+neuf/timbre/g10_01_n1.jpg,timbre,neuf,10,timbre-10-1,INVENTE,corbel,1,timbre,0.961,timbre,0.991,timbre
+neuf/timbre/g10_01_n3.jpg,timbre,neuf,10,timbre-10-1,INVENTE,corbel,3,timbre,0.978,timbre,0.984,timbre
+neuf/timbre/g11_00_n0.jpg,timbre,neuf,11,timbre-11-0,EL COPIE,segoeui,0,timbre,0.975,timbre,0.982,timbre
+neuf/timbre/g11_00_n2.jpg,timbre,neuf,11,timbre-11-0,EL COPIE,segoeui,2,timbre,0.952,timbre,0.988,timbre
+neuf/timbre/g11_01_n1.jpg,timbre,neuf,11,timbre-11-1,EL COPIE,segoeui,1,timbre,0.954,timbre,0.976,timbre
+neuf/timbre/g11_01_n3.jpg,timbre,neuf,11,timbre-11-1,EL COPIE,segoeui,3,timbre,0.938,timbre,0.98,timbre
+neuf/timbre/g12_00_n0.jpg,timbre,neuf,12,timbre-12-0,INVENTE,Candara,0,timbre,0.985,timbre,0.983,timbre
+neuf/timbre/g12_00_n2.jpg,timbre,neuf,12,timbre-12-0,INVENTE,Candara,2,timbre,0.957,timbre,0.983,timbre
+neuf/timbre/g12_01_n1.jpg,timbre,neuf,12,timbre-12-1,SIMULACRE,Candara,1,timbre,0.97,timbre,0.985,timbre
+neuf/timbre/g12_01_n3.jpg,timbre,neuf,12,timbre-12-1,SIMULACRE,Candara,3,timbre,0.94,timbre,0.881,timbre
+neuf/timbre/g13_00_n0.jpg,timbre,neuf,13,timbre-13-0,BENFAUX,constan,0,timbre,0.94,timbre,0.992,timbre
+neuf/timbre/g13_00_n2.jpg,timbre,neuf,13,timbre-13-0,BENFAUX,constan,2,timbre,0.921,timbre,0.992,timbre
+neuf/timbre/g13_01_n1.jpg,timbre,neuf,13,timbre-13-1,BENFAUX,constan,1,timbre,0.953,timbre,0.985,timbre
+neuf/timbre/g13_01_n3.jpg,timbre,neuf,13,timbre-13-1,BENFAUX,constan,3,timbre,0.956,timbre,0.985,timbre
+neuf/timbre/g14_00_n0.jpg,timbre,neuf,14,timbre-14-0,EL COPIE,corbel,0,timbre,0.956,timbre,0.987,timbre
+neuf/timbre/g14_00_n2.jpg,timbre,neuf,14,timbre-14-0,EL COPIE,corbel,2,timbre,0.932,timbre,0.979,timbre
+neuf/timbre/g14_01_n1.jpg,timbre,neuf,14,timbre-14-1,SIMULACRE,corbel,1,timbre,0.963,timbre,0.983,timbre
+neuf/timbre/g14_01_n3.jpg,timbre,neuf,14,timbre-14-1,SIMULACRE,corbel,3,timbre,0.972,timbre,0.974,timbre
+neuf/timbre/g15_00_n0.jpg,timbre,neuf,15,timbre-15-0,EL COPIE,segoeui,0,timbre,0.973,timbre,0.98,timbre
+neuf/timbre/g15_00_n2.jpg,timbre,neuf,15,timbre-15-0,EL COPIE,segoeui,2,timbre,0.958,timbre,0.98,timbre
+neuf/timbre/g15_01_n1.jpg,timbre,neuf,15,timbre-15-1,BENFAUX,segoeui,1,timbre,0.923,timbre,0.979,timbre
+neuf/timbre/g15_01_n3.jpg,timbre,neuf,15,timbre-15-1,BENFAUX,segoeui,3,timbre,0.965,timbre,0.827,timbre
+neuf/timbre/g16_00_n0.jpg,timbre,neuf,16,timbre-16-0,BENFAUX,Candara,0,timbre,0.972,timbre,0.971,timbre
+neuf/timbre/g16_00_n2.jpg,timbre,neuf,16,timbre-16-0,BENFAUX,Candara,2,timbre,0.936,timbre,0.971,timbre
+neuf/timbre/g16_01_n1.jpg,timbre,neuf,16,timbre-16-1,SIMULACRE,Candara,1,timbre,0.972,timbre,0.986,timbre
+neuf/timbre/g16_01_n3.jpg,timbre,neuf,16,timbre-16-1,SIMULACRE,Candara,3,timbre,0.982,timbre,0.986,timbre
+neuf/timbre/g17_00_n0.jpg,timbre,neuf,17,timbre-17-0,BENFAUX,constan,0,timbre,0.97,timbre,0.982,timbre
+neuf/timbre/g17_00_n2.jpg,timbre,neuf,17,timbre-17-0,BENFAUX,constan,2,timbre,0.969,timbre,0.982,timbre
+neuf/timbre/g17_01_n1.jpg,timbre,neuf,17,timbre-17-1,EL COPIE,constan,1,timbre,0.949,timbre,0.98,timbre
+neuf/timbre/g17_01_n3.jpg,timbre,neuf,17,timbre-17-1,EL COPIE,constan,3,timbre,0.977,timbre,0.98,timbre

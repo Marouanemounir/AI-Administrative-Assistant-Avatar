@@ -1,0 +1,122 @@
+{
+  "essai_rapide": false,
+  "graine": 1,
+  "taille": 384,
+  "epoques": 12,
+  "lot": 24,
+  "pas": {
+    "efficientnet_b0": 0.0003,
+    "vit_b_16": 5e-05
+  },
+  "classes": [
+    "acte_naissance",
+    "autre",
+    "certificat_medical",
+    "certificat_residence",
+    "cnie",
+    "declaration_perte",
+    "formulaire",
+    "passeport",
+    "permis",
+    "photo_identite",
+    "timbre"
+  ],
+  "moyenne": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "ecart_type": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "remplissage": 128,
+  "temperature": {
+    "efficientnet_b0": 0.31970534450836,
+    "vit_b_16": 1.0755032045435127
+  },
+  "choisi_sur_validation": "efficientnet_b0",
+  "f1_validation": {
+    "efficientnet_b0": 0.9909065649549117,
+    "vit_b_16": 0.8231806556614741
+  },
+  "test": [
+    {
+      "modèle": "TF-IDF (OCR)",
+      "macro-F1": 0.9542368543858857,
+      "bas 95 %": 0.915452937866731,
+      "haut 95 %": 0.983378984651712,
+      "exactitude": 0.9568181818181818,
+      "ECE brut": NaN,
+      "ECE final": 0.07566683755210041
+    },
+    {
+      "modèle": "EfficientNet-B0",
+      "macro-F1": 0.9026322094864635,
+      "bas 95 %": 0.8536133905878542,
+      "haut 95 %": 0.9424868622422595,
+      "exactitude": 0.9022727272727272,
+      "ECE brut": 0.03541545163501388,
+      "ECE final": 0.08265216960148374
+    },
+    {
+      "modèle": "ViT-B/16",
+      "macro-F1": 0.89150131574374,
+      "bas 95 %": 0.8541226168973279,
+      "haut 95 %": 0.9273057928542795,
+      "exactitude": 0.8886363636363637,
+      "ECE brut": 0.0526499150151556,
+      "ECE final": 0.05771624107252468
+    }
+  ],
+  "test_par_qualite": {
+    "TF-IDF (OCR)": {
+      "Scan propre": 0.9515151515151515,
+      "Bonne photo": 0.9621212121212122,
+      "Photo moyenne": 0.9515151515151515,
+      "Photo difficile": 0.9515151515151515
+    },
+    "EfficientNet-B0": {
+      "Scan propre": 0.898478714268188,
+      "Bonne photo": 0.9060606060606061,
+      "Photo moyenne": 0.9015789473684211,
+      "Photo difficile": 0.902821980221361
+    },
+    "ViT-B/16": {
+      "Scan propre": 0.9090909090909091,
+      "Bonne photo": 0.8838383838383838,
+      "Photo moyenne": 0.8953892996955197,
+      "Photo difficile": 0.8759018759018758
+    }
+  },
+  "export": {
+    "efficientnet_b0": {
+      "fichier": "classification_efficientnet_b0.onnx",
+      "mo": 16.6,
+      "ecart_logits_max": 3.892183303833008e-05,
+      "ms_cpu_median": 50.0
+    },
+    "vit_b_16": {
+      "fichier": "classification_vit_b_16.onnx",
+      "mo": 345.4,
+      "ecart_logits_max": 5.245208740234375e-06,
+      "ms_cpu_median": 1151.2
+    }
+  },
+  "sha256_index": "46a6cf0c9f8edfda64e10693453c7e81dd93cfe0eeae017fbd39001da8374aaf",
+  "images": {
+    "train": 1650,
+    "test": 440,
+    "val": 330
+  },
+  "poids_initiaux": "torchvision IMAGENET1K_V1",
+  "materiel": "Tesla T4",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "torchvision": "0.26.0+cu130",
+    "sklearn": "1.6.1",
+    "onnxruntime": "1.32.0"
+  }
+}

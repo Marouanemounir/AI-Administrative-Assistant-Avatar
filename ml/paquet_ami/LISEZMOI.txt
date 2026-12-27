@@ -1,0 +1,19 @@
+ENTRAINER LE MODELE D'EXTRACTION (LayoutLMv3) SUR GOOGLE COLAB
+
+Fichiers : extraction.ipynb (le notebook) et extraction.zip (les données, 48 Mo, ne pas décompresser).
+
+1. Ouvrir https://colab.research.google.com avec votre propre compte.
+2. Fichier > Importer le notebook > choisir extraction.ipynb.
+3. Exécution > Modifier le type d'exécution > GPU T4 > Enregistrer. A faire AVANT d'envoyer les données.
+4. Cliquer sur Connecter, puis sur l'icône dossier à gauche, puis sur Importer : choisir extraction.zip.
+   Attendre la fin de l'envoi. Le fichier doit être à côté de sample_data, pas dedans, et s'appeler exactement extraction.zip.
+5. Exécution > Tout exécuter. La première partie doit afficher : Appareil : cuda
+   Si elle affiche « cpu », arrêter et refaire l'étape 3.
+6. Laisser l'onglet ouvert.
+7. A la fin, dans le panneau dossier : clic droit sur resultats_extraction.zip > Télécharger. Le faire AVANT de fermer la page.
+   Le fichier peut faire jusqu'à 470 Mo environ : attendre la fin du téléchargement.
+8. Télécharger aussi le notebook exécuté : Fichier > Télécharger > Télécharger le fichier .ipynb
+9. Renvoyer ces deux fichiers.
+
+Ne changer aucun réglage, et ne pas relancer après avoir vu les résultats du test.
+En cas d'erreur : envoyer une capture de la cellule rouge.

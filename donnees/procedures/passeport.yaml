@@ -1,0 +1,175 @@
+# Fiche écrite par l'équipe à partir de la version arabe officielle. À revérifier sur le portail avant la démonstration.
+# origine « officielle » : exigence écrite sur la page source. origine « projet » : contrôle ajouté par l'équipe.
+# Les phrases sont dites par l'avatar et partent vers le service vocal : ne jamais y mettre une valeur lue.
+id: passeport
+titre: Passeport biométrique, personne majeure
+source:
+  nom: Portail national Idarati, ministère de l'Intérieur
+  url: https://www.idarati.ma/idarati-procedures/procedures/procedure/580ffdaa-2206-4650-8cde-ec5d47888789
+  consulte_le: "2026-12-26"
+motifs:
+  premiere: Première demande
+  renouvellement: Renouvellement
+  perte: Perte ou vol
+
+pieces:
+  - id: formulaire
+    types: [formulaire]
+    libelle: Formulaire signé
+    origine: officielle
+    phrase: Il manque le formulaire de demande, rempli, signé et daté.
+  - id: timbre
+    types: [timbre]
+    libelle: Timbre électronique de 500 DH
+    origine: officielle
+    phrase: Il manque le timbre électronique de cinq cents dirhams.
+  - id: cnie
+    types: [cnie]
+    libelle: Carte d'identité valable
+    origine: officielle
+    phrase: Il manque la copie de votre carte d'identité.
+  - id: photo_identite
+    types: [photo_identite]
+    libelle: Photo d'identité récente
+    origine: officielle
+    phrase: Il manque votre photo d'identité.
+  - id: ancien_passeport
+    types: [passeport, declaration_perte]
+    libelle: Ancien passeport
+    origine: officielle
+    motifs: [renouvellement]
+    phrase: Pour un renouvellement, il manque votre ancien passeport.
+  - id: declaration_perte
+    types: [declaration_perte]
+    libelle: Déclaration de perte ou de vol
+    origine: officielle
+    motifs: [perte]
+    phrase: Il manque la déclaration de perte ou de vol.
+
+regles:
+  - id: R1
+    controle: non_expire
+    champs: [cnie.date_expiration]
+    origine: officielle
+    libelle: La carte d'identité est valable
+    phrase: Votre carte d'identité n'est plus valable. Regardez la date, ici.
+  - id: R2
+    controle: present
+    champs: [formulaire.signature]
+    origine: officielle
+    libelle: Le formulaire est signé
+    phrase: Il manque votre signature, juste ici.
+  - id: R3
+    controle: date_passee
+    champs: [formulaire.date_signature]
+    origine: officielle
+    libelle: Le formulaire est daté
+    phrase: La date de signature est à corriger, ici.
+  - id: R4
+    controle: au_moins
+    valeur: 500
+    champs: [timbre.montant]
+    origine: officielle
+    libelle: Le timbre vaut au moins 500 DH
+    phrase: Le montant du timbre est trop faible. Il faut cinq cents dirhams.
+  - id: R5
+    controle: majeur
+    champs: [cnie.date_naissance]
+    origine: officielle
+    libelle: Le demandeur est majeur
+    phrase: Cette démarche concerne les personnes majeures. Regardez la date de naissance, ici.
+  - id: R6
+    controle: identique
+    champs: [cnie.nom, formulaire.nom]
+    origine: projet
+    libelle: Même nom sur la carte et le formulaire
+    phrase: Le nom n'est pas le même sur vos deux documents. Voici le premier.
+  - id: R7
+    controle: identique
+    champs: [cnie.prenom, formulaire.prenom]
+    origine: projet
+    libelle: Même prénom sur la carte et le formulaire
+    phrase: Le prénom n'est pas le même sur vos deux documents. Voici le premier.
+  - id: R8
+    controle: identique
+    champs: [cnie.numero, formulaire.numero_cnie]
+    origine: projet
+    libelle: Même numéro de carte sur les deux documents
+    phrase: Le numéro de carte n'est pas le même sur vos deux documents. Voici le premier.
+  - id: R9
+    controle: identique
+    champs: [cnie.date_naissance, formulaire.date_naissance]
+    origine: projet
+    libelle: Même date de naissance sur les deux documents
+    phrase: La date de naissance n'est pas la même sur vos deux documents. Voici la première.
+  - id: R10
+    controle: motif
+    champs: [formulaire.motif]
+    origine: projet
+    libelle: Le motif du formulaire correspond à la demande
+    phrase: Le motif écrit sur le formulaire ne correspond pas à votre demande. Regardez ici.
+  - id: R11
+    controle: identique
+    champs: [cnie.nom, passeport.nom]
+    motifs: [renouvellement]
+    origine: projet
+    libelle: Même nom sur l'ancien passeport
+    phrase: Le nom de l'ancien passeport n'est pas celui de la carte. Voici la carte.
+  - id: R12
+    controle: present
+    champs: [declaration_perte.numero_passeport]
+    motifs: [perte]
+    origine: officielle
+    libelle: La déclaration indique le numéro du passeport
+    phrase: Le numéro du passeport perdu doit figurer sur la déclaration, ici.
+
+# Ce que le système ne sait pas contrôler : la personne qui valide doit le confirmer.
+a_confirmer:
+  - La photo est récente, mesure 35 x 45 mm et montre clairement le visage.
+  - Les originaux correspondent aux copies déposées.
+
+passages:
+  - id: pieces
+    titre: Pièces à fournir
+    mots: documents papiers dossier liste fournir apporter préparer besoin nécessaire
+    texte: Il faut le formulaire signé et daté, le timbre électronique, une copie de la carte d'identité valable et une photo récente. Pour un renouvellement, ajoutez l'ancien passeport.
+  - id: formulaire
+    titre: Formulaire
+    mots: imprimer télécharger site remplir signer dater trouver
+    texte: Le formulaire se trouve sur le site passeport point ma. Le demandeur le remplit, le signe et le date.
+  - id: timbre
+    titre: Coût et timbre
+    mots: prix coûte coûter tarif payer combien frais argent dirhams montant
+    texte: Les droits de timbre sont de cinq cents dirhams, payés avec un timbre électronique.
+  - id: cnie
+    titre: Carte d'identité
+    mots: cin cnie copie nationale expirée validité valide périmée
+    texte: Il faut une copie de la carte nationale d'identité électronique, en cours de validité.
+  - id: photo
+    titre: Photo d'identité
+    mots: taille format fond couleur dimension portrait visage
+    texte: La photo doit être récente, au format trente-cinq sur quarante-cinq millimètres, sur un fond blanc, bleu ou gris. Le visage doit être bien visible.
+  - id: renouvellement
+    titre: Renouvellement
+    mots: renouveler ancien vieux expiré refaire
+    texte: Pour un renouvellement, présentez l'ancien passeport ou un document qui explique ce qu'il est devenu.
+  - id: perte
+    titre: Perte ou vol
+    mots: perdu volé perdre voler déclaration disparu police
+    texte: En cas de perte ou de vol, fournissez l'attestation de déclaration, avec le numéro du passeport concerné.
+  - id: guichet
+    titre: Lieu de dépôt
+    mots: où déposer dépôt guichet bureau administration lieu adresse aller retirer
+    texte: Le dossier se dépose à l'annexe administrative ou au caïdat.
+  - id: delai
+    titre: Délai
+    mots: temps durée jours attendre attente quand combien longtemps recevoir prêt
+    texte: Le délai annoncé est de quinze jours.
+  - id: retrait
+    titre: Retrait du nouveau passeport
+    mots: récupérer retirer annuler annulation nouveau
+    texte: Pour un renouvellement, le nouveau passeport est remis après l'annulation de l'ancien.
+  - id: qui
+    titre: Qui peut demander
+    mots: droit personne étranger marocain âge majeur adulte concerné
+    texte: La démarche concerne tout citoyen marocain majeur, résidant au Maroc ou à l'étranger, sauf décision de justice qui l'en prive.
