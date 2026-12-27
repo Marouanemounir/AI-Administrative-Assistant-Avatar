@@ -1,12 +1,58 @@
 # Jalon J2, étape 2 : extraire les champs avec LayoutLMv3
 
-État au 27 décembre 2026 : jeu et notebook prêts, **modèle pas encore entraîné**. Aucun score du modèle n'est un résultat pour l'instant.
+Entraîné le 27 décembre 2026 sur Google Colab (GPU T4), puis **branché dans l'application**.
+
+## Résultats
+
+F1 des valeurs finales, fautes de l'OCR comprises. Test : 200 documents, gabarits, noms et polices jamais vus.
+
+| Méthode | F1 | Intervalle à 95 % | Libellés connus | Libellés jamais vus |
+|---|---|---|---|---|
+| Règles (référence) | 0,471 | 0,335 à 0,579 | 0,754 | 0,000 |
+| **LayoutLMv3 sans image (choisi)** | **0,951** | 0,933 à 0,969 | 0,957 | 0,945 |
+| LayoutLMv3 avec image | 0,941 | 0,921 à 0,963 | 0,969 | 0,911 |
+| Fichier réduit int8, utilisé par l'application | 0,946 | 0,925 à 0,967 | | |
+| Plafond OCR | 0,982 | 0,971 à 0,993 | 0,978 | 0,987 |
+
+- **L'image n'apporte rien de démontré.** Sur la validation, l'écart est de 0,7 point (0,973 contre 0,965), sous la limite d'un point fixée d'avance : on garde la version la plus légère. Le texte et la position suffisent ici.
+- La qualité de la photo change peu le score (0,939 à 0,962).
+- Points faibles : prénom (0,884) et nom (0,914).
+- **La confiance seule ne suffit pas** : le fichier réduit a 19 valeurs fausses avec une confiance de 0,9 ou plus, sur ce test.
+
+## Dans l'application
+
+`backend/app/perception/champs.py` combine le modèle et les libellés :
+
+| Situation | Décision |
+|---|---|
+| Les deux donnent la même valeur | Confiance la plus haute |
+| Une seule lecture, bien formée | Sa confiance |
+| Les deux se contredisent | Valeur du modèle, **à confirmer** |
+| Mauvais format, comme « 10/o9/2027 » | **À confirmer** |
+
+La signature reste une mesure d'encre. Si les fichiers de `ml/modeles/extraction/` manquent, l'application revient aux libellés. `/api/sante` indique le mode. Dépendance ajoutée : `tokenizers` 0.23.3 (Apache-2.0).
+
+**Mesure sur des jeux neufs**, une seule fois chacun, condition écrite avant : meilleur F1 et pas plus d'erreurs parmi les valeurs acceptées sans question.
+
+| 160 documents, jeu `extraction_neuf2` | F1 | Acceptées sans question | Dont fausses |
+|---|---|---|---|
+| Libellés (avant) | 0,490 | 224 / 658 | 2,2 % |
+| Modèle seul | 0,953 | 587 / 658 | 2,4 % |
+| **Règle combinée** | **0,960** | **581 / 658** | **1,5 %** (9 valeurs) |
+
+Avec des libellés connus : 1 valeur fausse sur 303. Avec des libellés jamais vus : 8 sur 278, surtout le prénom pris pour le nom. La personne doit donc toujours relire les noms.
+
+**Histoire de cette règle, à dire dans le rapport.** Une première règle, plus sévère, a été mesurée sur `extraction_neuf` : F1 0,909 contre 0,404, 0,7 % de valeurs fausses contre 2,3 %. Elle posait trop de questions sur la démonstration. Cause : dans nos données d'entraînement, « Exemple » n'apparaît que dans des adresses, donc le modèle ne reconnaît pas toujours le nom EXEMPLE. Les autres noms essayés sont lus à 99 %. La règle a été changée sur la validation (F1 0,965), puis mesurée sur un second jeu neuf. Ces deux jeux ont servi : ne plus régler dessus.
+
+Documents de la démonstration : 183 champs exacts sur 184, aucune valeur fausse acceptée, comme avant.
+
+Refaire la mesure : `backend\.venv\Scripts\python.exe ml\mesurer_champs.py`. Notebook exécuté et figures : `ml/resultats/`.
 
 ## Ce que fait le modèle
 
 L'OCR lit des mots. LayoutLMv3 dit à quel champ appartient chaque mot, avec le texte, la position et l'image. L'application garde la valeur, sa confiance et sa position pour que l'avatar puisse la montrer.
 
-La référence simple est l'extracteur actuel (`extraire.py`) : il cherche des libellés connus d'avance. Il échoue si le libellé change, ou si la valeur est dans une phrase (« Je soussigné(e) Salma EXEMPLE… »).
+La référence simple est l'ancien extracteur (`extraire.py`) : il cherche des libellés connus d'avance. Il échoue si le libellé change, ou si la valeur est dans une phrase (« Je soussigné(e) Salma EXEMPLE… »).
 
 Le modèle ne décide jamais du dossier : les règles et la validation humaine restent les mêmes.
 
@@ -64,9 +110,8 @@ Refaire le jeu : `backend\.venv\Scripts\python.exe ml\jeu_extraction.py` (enviro
 
 ## Ensuite
 
-1. Lire les résultats, puis brancher le modèle seulement s'il bat les règles.
-2. Vérifier qu'il ne casse pas les documents de la démonstration, où les règles sont déjà presque parfaites.
-3. Mesurer sur les photos de spécimens imprimés.
+1. Mesurer sur les photos de spécimens imprimés : c'est le seul test qui dira ce que vaut le modèle en vrai.
+2. Au prochain entraînement, utiliser aussi « Exemple » comme nom, et plus de libellés différents pour nom et prénom.
 
 ## Limites à écrire dans le rapport
 

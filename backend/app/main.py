@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from . import budget, levres, voix
 from .contrats import Comportement, Demande
 from .dossiers import RESERVE, Trop
-from .perception import modele, ocr
+from .perception import champs, modele, ocr
 from .routes import routes
 
 
@@ -18,7 +18,7 @@ from .routes import routes
 async def vie(_: FastAPI):
     """Efface les dossiers expirés chaque minute, même si personne n'utilise l'application."""
     asyncio.get_running_loop().run_in_executor(None, ocr.prechauffer)
-    asyncio.get_running_loop().run_in_executor(None, modele.pret)
+    asyncio.get_running_loop().run_in_executor(None, lambda: (modele.pret(), champs.pret()))
 
     async def purge():
         while True:
@@ -45,7 +45,7 @@ def sante():
     r = voix.reglages()
     return {"mistral": bool(r.get("MISTRAL_API_KEY")), "depense_usd": budget.depense(), "plafond_usd": budget.plafond(r),
             "voix_locale": voix.PIPER.exists(), "rhubarb": bool(levres.executable()),
-            "classification": "image et texte" if modele.pret() else "titres"}
+            "classification": "image et texte" if modele.pret() else "titres", "champs": "modèle et libellés" if champs.pret() else "libellés"}
 
 
 @app.post("/api/parler", response_model=Comportement)

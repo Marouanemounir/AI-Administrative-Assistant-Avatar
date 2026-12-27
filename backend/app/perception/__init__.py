@@ -1,6 +1,6 @@
 """Une image entre, un document lu sort : qualité, OCR, type, champs avec positions."""
 from ..contrats import Document
-from . import classer, extraire, image, modele, ocr
+from . import champs as champs_modele, classer, extraire, image, modele, ocr
 
 LIBELLES = {"cnie": "Carte d'identité", "formulaire": "Formulaire", "timbre": "Timbre électronique", "photo_identite": "Photo d'identité",
             "passeport": "Ancien passeport", "declaration_perte": "Déclaration de perte ou de vol", "autre": "Document non reconnu",
@@ -31,6 +31,8 @@ def analyser(im: image.Image, id_: str, choix: str | None = None) -> Document:
     libelle = HORS_DEMARCHE.get(type_) or LIBELLES[type_]
     type_ = type_ if type_ in LIBELLES else "autre"
     champs = extraire.extraire(type_, lignes, im, id_)
+    if champs and champs_modele.pret():
+        champs = champs_modele.fusionner(type_, champs, lignes, im.width, im.height)
     if choix is None and not modele.pret():
         if champs:  # un titre seul ne suffit pas : les champs attendus doivent être là
             confiance *= .5 + .5 * sum(c.valeur is not None for c in champs) / len(champs)

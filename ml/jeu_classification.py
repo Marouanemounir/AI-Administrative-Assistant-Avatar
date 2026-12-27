@@ -64,7 +64,7 @@ def plan():
 
 GRAS = {"arial": "arialbd", "calibri": "calibrib", "times": "timesbd", "verdana": "verdanab", "georgia": "georgiab", "tahoma": "tahomabd",
         "trebuc": "trebucbd", "cour": "courbd", "Candara": "Candarab", "constan": "constanb", "corbel": "corbelb", "segoeui": "segoeuib",
-        "ebrima": "ebrimabd", "gadugi": "gadugib", "malgun": "malgunbd", "pala": "palab"}
+        "ebrima": "ebrimabd", "gadugi": "gadugib", "malgun": "malgunbd", "pala": "palab", "consola": "consolab", "framd": "framd"}
 TITRES = {
     "cnie": ["Carte nationale d'identité", "Carte d'identité", "Carte nationale d'identité électronique"],
     "permis": ["Permis de conduire", "Permis de conduire, modèle", "Permis"],

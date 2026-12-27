@@ -6,12 +6,15 @@
 Une ligne de documents.jsonl = un document : mots lus par l'OCR de l'application, étiquette de chaque mot,
 vraie valeur de chaque champ, et réponse de la référence simple (libellés et positions, extraire.py).
 
+JEU=extraction_neuf ou extraction_neuf2 fabrique un jeu à part, pour mesurer une seule fois la règle de l'application (ml/mesurer_champs.py).
+
 Mises en page inventées, marquées SPÉCIMEN, sans emblème ni élément de sécurité. Identités inventées.
 Séparation : chaque gabarit, police, nom et prénom n'appartient qu'à un seul jeu.
 La moitié des gabarits de test a des libellés jamais vus à l'entraînement.
 """
 import json
 import math
+import os
 import random
 import sys
 import zipfile
@@ -25,7 +28,7 @@ from PIL import Image, ImageDraw
 
 import jeu_classification as jc
 
-SORTIE = Path(__file__).resolve().parent / "donnees/extraction"
+SORTIE = Path(__file__).resolve().parent / "donnees" / os.environ.get("JEU", "extraction")
 GRAINE = 2027
 TYPES = ["cnie", "declaration_perte", "formulaire", "passeport", "timbre"]
 ETIQUETTES = ["O", "nom", "prenom", "date_naissance", "numero_cnie", "numero_passeport", "date_expiration", "motif",
@@ -47,6 +50,10 @@ JEUX = {
             "ville": ["Port-Essai", "Mont-Modèle"], "prenoms": ["Adam", "Nour", "Yasmine", "Anne-Marie", "Reda", "Safae", "Hugo", "Jean Paul"]},
     "test": {"gabarits": range(148, 158), "docs": 4, "polices": ["trebuc", "cour", "Candara", "segoeui"], "syllabes": ["bo", "chi", "fa", "me", "ri", "tu"],
              "ville": ["Rive-Fictive", "Col-Témoin"], "prenoms": ["Karim", "Sofia", "Ilyas", "Marie Lou", "Hiba", "Younes", "Clara", "Saad"]},
+    "neuf": {"gabarits": range(158, 166), "docs": 4, "polices": ["constan", "corbel", "ebrima", "gadugi"], "syllabes": ["pe", "vo", "ha", "ju", "si", "ny"],
+             "ville": ["Val-Imaginaire", "Lac-Essai"], "prenoms": ["Aya", "Hamza", "Louise", "Idriss", "Anne Sophie", "Mehdi", "Ghita", "Simon"]},
+    "neuf2": {"gabarits": range(166, 174), "docs": 4, "polices": ["malgun", "pala", "consola", "framd"], "syllabes": ["ga", "ze", "wi", "co", "ru", "ly"],
+              "ville": ["Fort-Chimère", "Baie-Fictive"], "prenoms": ["Sara", "Bilal", "Emma", "Zakaria", "Rose Marie", "Tarik", "Malak", "Victor"]},
 }
 # étiquette -> (libellés d'entraînement et de validation, libellés réservés à la moitié du test)
 LIBELLES = {
@@ -93,7 +100,7 @@ class Page(jc.Doc):
         self.accent = g.choice(["#2f6f73", "#7a4b1f", "#40518a", "#6d2f45", "#3e6b35", "#555555"])
         self.papier = g.choice(["#fbfbf7", "#ffffff", "#f3efe4", "#eaf1f0", "#f4eef2", "#eef0f7"])
         self.bandeau, self.centre, self.cadre = g.random() < .4, g.random() < .5, g.random() < .3
-        self.nouveaux = jeu == "test" and gabarit % 2 == 1  # libellés jamais vus
+        self.nouveaux = jeu in ("test", "neuf", "neuf2") and gabarit % 2 == 1  # libellés jamais vus
         self.lib = {k: g.choice(v[self.nouveaux]) for k, v in LIBELLES.items()}
         self.sep = g.choice(["/", "/", "/", "-", "."])
 
@@ -315,9 +322,8 @@ def main():
     if SORTIE.exists():
         for f in SORTIE.rglob("*_g*_n*.jpg"):  # seulement nos propres images
             f.unlink()
-    taches = [(jeu, c, g, i) for jeu, x in JEUX.items() for c in TYPES for g in x["gabarits"] for i in range(x["docs"])]
-    if len(sys.argv) > 1:
-        taches = taches[:: int(sys.argv[1])]
+    jeux = [SORTIE.name.split("_")[1]] if "_" in SORTIE.name else ["train", "val", "test"]
+    taches = [(jeu, c, g, i) for jeu in jeux for c in TYPES for g in JEUX[jeu]["gabarits"] for i in range(JEUX[jeu]["docs"])]
     with ProcessPoolExecutor(4, initializer=jc._un_moteur_par_processus) as ex:
         docs = []
         for d in ex.map(lire, taches, chunksize=4):

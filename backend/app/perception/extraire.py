@@ -1,4 +1,4 @@
-"""Champs par libellé et position. Référence simple, à battre avec LayoutLMv3 au jalon J2."""
+"""Champs par libellé et position. Référence simple, et secours si le modèle entraîné (champs.py) est absent."""
 import re
 from difflib import SequenceMatcher
 
@@ -64,7 +64,7 @@ def extraire(type_: str, lignes: list[Ligne], im: Image.Image, doc: str) -> list
             x, v, debut = trouve
             if g == "signature":
                 c.valeur, c.confiance, zone = _signature(x, im)
-                c.bbox = _proportion(zone, im)
+                c.bbox = proportion(zone, im.width, im.height)
             else:
                 boite, score = (x.x1 + debut * (x.x2 - x.x1), x.y1, x.x2, x.y2), x.score
                 if not v and (y := _voisine(x, libres)):
@@ -72,7 +72,7 @@ def extraire(type_: str, lignes: list[Ligne], im: Image.Image, doc: str) -> list
                 if v:
                     c.valeur = v.strip()
                     c.confiance = round(score if valide(g, c.valeur) else score * .5, 3)
-                c.bbox = _proportion(boite if v else (x.x1, x.y1, x.x2, x.y2), im)
+                c.bbox = proportion(boite if v else (x.x1, x.y1, x.x2, x.y2), im.width, im.height)
         champs.append(c)
     return champs
 
@@ -111,7 +111,7 @@ def _signature(x: Ligne, im: Image.Image) -> tuple[str | None, float, tuple[floa
     return ("", .95, zone) if encre.mean() <= VIDE else (None, .5, zone)
 
 
-def _proportion(b, im: Image.Image):
+def proportion(b, largeur: float, hauteur: float):
     x1, y1, x2, y2 = b
     m = .15 * (y2 - y1)
-    return (max(0, (x1 - m) / im.width), max(0, (y1 - m) / im.height), min(1, (x2 + m) / im.width), min(1, (y2 + m) / im.height))
+    return (max(0, (x1 - m) / largeur), max(0, (y1 - m) / hauteur), min(1, (x2 + m) / largeur), min(1, (y2 + m) / hauteur))

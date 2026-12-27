@@ -1,0 +1,289 @@
+{
+  "essai_rapide": false,
+  "base": "microsoft/layoutlmv3-base",
+  "licence_base": "CC BY-NC-SA 4.0",
+  "graine": 1,
+  "epoques": 10,
+  "lot": 8,
+  "pas": 3e-05,
+  "seuil": 0.9,
+  "max_jetons": 512,
+  "etiquettes": [
+    "O",
+    "date_declaration",
+    "date_expiration",
+    "date_naissance",
+    "date_paiement",
+    "date_signature",
+    "montant",
+    "motif",
+    "nom",
+    "numero_cnie",
+    "numero_passeport",
+    "prenom",
+    "reference"
+  ],
+  "champs": {
+    "cnie": [
+      "nom",
+      "prenom",
+      "date_naissance",
+      "numero_cnie",
+      "date_expiration"
+    ],
+    "formulaire": [
+      "nom",
+      "prenom",
+      "date_naissance",
+      "numero_cnie",
+      "motif",
+      "date_signature"
+    ],
+    "timbre": [
+      "montant",
+      "reference",
+      "date_paiement"
+    ],
+    "passeport": [
+      "numero_passeport",
+      "nom",
+      "prenom",
+      "date_expiration"
+    ],
+    "declaration_perte": [
+      "nom",
+      "prenom",
+      "numero_passeport",
+      "date_declaration"
+    ]
+  },
+  "temperature": {
+    "sans_image": 1.1039358319130437,
+    "avec_image": 0.9314099765206376
+  },
+  "f1_validation": {
+    "sans_image": 0.9652650822669104,
+    "avec_image": 0.9726110772976263
+  },
+  "choisi_sur_validation": "sans_image",
+  "image_utilisee": false,
+  "fichier": "extraction_int8.onnx",
+  "export": {
+    "complet": {
+      "fichier": "extraction.onnx",
+      "mo": 502.3,
+      "ms_cpu_median": 168.3,
+      "f1_validation": 0.9652650822669104,
+      "ecart_logits_max": 2.092123031616211e-05
+    },
+    "int8": {
+      "fichier": "extraction_int8.onnx",
+      "mo": 127.0,
+      "ms_cpu_median": 117.0,
+      "f1_validation": 0.9589712186160441,
+      "ecart_logits_max": 3.8752336502075195
+    }
+  },
+  "test": {
+    "Règles (référence)": {
+      "F1 champs": 0.4712328767,
+      "bas 95 %": 0.3350247812,
+      "haut 95 %": 0.5786099305,
+      "valeur inventée": 5.0,
+      "faux et sûr": 2.0,
+      "juste sans question": 0.3082524272
+    },
+    "LayoutLMv3 sans image": {
+      "F1 champs": 0.9506398537,
+      "bas 95 %": 0.9325482317,
+      "haut 95 %": 0.9686751419,
+      "valeur inventée": 9.0,
+      "faux et sûr": 26.0,
+      "juste sans question": 0.9101941748
+    },
+    "LayoutLMv3": {
+      "F1 champs": 0.9408836341,
+      "bas 95 %": 0.9210068575,
+      "haut 95 %": 0.9628686286,
+      "valeur inventée": 1.0,
+      "faux et sûr": 22.0,
+      "juste sans question": 0.8628640777
+    },
+    "Fichier de l'application (int8)": {
+      "F1 champs": 0.9459459459,
+      "bas 95 %": 0.9249536987,
+      "haut 95 %": 0.9670583975,
+      "valeur inventée": 6.0,
+      "faux et sûr": 19.0,
+      "juste sans question": 0.8798543689
+    },
+    "Plafond OCR": {
+      "F1 champs": 0.9823922283,
+      "bas 95 %": 0.9714608076,
+      "haut 95 %": 0.9930864464,
+      "valeur inventée": 0.0,
+      "faux et sûr": null,
+      "juste sans question": null
+    }
+  },
+  "test_par_libelle": {
+    "Libellés connus": {
+      "Règles (référence)": 0.7543859649,
+      "LayoutLMv3 sans image": 0.9565217391,
+      "LayoutLMv3": 0.9685990338,
+      "Plafond OCR": 0.9782608696
+    },
+    "Libellés jamais vus": {
+      "Règles (référence)": 0.0,
+      "LayoutLMv3 sans image": 0.9446494465,
+      "LayoutLMv3": 0.9114249037,
+      "Plafond OCR": 0.9865689866
+    }
+  },
+  "test_par_type": {
+    "cnie": {
+      "Règles (référence)": 0.5864661654,
+      "LayoutLMv3 sans image": 0.9625668449,
+      "LayoutLMv3": 0.9273743017,
+      "Plafond OCR": 0.9893048128
+    },
+    "declaration_perte": {
+      "Règles (référence)": 0.2790697674,
+      "LayoutLMv3 sans image": 0.8474576271,
+      "LayoutLMv3": 0.8788927336,
+      "Plafond OCR": 0.9491525424
+    },
+    "formulaire": {
+      "Règles (référence)": 0.46,
+      "LayoutLMv3 sans image": 0.9889624724,
+      "LayoutLMv3": 0.9614512472,
+      "Plafond OCR": 0.9955752212
+    },
+    "passeport": {
+      "Règles (référence)": 0.5687203791,
+      "LayoutLMv3 sans image": 0.962962963,
+      "LayoutLMv3": 0.9594594595,
+      "Plafond OCR": 0.9867549669
+    },
+    "timbre": {
+      "Règles (référence)": 0.3698630137,
+      "LayoutLMv3 sans image": 0.972972973,
+      "LayoutLMv3": 0.9775784753,
+      "Plafond OCR": 0.9821428571
+    }
+  },
+  "test_par_champ": {
+    "date_declaration": {
+      "Règles (référence)": 0.1951219512,
+      "LayoutLMv3 sans image": 0.9333333333,
+      "LayoutLMv3": 0.9459459459,
+      "Plafond OCR": 0.9459459459
+    },
+    "date_expiration": {
+      "Règles (référence)": 0.5765765766,
+      "LayoutLMv3 sans image": 1.0,
+      "LayoutLMv3": 0.9395973154,
+      "Plafond OCR": 1.0
+    },
+    "date_naissance": {
+      "Règles (référence)": 0.5346534653,
+      "LayoutLMv3 sans image": 1.0,
+      "LayoutLMv3": 0.9722222222,
+      "Plafond OCR": 1.0
+    },
+    "date_paiement": {
+      "Règles (référence)": 0.4561403509,
+      "LayoutLMv3 sans image": 0.9166666667,
+      "LayoutLMv3": 0.9315068493,
+      "Plafond OCR": 0.9459459459
+    },
+    "date_signature": {
+      "Règles (référence)": 0.5098039216,
+      "LayoutLMv3 sans image": 0.9863013699,
+      "LayoutLMv3": 0.9714285714,
+      "Plafond OCR": 1.0
+    },
+    "montant": {
+      "Règles (référence)": 0.2790697674,
+      "LayoutLMv3 sans image": 1.0,
+      "LayoutLMv3": 1.0,
+      "Plafond OCR": 1.0
+    },
+    "motif": {
+      "Règles (référence)": 0.3043478261,
+      "LayoutLMv3 sans image": 1.0,
+      "LayoutLMv3": 1.0,
+      "Plafond OCR": 1.0
+    },
+    "nom": {
+      "Règles (référence)": 0.5024630542,
+      "LayoutLMv3 sans image": 0.9144736842,
+      "LayoutLMv3": 0.9096989967,
+      "Plafond OCR": 1.0
+    },
+    "numero_cnie": {
+      "Règles (référence)": 0.3448275862,
+      "LayoutLMv3 sans image": 0.965034965,
+      "LayoutLMv3": 0.9571428571,
+      "Plafond OCR": 0.9718309859
+    },
+    "numero_passeport": {
+      "Règles (référence)": 0.3870967742,
+      "LayoutLMv3 sans image": 0.972972973,
+      "LayoutLMv3": 0.972972973,
+      "Plafond OCR": 0.9798657718
+    },
+    "prenom": {
+      "Règles (référence)": 0.5925925926,
+      "LayoutLMv3 sans image": 0.8835616438,
+      "LayoutLMv3": 0.8794326241,
+      "Plafond OCR": 0.9533333333
+    },
+    "reference": {
+      "Règles (référence)": 0.347826087,
+      "LayoutLMv3 sans image": 1.0,
+      "LayoutLMv3": 1.0,
+      "Plafond OCR": 1.0
+    }
+  },
+  "test_par_qualite": {
+    "Scan propre": {
+      "Règles (référence)": 0.4888888889,
+      "LayoutLMv3 sans image": 0.9385749386,
+      "LayoutLMv3": 0.9393939394,
+      "Plafond OCR": 0.9852216749
+    },
+    "Bonne photo": {
+      "Règles (référence)": 0.4839857651,
+      "LayoutLMv3 sans image": 0.961722488,
+      "LayoutLMv3": 0.9385749386,
+      "Plafond OCR": 0.9832935561
+    },
+    "Photo moyenne": {
+      "Règles (référence)": 0.4671532847,
+      "LayoutLMv3 sans image": 0.9586374696,
+      "LayoutLMv3": 0.9481481481,
+      "Plafond OCR": 0.9757281553
+    },
+    "Photo difficile": {
+      "Règles (référence)": 0.4444444444,
+      "LayoutLMv3 sans image": 0.9432098765,
+      "LayoutLMv3": 0.9373433584,
+      "Plafond OCR": 0.9853658537
+    }
+  },
+  "sha256_documents": "ec03ed9bce416726a740653d5187dc59d75e0866e35f7c95c3d107824ea62f81",
+  "documents": {
+    "train": 1200,
+    "val": 200,
+    "test": 200
+  },
+  "materiel": "Tesla T4",
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "tokenizers": "0.23.3",
+    "onnxruntime": "1.32.0"
+  }
+}
