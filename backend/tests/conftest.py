@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from app import budget, voix
+from app.agent import dialogue
 from app.dossiers import RESERVE
 
 SPECIMENS = Path(__file__).resolve().parents[2] / "donnees/specimens"
@@ -15,6 +16,7 @@ def isole(monkeypatch, tmp_path):
         raise AssertionError("appel réseau réel pendant un test")
     monkeypatch.setattr(budget, "FICHIER", tmp_path / "local/depenses.json")
     monkeypatch.setattr(voix, "CACHE", tmp_path / "voix")
+    monkeypatch.setattr(dialogue, "reglages", dict)  # sans clé : la recherche locale répond
     monkeypatch.setattr(voix.httpx, "post", interdit)
     yield
     for id_ in list(RESERVE.tous):

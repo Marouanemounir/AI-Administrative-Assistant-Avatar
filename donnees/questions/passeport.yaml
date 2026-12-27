@@ -1,23 +1,23 @@
 # Questions écrites avant tout réglage de la recherche. attendu: null = la réponse n'est pas dans la fiche.
-- {q: "Combien coûte le passeport ?", attendu: timbre}
-- {q: "Quel est le prix du timbre ?", attendu: timbre}
-- {q: "Quels documents dois-je apporter ?", attendu: pieces}
-- {q: "De quels papiers ai-je besoin ?", attendu: pieces}
-- {q: "Où est-ce que je dépose mon dossier ?", attendu: guichet}
-- {q: "Combien de temps faut-il attendre ?", attendu: delai}
-- {q: "Dans combien de jours mon passeport sera prêt ?", attendu: delai}
-- {q: "Quelle est la taille de la photo ?", attendu: photo}
-- {q: "La photo peut avoir un fond bleu ?", attendu: photo}
-- {q: "Où trouver le formulaire ?", attendu: formulaire}
-- {q: "J'ai perdu mon passeport, que faire ?", attendu: perte}
-- {q: "On m'a volé mon passeport", attendu: perte}
-- {q: "Dois-je rendre mon ancien passeport ?", attendu: renouvellement}
-- {q: "Ma carte d'identité est périmée, est-ce grave ?", attendu: cnie}
-- {q: "Un Marocain qui vit en France peut-il faire la demande ?", attendu: qui}
-- {q: "Quand puis-je récupérer le nouveau passeport ?", attendu: retrait}
+- {q: "Combien coûte le passeport ?", attendu: passeport.timbre}
+- {q: "Quel est le prix du timbre ?", attendu: passeport.timbre}
+- {q: "Quels documents dois-je apporter ?", attendu: passeport.pieces}
+- {q: "De quels papiers ai-je besoin ?", attendu: passeport.pieces}
+- {q: "Où est-ce que je dépose mon dossier ?", attendu: passeport.guichet}
+- {q: "Combien de temps faut-il attendre ?", attendu: passeport.delai}
+- {q: "Dans combien de jours mon passeport sera prêt ?", attendu: passeport.delai}
+- {q: "Quelle est la taille de la photo ?", attendu: passeport.photo}
+- {q: "La photo peut avoir un fond bleu ?", attendu: passeport.photo}
+- {q: "Où trouver le formulaire ?", attendu: passeport.formulaire}
+- {q: "J'ai perdu mon passeport, que faire ?", attendu: passeport.perte}
+- {q: "On m'a volé mon passeport", attendu: passeport.perte}
+- {q: "Dois-je rendre mon ancien passeport ?", attendu: passeport.renouvellement}
+- {q: "Ma carte d'identité est périmée, est-ce grave ?", attendu: passeport.cnie}
+- {q: "Un Marocain qui vit en France peut-il faire la demande ?", attendu: passeport.qui}
+- {q: "Quand puis-je récupérer le nouveau passeport ?", attendu: passeport.retrait}
 - {q: "Quels sont les horaires d'ouverture ?", attendu: null}
 - {q: "Faut-il un visa pour l'Espagne ?", attendu: null}
-- {q: "Combien coûte un permis de conduire ?", attendu: null}
+- {q: "Combien coûte un permis de conduire ?", attendu: permis.cout}  # null avant l'ajout des fiches du permis
 - {q: "Quelle est la capitale du Japon ?", attendu: null}
 - {q: "Puis-je payer en trois fois ?", attendu: null}
 - {q: "Quel temps fait-il demain ?", attendu: null}

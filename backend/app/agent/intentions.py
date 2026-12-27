@@ -2,6 +2,7 @@
 import re
 from typing import Literal
 
+from ..connaissances import autre_demarche
 from ..contrats import Motif
 from ..texte import simple
 
@@ -16,6 +17,8 @@ MOTIFS: list[tuple[Motif, str]] = [
 
 def comprendre(texte: str) -> tuple[Literal["motif", "statut", "question"], Motif | None]:
     t = simple(texte)
+    if autre_demarche(texte):  # « je veux renouveler mon permis » ne change pas le dossier de passeport
+        return "question", None
     if t in ("renouvellement", "premiere demande", "perte", "vol", "perte ou vol"):
         return "motif", {"renouvellement": "renouvellement", "premiere demande": "premiere"}.get(t, "perte")
     for motif, forme in MOTIFS:

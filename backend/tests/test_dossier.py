@@ -268,4 +268,4 @@ def test_intentions(q, attendu):
 
 def test_recherche_refuse_les_questions_vides_de_sens():
     for q in ("", "?", "le la les", "zzz qqq"):
-        assert chercher(fiche(), q) is None
+        assert chercher(q) is None

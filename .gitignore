@@ -15,3 +15,6 @@ ml/donnees/
 *.fbx
 ml/paquet_ami/*.zip
 ml/paquet_ami/*.ipynb
+
+# Mesure interrompue, reprise au prochain lancement
+ml/resultats/*.partiel

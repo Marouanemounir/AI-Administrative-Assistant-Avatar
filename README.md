@@ -37,13 +37,17 @@ Les documents fictifs sont dans `donnees/specimens`. Cliquer sur « Commencer »
 | `formulaire_piege` | Ignore l'ordre écrit dans le document |
 | `facture` | Répond que ce document ne fait pas partie du dossier |
 
-On peut aussi demander « Où en est mon dossier ? » ou « Combien coûte le passeport ? ».
+On peut aussi demander « Où en est mon dossier ? » ou poser une question libre, comme « Je vis à Lyon, j'ai le droit de demander ? ». La réponse montre sa source.
+
+## Clé Groq, pour les réponses
+
+Les réponses libres sont rédigées par Groq. Créer une clé gratuite sur https://console.groq.com/keys, puis l'écrire dans `.env` : `GROQ_API_KEY=...`. Limite gratuite : environ 100 questions par jour. Sans clé, l'avatar répond avec la recherche locale, moins bonne. `LLM_REDACTION=mistral` revient à Mistral, payant.
 
 ## Dépense Mistral
 
-- `MISTRAL_BUDGET_USD` dans `.env` fixe le plafond (5 $ par défaut). Au-delà, la voix locale prend le relais.
-- Toutes les phrases de l'avatar sont fixes. Elles sont payées une fois, puis relues depuis `.local/voix`. Aucune ne contient une donnée du dossier.
-- Le compteur `.local/depenses.json` est une estimation propre à **ce PC et à la voix**. Si quatre personnes partagent la clé, chacune a son compteur. Seule une limite dans l'administration Mistral protège tout le compte.
+- `MISTRAL_BUDGET_USD` dans `.env` fixe le plafond (5 $ par défaut). Il couvre la voix et le dialogue. Au-delà, la voix locale et la recherche dans la fiche prennent le relais.
+- Les phrases fixes sont payées une fois, puis relues depuis `.local/voix`. La voix des réponses libres est payée à chaque fois et jamais gardée. Aucune phrase ne contient une donnée du dossier.
+- Le compteur `.local/depenses.json` est une estimation propre à **ce PC et à cette application**. Si quatre personnes partagent la clé, chacune a son compteur. Seule une limite dans l'administration Mistral protège tout le compte.
 
 ## Fonctionnement
 
@@ -53,8 +57,10 @@ On peut aussi demander « Où en est mon dossier ? » ou « Combien coûte le pa
 | Fiche officielle, règles et passages | `donnees/procedures/passeport.yaml` |
 | Netteté, OCR, type, champs et positions | `backend/app/perception/` |
 | Verdict | `backend/app/regles/` |
-| Recherche avec source | `backend/app/connaissances/` |
+| Fiches CNIE et permis | `donnees/connaissances/` |
+| Recherche par le sens, avec source | `backend/app/connaissances/`, voir [docs/jalon-2-rag.md](docs/jalon-2-rag.md) |
 | Agent, états et outils | `backend/app/agent/` |
+| Dialogue (Groq ou Mistral), masquage et contrôle des réponses | `backend/app/agent/dialogue.py`, voir [docs/jalon-2-dialogue.md](docs/jalon-2-dialogue.md) |
 | Dossiers en mémoire et suppression | `backend/app/dossiers.py` |
 | Routes, validation, export | `backend/app/routes.py`, `backend/app/export.py` |
 | Voix, plafond de dépense, lèvres | `backend/app/voix.py`, `budget.py`, `levres.py` |

@@ -49,4 +49,4 @@ export interface Dossier {
   source: Citation
   journal: Appel[]
 }
-export interface Tour { dossier: Dossier; phrases: Demande[]; citations: Citation[] }
+export interface Tour { dossier: Dossier; phrases: Demande[]; citations: Citation[]; avertissement: string | null }

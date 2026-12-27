@@ -71,7 +71,7 @@ def piper(texte: str) -> bytes:
     return tampon.getvalue()
 
 
-def _motif(e: Exception) -> str:
+def motif_panne(e: Exception) -> str:
     """Message court, sans la clé ni le texte prononcé."""
     if isinstance(e, httpx.HTTPStatusError):
         code = e.response.status_code
@@ -90,7 +90,7 @@ def dire(texte: str, expression: str, reutilisable: bool = False) -> tuple[bytes
         except budget.BudgetAtteint as e:
             souci = f"Mistral : {e}. Voix locale utilisée."
         except (httpx.HTTPError, KeyError, ValueError) as e:
-            souci = f"Mistral : {_motif(e)}. Voix locale utilisée."
+            souci = f"Mistral : {motif_panne(e)}. Voix locale utilisée."
     else:
         souci = "Aucune clé Mistral dans .env. Voix locale utilisée."
     try:

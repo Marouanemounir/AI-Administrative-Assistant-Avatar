@@ -70,8 +70,8 @@ Les cinq couches du cahier des charges sont présentes : perception, intelligenc
 | OCR | Modèles PP-OCRv6 de PaddleOCR, lancés par RapidOCR (ONNX) | Texte et positions, sans installer PaddlePaddle | Tesseract |
 | Extraction | LayoutLMv3 adapté à nos champs | Utilise texte, image et position | Expressions régulières + position |
 | Agent | LangGraph | États explicites, pause pour validation humaine | Boucle Python avec appels d'outils |
-| LLM | Mistral, `mistral-small-latest` au départ, derrière une interface commune | Clé disponible, appel d'outils pris en charge, pas de GPU local | Mode guidé sans LLM |
-| RAG | BM25 + embeddings `multilingual-e5-small`, ChromaDB | Multilingue, léger et local ; `mistral-embed` sert de comparaison | BM25 seul |
+| LLM | Groq, `openai/gpt-oss-120b` ; Mistral `mistral-small-2603` au choix | Gratuit, format de réponse garanti, garde le crédit Mistral pour la voix | Mode guidé sans LLM |
+| RAG | Embeddings `multilingual-e5-small` en mémoire, comparés à BM25 et à l'hybride (`docs/jalon-2-rag.md`) | Multilingue, léger et local ; 44 passages ne demandent pas de base vectorielle | BM25 seul |
 | STT | `voxtral-mini-transcribe-3-1` (Mistral) | Même clé, vocabulaire métier ajoutable | faster-whisper local, puis clavier |
 | TTS | `voxtral-mini-tts-3-1` (Mistral), sortie WAV | Voix prédéfinies, balises d'émotion | Piper en local |
 | Lip-sync | Rhubarb, mode phonétique | Prévu pour les langues autres que l'anglais ; ses formes A à H sont à convertir en visèmes VRM | Ouverture selon le volume |

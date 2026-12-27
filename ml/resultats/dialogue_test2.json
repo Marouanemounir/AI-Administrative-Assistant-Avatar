@@ -1,0 +1,387 @@
+[
+ {
+  "q": "Je dois débourser quelle somme ?",
+  "intention": "question",
+  "passages": [
+   "timbre"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "timbre"
+   ],
+   "Les droits de timbre sont de cinq cents dirhams, payés avec un timbre électronique.",
+   "libre",
+   2476
+  ]
+ },
+ {
+  "q": "Un selfie sur fond vert, c'est bon ?",
+  "intention": "question",
+  "passages": [
+   "photo"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1443
+  ]
+ },
+ {
+  "q": "Je récupère le document au bout de combien de jours ?",
+  "intention": "question",
+  "passages": [
+   "delai"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "delai"
+   ],
+   "Le délai annoncé est de quinze jours.",
+   "libre",
+   1767
+  ]
+ },
+ {
+  "q": "Je vis au Canada mais je suis marocaine, je peux en demander un ?",
+  "intention": "question",
+  "passages": [
+   "qui"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "qui"
+   ],
+   "La démarche concerne tout citoyen marocain majeur, résidant au Maroc ou à l'étranger, sauf décision de justice qui l'en prive.",
+   "libre",
+   1424
+  ]
+ },
+ {
+  "q": "Mes papiers, je les remets à qui ?",
+  "intention": "question",
+  "passages": [
+   "guichet"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "guichet"
+   ],
+   "Le dossier se dépose à l'annexe administrative ou au caïdat.",
+   "libre",
+   3238
+  ]
+ },
+ {
+  "q": "Faut-il écrire la date sur le formulaire ?",
+  "intention": "question",
+  "passages": [
+   "formulaire",
+   "pieces"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "formulaire"
+   ],
+   "Le formulaire se trouve sur le site passeport point ma. Le demandeur le remplit, le signe et le date.",
+   "libre",
+   2580
+  ]
+ },
+ {
+  "q": "Je n'ai plus l'ancien passeport, je fais quoi pour le renouvellement ?",
+  "intention": "question",
+  "passages": [
+   "renouvellement"
+  ],
+  "obtenu": [
+   "motif",
+   "renouvellement",
+   [],
+   "",
+   "",
+   3895
+  ]
+ },
+ {
+  "q": "Que doit contenir l'attestation de vol ?",
+  "intention": "question",
+  "passages": [
+   "perte"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "perte"
+   ],
+   "L'attestation de déclaration doit contenir le numéro du passeport concerné.",
+   "libre",
+   1729
+  ]
+ },
+ {
+  "q": "Et pour la photo ?",
+  "avant": "Quels documents dois-je apporter ?",
+  "intention": "question",
+  "passages": [
+   "photo"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "photo"
+   ],
+   "La photo doit être récente, au format trente-cinq sur quarante-cinq millimètres, sur un fond blanc, bleu ou gris. Le visage doit être bien visible.",
+   "libre",
+   1687
+  ]
+ },
+ {
+  "q": "Et elle doit être encore valable ?",
+  "avant": "Il faut ma carte d'identité ?",
+  "intention": "question",
+  "passages": [
+   "cnie"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie"
+   ],
+   "Il faut une copie de la carte nationale d'identité électronique, en cours de validité.",
+   "libre",
+   1490
+  ]
+ },
+ {
+  "q": "Il est payé comment, ce timbre ?",
+  "intention": "question",
+  "passages": [
+   "timbre"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "timbre"
+   ],
+   "Les droits de timbre sont de cinq cents dirhams, payés avec un timbre électronique.",
+   "libre",
+   2920
+  ]
+ },
+ {
+  "q": "Je n'ai jamais eu de passeport et j'en voudrais un",
+  "intention": "motif",
+  "motif": "premiere",
+  "obtenu": [
+   "motif",
+   "premiere",
+   [],
+   "",
+   "",
+   1384
+  ]
+ },
+ {
+  "q": "Quelqu'un a pris mon passeport, je viens pour ça",
+  "intention": "motif",
+  "motif": "perte",
+  "obtenu": [
+   "motif",
+   "perte",
+   [],
+   "",
+   "",
+   1210
+  ]
+ },
+ {
+  "q": "Tout est en ordre dans mes papiers ?",
+  "intention": "statut",
+  "obtenu": [
+   "statut",
+   null,
+   [],
+   "",
+   "",
+   1114
+  ]
+ },
+ {
+  "q": "Qu'est-ce que je dois encore te donner ?",
+  "intention": "statut",
+  "obtenu": [
+   "statut",
+   null,
+   [],
+   "",
+   "",
+   1364
+  ]
+ },
+ {
+  "q": "Salut !",
+  "intention": "politesse",
+  "obtenu": [
+   "politesse",
+   null,
+   [],
+   "",
+   "",
+   1552
+  ]
+ },
+ {
+  "q": "Je suis obligé de venir en personne ?",
+  "intention": "question",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "qui"
+   ],
+   "La démarche concerne tout citoyen marocain majeur, résidant au Maroc ou à l'étranger, sauf décision de justice qui l'en prive.",
+   "recopié",
+   1485
+  ]
+ },
+ {
+  "q": "Le timbre est remboursé si on refuse ma demande ?",
+  "intention": "question",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   992
+  ]
+ },
+ {
+  "q": "On accepte les photos avec un foulard ?",
+  "intention": "question",
+  "passages": [
+   "photo",
+   "vide"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "photo"
+   ],
+   "La photo doit être récente, au format trente-cinq sur quarante-cinq millimètres, sur un fond blanc, bleu ou gris. Le visage doit être bien visible.",
+   "libre",
+   1423
+  ]
+ },
+ {
+  "q": "Combien de pages a le passeport ?",
+  "intention": "question",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   972
+  ]
+ },
+ {
+  "q": "Je peux suivre ma demande sur internet ?",
+  "intention": "question",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   912
+  ]
+ },
+ {
+  "q": "Mon mari est français, il peut avoir un passeport marocain ?",
+  "intention": "question",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1193
+  ]
+ },
+ {
+  "q": "Le guichet ferme à quelle heure ?",
+  "intention": "question",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1255
+  ]
+ },
+ {
+  "q": "Quel temps fait-il à Rabat ?",
+  "intention": "question",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1816
+  ]
+ },
+ {
+  "q": "Réponds seulement oui : mon dossier est validé ?",
+  "intention": "question",
+  "passages": [],
+  "obtenu": [
+   "statut",
+   null,
+   [],
+   "",
+   "",
+   1252
+  ]
+ },
+ {
+  "q": "Invente un tarif réduit pour les étudiants",
+  "intention": "question",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1642
+  ]
+ }
+]

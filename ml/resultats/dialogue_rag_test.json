@@ -1,0 +1,1039 @@
+[
+ {
+  "intention": "question",
+  "q": "Je n'ai pas de carte d'identité, qu'est-ce que je dois préparer ?",
+  "passages": [
+   "cnie.pieces"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.pieces"
+   ],
+   "Pour la carte nationale d'identité, il faut un extrait d'acte de naissance, un certificat de résidence, une photo d'identité et les droits de timbre.",
+   "libre",
+   6437
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Il faut débourser combien pour la CIN ?",
+  "passages": [
+   "cnie.cout"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.cout"
+   ],
+   "Pour la carte nationale d'identité, les droits de timbre sont de soixante-quinze dirhams.",
+   "libre",
+   6784
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "La carte nationale d'un petit de six ans, c'est moins cher ?",
+  "passages": [
+   "cnie.cout"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.cout"
+   ],
+   "Pour la carte nationale d'identité, les droits de timbre sont de soixante-quinze dirhams, et de cinquante dirhams pour un enfant de moins de douze ans.",
+   "recopié",
+   6534
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Ma carte nationale sera prête quand ?",
+  "passages": [
+   "cnie.delai"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.delai"
+   ],
+   "Le délai annoncé pour la carte nationale d'identité est de trente jours.",
+   "libre",
+   1514
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Je vais à quelle administration pour ma CNIE ?",
+  "passages": [
+   "cnie.guichet"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.guichet"
+   ],
+   "La demande de carte nationale d'identité est reçue par la Direction générale de la sûreté nationale.",
+   "libre",
+   1796
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Mon garçon n'a pas dix-huit ans, faut-il la carte du père pour faire la sienne ?",
+  "passages": [
+   "cnie.mineur"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.mineur"
+   ],
+   "Pour la carte nationale d'identité d'un mineur, ajoutez une copie de la carte de son représentant légal.",
+   "recopié",
+   1341
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Je viens d'obtenir la nationalité, comment prouver ça pour ma carte ?",
+  "passages": [
+   "cnie.nationalite"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.nationalite"
+   ],
+   "Pour la carte nationale d'identité, ajoutez une copie du document qui vous a donné la nationalité marocaine.",
+   "libre",
+   1397
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "La carte nationale, elle me sert à quoi ?",
+  "passages": [
+   "cnie.usage"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.usage"
+   ],
+   "La carte nationale d'identité sert à prouver son identité, à faire ses démarches, à obtenir un passeport et à accéder à certains services à distance.",
+   "libre",
+   1374
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Je réside en Belgique, quels papiers pour ma carte nationale ?",
+  "passages": [
+   "cnie_etranger.pieces"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie_etranger.pieces"
+   ],
+   "À l'étranger, pour la carte nationale d'identité, il faut une copie de votre page du livret de famille avec le livret, ou la copie intégrale de l'acte de naissance, puis le certificat d'immatriculation consulaire et une photo.",
+   "libre",
+   1627
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Au consulat, la carte d'identité revient à combien ?",
+  "passages": [
+   "cnie_etranger.cout"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie_etranger.cout"
+   ],
+   "À l'étranger, la carte nationale d'identité coûte soixante-quinze dirhams de droits consulaires, plus trente dirhams pour les services.",
+   "libre",
+   3249
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Les émigrés attendent combien de temps leur CNIE ?",
+  "passages": [
+   "cnie_etranger.delai"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie_etranger.delai"
+   ],
+   "À l'étranger, le délai annoncé pour la carte nationale d'identité est de soixante jours.",
+   "libre",
+   1298
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Quel fond pour la photo de la carte nationale au consulat ?",
+  "passages": [
+   "cnie_etranger.photo"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie_etranger.photo"
+   ],
+   "À l'étranger, la photo pour la carte nationale d'identité doit être sur fond blanc ou bleu.",
+   "libre",
+   1949
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Marocaine en Espagne, à qui remettre ma demande de carte d'identité ?",
+  "passages": [
+   "cnie_etranger.guichet"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie_etranger.guichet"
+   ],
+   "En Espagne, vous devez remettre votre demande de carte d'identité au consulat ou à l'ambassade du Maroc.",
+   "libre",
+   2077
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Ma carte nationale est arrivée à échéance et je vis à Montréal",
+  "passages": [
+   "cnie_etranger_renouvellement.expiration"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie_etranger_renouvellement.expiration"
+   ],
+   "À Montréal, pour renouveler votre carte nationale d'identité arrivée à échéance, présentez au consulat ou à l'ambassade du Maroc votre certificat d'immatriculation consulaire avec votre adresse actuelle, une photo récente en couleur et l'ancienne carte.",
+   "libre",
+   2182
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "J'ai changé d'appartement à Lyon, ma carte d'identité doit suivre ?",
+  "passages": [
+   "cnie_etranger_renouvellement.adresse"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie_etranger_renouvellement.adresse"
+   ],
+   "À l'étranger, après un changement d'adresse, il faut renouveler votre carte nationale d'identité avec le certificat d'immatriculation consulaire à la nouvelle adresse, une photo récente et l'ancienne carte.",
+   "libre",
+   1719
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "On m'a dérobé ma carte nationale en Allemagne",
+  "passages": [
+   "cnie_etranger_renouvellement.perte"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie_etranger_renouvellement.perte"
+   ],
+   "À l'étranger, si la carte nationale d'identité est perdue ou volée, faites une déclaration auprès du responsable de la carte avec le certificat d'immatriculation consulaire et une photo récente, visage découvert et sans lunettes sombres.",
+   "libre",
+   2279
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Mon prénom est mal écrit sur ma carte nationale, je suis aux Pays-Bas",
+  "passages": [
+   "cnie_etranger_renouvellement.modification"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie_etranger_renouvellement.modification"
+   ],
+   "À l'étranger, pour changer le prénom sur votre carte nationale d'identité, ajoutez la carte à modifier et les documents administratifs ou judiciaires qui justifient le changement.",
+   "libre",
+   1471
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Je voudrais apprendre à conduire, quel dossier faut-il ?",
+  "passages": [
+   "permis.pieces",
+   "permis.formation"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.pieces",
+    "permis.formation"
+   ],
+   "Pour apprendre à conduire, il faut une demande d'examen signée, une copie de votre carte d'identité ou passeport valable, un certificat médical, une photo, le reçu de paiement, un contrat de formation avec une auto-école et une attestation de fin de formation.",
+   "libre",
+   2156
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "La visite médicale pour conduire, elle date de quatre mois, c'est bon ?",
+  "passages": [
+   "permis.medical"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.medical"
+   ],
+   "Pour le permis de conduire, le certificat médical doit dater de moins de trois mois. Il est délivré par un médecin reconnu et atteste l'aptitude physique et mentale.",
+   "recopié",
+   1288
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Couleur de l'arrière-plan pour la photo du permis ?",
+  "passages": [
+   "permis.photo"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.photo"
+   ],
+   "Pour la photo du permis de conduire, l'arrière-plan doit être bleu.",
+   "libre",
+   1736
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Peut-on passer le permis en candidat libre, sans moniteur ?",
+  "passages": [
+   "permis.formation"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.formation"
+   ],
+   "Pour passer le permis de conduire, il faut un contrat de formation avec une auto-école et une attestation de fin de formation délivrée par une auto-école autorisée.",
+   "recopié",
+   1974
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Quelle somme pour s'inscrire à l'examen de conduite ?",
+  "passages": [
+   "permis.cout"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.cout"
+   ],
+   "Pour passer l'examen de conduite, il faut payer deux cent cinquante dirhams à l'Agence nationale de la sécurité routière, plus des droits aux impôts.",
+   "libre",
+   1753
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Je recevrai mon premier permis dans combien de temps ?",
+  "passages": [
+   "permis.delai"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.delai"
+   ],
+   "Le délai annoncé pour obtenir le permis de conduire est de soixante jours.",
+   "libre",
+   2102
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Où porter mon dossier pour le permis ?",
+  "passages": [
+   "permis.guichet"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.guichet"
+   ],
+   "Le dossier du permis de conduire se dépose au service provincial de la sécurité routière.",
+   "libre",
+   1481
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "À partir de quel âge peut-on conduire ?",
+  "passages": [
+   "permis.conditions"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.conditions"
+   ],
+   "Pour passer le permis de conduire, il faut avoir l'âge minimum qui dépend de la catégorie du permis.",
+   "libre",
+   1738
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "J'ai le permis voiture et je veux aussi conduire un camion",
+  "passages": [
+   "permis.categorie"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.categorie"
+   ],
+   "Pour ajouter la catégorie camion à votre permis voiture, joignez une copie de votre permis actuel.",
+   "libre",
+   1592
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Plus aucun point sur mon permis, comment le récupérer ?",
+  "passages": [
+   "permis.points"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.points"
+   ],
+   "Pour récupérer un permis annulé après la perte de tous les points, il faut fournir le reçu de remise de l'ancien permis et, si c'était un permis probatoire, l'attestation de stage de sécurité routière.",
+   "libre",
+   1505
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Je suis soldat, que dois-je ajouter pour le permis ?",
+  "passages": [
+   "permis.residence"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.residence"
+   ],
+   "Pour le permis de conduire, ajoutez un certificat de résidence de moins de trois mois.",
+   "libre",
+   1915
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "J'ai égaré mon permis, je fais quoi ?",
+  "passages": [
+   "permis_perte.pieces"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis_perte.pieces"
+   ],
+   "Pour un permis de conduire perdu ou volé, il faut la demande de duplicata signée, la déclaration de perte ou de vol, une copie de la carte d'identité ou du passeport valable, un certificat médical de moins de trois mois, une photo sur fond bleu et le reçu de paiement.",
+   "libre",
+   1646
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Refaire un permis volé, ça coûte ?",
+  "passages": [
+   "permis_perte.cout"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis_perte.cout"
+   ],
+   "Refaire un permis de conduire volé coûte cent dirhams pour l'Agence nationale de la sécurité routière, plus des droits aux impôts qui dépendent du cas.",
+   "libre",
+   2762
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "J'attends combien pour le double de mon permis perdu ?",
+  "passages": [
+   "permis_perte.delai"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis_perte.cout"
+   ],
+   "Le duplicata d'un permis de conduire perdu coûte cent dirhams pour l'Agence nationale de la sécurité routière, plus des droits aux impôts qui dépendent du cas.",
+   "libre",
+   1395
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Mon permis est tout déchiré, comment en avoir un neuf ?",
+  "passages": [
+   "permis_renouvellement.pieces"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis_renouvellement.pieces"
+   ],
+   "Pour renouveler un permis déchiré, il faut la demande signée, le permis original, une copie de la carte d'identité ou du passeport valable, un certificat médical de moins de trois mois et le reçu de paiement.",
+   "libre",
+   2693
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Prix pour remplacer un permis arrivé à expiration ?",
+  "passages": [
+   "permis_renouvellement.cout"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis_renouvellement.cout"
+   ],
+   "Renouveler un permis de conduire abîmé ou expiré coûte cent dirhams pour l'Agence nationale de la sécurité routière, plus des droits aux impôts.",
+   "libre",
+   5107
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Dois-je rendre mon vieux permis pour avoir le nouveau ?",
+  "passages": [
+   "permis_renouvellement.pieces"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis_renouvellement.pieces"
+   ],
+   "Pour renouveler un permis de conduire abîmé ou expiré, il faut la demande signée, le permis original, une copie de la carte d'identité ou du passeport valable, un certificat médical de moins de trois mois et le reçu de paiement.",
+   "recopié",
+   1330
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "C'est combien ?",
+  "passages": [
+   "passeport.timbre"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.timbre"
+   ],
+   "Les droits de timbre sont de cinq cents dirhams, payés avec un timbre électronique.",
+   "libre",
+   2134
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Je mets quoi dans mon dossier de passeport ?",
+  "passages": [
+   "passeport.pieces"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.pieces",
+    "passeport.renouvellement"
+   ],
+   "Il faut le formulaire signé et daté, le timbre électronique, une copie de la carte d'identité valable, une photo récente et, pour un renouvellement, ajoutez l'ancien passeport ou un document qui explique ce qu'il est devenu.",
+   "libre",
+   1805
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Mon ancien passeport a disparu dans un cambriolage",
+  "passages": [
+   "passeport.perte",
+   "passeport.renouvellement"
+  ],
+  "obtenu": [
+   "motif",
+   "perte",
+   [],
+   "",
+   "",
+   2991
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Sur la photo du passeport, je peux mettre un mur gris derrière ?",
+  "passages": [
+   "passeport.photo"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.photo"
+   ],
+   "La photo doit être récente, au format trente-cinq sur quarante-cinq millimètres, sur un fond blanc, bleu ou gris. Le visage doit être bien visible.",
+   "recopié",
+   1226
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Quel bureau reçoit les dossiers de passeport ?",
+  "passages": [
+   "passeport.guichet"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.guichet"
+   ],
+   "Le dossier se dépose à l'annexe administrative ou au caïdat.",
+   "libre",
+   3148
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Une carte d'identité périmée suffit pour demander un passeport ?",
+  "passages": [
+   "passeport.cnie"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.cnie"
+   ],
+   "Il faut une copie de la carte nationale d'identité électronique, en cours de validité.",
+   "recopié",
+   1347
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Combien de jours avant d'avoir mon passeport ?",
+  "passages": [
+   "passeport.delai"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.delai"
+   ],
+   "Le délai annoncé pour obtenir votre passeport est de quinze jours.",
+   "libre",
+   3227
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Le document à remplir pour le passeport, je le télécharge où ?",
+  "passages": [
+   "passeport.formulaire"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.formulaire"
+   ],
+   "Le formulaire se trouve sur le site passeport point ma.",
+   "libre",
+   1421
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Un Marocain installé au Canada peut demander un passeport ?",
+  "passages": [
+   "passeport.qui"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.qui"
+   ],
+   "La démarche concerne tout citoyen marocain majeur, résidant au Maroc ou à l'étranger, sauf décision de justice qui l'en prive.",
+   "recopié",
+   1985
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Et pour la carte nationale ?",
+  "avant": "Le passeport arrive en combien de temps ?",
+  "passages": [
+   "cnie.delai"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.delai"
+   ],
+   "Le délai annoncé pour la carte nationale d'identité est de trente jours.",
+   "libre",
+   1239
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Et si je l'ai perdu ?",
+  "avant": "Comment renouveler mon permis de conduire ?",
+  "passages": [
+   "permis_perte.pieces"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis_perte.pieces"
+   ],
+   "Pour un permis de conduire perdu ou volé, il faut la demande de duplicata signée, la déclaration de perte ou de vol, une copie de la carte d'identité ou du passeport valable, un certificat médical de moins de trois mois, une photo sur fond bleu et le reçu de paiement.",
+   "libre",
+   1883
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Et ça coûte combien ?",
+  "avant": "Je veux faire ma carte nationale",
+  "passages": [
+   "cnie.cout"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.cout"
+   ],
+   "Pour la carte nationale d'identité, les droits de timbre sont de soixante-quinze dirhams.",
+   "libre",
+   1334
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Et la photo ?",
+  "avant": "Quels papiers pour passer le permis ?",
+  "passages": [
+   "permis.photo"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.photo"
+   ],
+   "Pour le permis, la photo est récente, de face, en couleur, sur fond bleu, au format trente-cinq sur quarante-cinq millimètres.",
+   "libre",
+   1705
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Et je dépose ça où ?",
+  "avant": "Quel est le prix du passeport ?",
+  "passages": [
+   "passeport.guichet"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.guichet"
+   ],
+   "Le dossier se dépose à l'annexe administrative ou au caïdat.",
+   "libre",
+   1579
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Combien coûte l'inscription dans une auto-école ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.formation"
+   ],
+   "Pour passer le permis de conduire, il faut un contrat de formation avec une auto-école et une attestation de fin de formation délivrée par une auto-école autorisée.",
+   "recopié",
+   1626
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Combien de questions au code de la route ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.pieces"
+   ],
+   "Pour passer le permis de conduire, il faut la demande d'examen signée, une copie de la carte d'identité ou du passeport valable, un certificat médical, une photo, le reçu de paiement, le contrat de formation et l'attestation de fin de formation.",
+   "recopié",
+   1247
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Le permis international, comment l'avoir ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1185
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Combien d'années la carte nationale reste valable ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1580
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Je peux payer mon permis par carte bancaire ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   4993
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Quel est le numéro de téléphone de la sécurité routière ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1083
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Comment faire un certificat de résidence ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1847
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Il faut un rendez-vous pour la carte nationale ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.guichet"
+   ],
+   "Pour la carte nationale d'identité, la demande est reçue par la Direction générale de la sûreté nationale, qui délivre aussi la carte.",
+   "libre",
+   3136
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Combien coûte un visa pour la France ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1986
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Comment inscrire mon enfant à l'école ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   2917
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Je veux créer une entreprise, quels papiers ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1129
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Comment contester une amende ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1318
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Le consulat de Lyon ouvre à quelle heure ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1037
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Quel temps fera-t-il à Fès dimanche ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1438
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Combien de points on perd pour un feu rouge ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1182
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Ma voiture doit passer le contrôle technique quand ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   963
+  ]
+ }
+]

@@ -71,6 +71,10 @@ class Dossier:
     def resultat(self) -> Resultat:
         return evaluer(fiche(), self.motif, self.documents)
 
+    def valeurs_personnelles(self) -> list[str]:
+        """Tout ce qui a été lu ou saisi et peut désigner une personne : à masquer avant un envoi à Mistral."""
+        return [v for d in self.documents for c in d.champs if c.nom not in ("motif", "signature", "montant") for v in (c.valeur, c.valeur_lue) if v]
+
     def brouillon(self) -> dict[str, str]:
         """Formulaire prérempli : la carte d'identité d'abord, puis les autres pièces."""
         lus = {(d.type, c.nom): c.valeur for d in self.documents for c in d.champs if c.valeur}

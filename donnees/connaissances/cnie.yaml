@@ -1,0 +1,90 @@
+# Fiches d'information : l'avatar y répond, mais il ne vérifie pas de dossier CNIE.
+# Traduites par nous de la version arabe d'Idarati, seule version officielle. À relire par une personne qui lit l'arabe.
+# Chaque texte nomme sa démarche, car il peut être dit seul. Rien n'est ajouté à la page source.
+- id: cnie
+  titre: Carte nationale d'identité
+  source:
+    nom: Portail national Idarati, Direction générale de la sûreté nationale
+    url: https://www.idarati.ma/idarati-procedures/procedures/procedure/eb22a3f6-95fb-423f-8964-39c6bcedc13c
+    consulte_le: "2026-12-27"
+  passages:
+    - id: pieces
+      titre: Pièces à fournir
+      mots: cin cnie documents papiers dossier apporter faire obtenir
+      texte: Pour la carte nationale d'identité, il faut un extrait d'acte de naissance, un certificat de résidence, une photo d'identité et les droits de timbre.
+    - id: cout
+      titre: Coût
+      mots: cin cnie prix coûte tarif payer combien frais argent timbre montant enfant
+      texte: Pour la carte nationale d'identité, les droits de timbre sont de soixante-quinze dirhams, et de cinquante dirhams pour un enfant de moins de douze ans.
+    - id: delai
+      titre: Délai
+      mots: cin cnie temps durée jours attendre combien recevoir prêt
+      texte: Le délai annoncé pour la carte nationale d'identité est de trente jours.
+    - id: guichet
+      titre: Lieu de dépôt
+      mots: cin cnie où déposer guichet bureau police commissariat adresse aller
+      texte: La demande de carte nationale d'identité est reçue par la Direction générale de la sûreté nationale, qui délivre aussi la carte.
+    - id: mineur
+      titre: Enfant mineur
+      mots: cin cnie enfant fils fille bébé parent tuteur père mère
+      texte: Pour la carte nationale d'identité d'un mineur, ajoutez une copie de la carte de son représentant légal.
+    - id: nationalite
+      titre: Nationalité
+      mots: cin cnie naturalisé étranger devenu marocain certificat preuve
+      texte: Pour la carte nationale d'identité, une personne qui a acquis la nationalité marocaine ajoute une copie du document qui la lui donne. En cas de doute sur la nationalité, un certificat de nationalité est demandé.
+    - id: usage
+      titre: À quoi sert la carte
+      mots: cin cnie utilité servir pourquoi utiliser
+      texte: La carte nationale d'identité sert à prouver son identité, à faire ses démarches, à obtenir un passeport et à accéder à certains services à distance.
+
+- id: cnie_etranger
+  titre: Carte nationale d'identité, Marocains résidant à l'étranger
+  source:
+    nom: Portail national Idarati, ministère des Affaires étrangères
+    url: https://www.idarati.ma/idarati-procedures/procedures/procedure/d7b44d32-0379-45ea-97fa-17933905d400
+    consulte_le: "2026-12-27"
+  passages:
+    - id: pieces
+      titre: Pièces à fournir à l'étranger
+      mots: cin cnie mre consulat documents papiers france europe vivre habiter livret
+      texte: À l'étranger, pour la carte nationale d'identité, il faut une copie de votre page du livret de famille, avec le livret, ou la copie intégrale de l'acte de naissance, puis le certificat d'immatriculation consulaire et une photo.
+    - id: photo
+      titre: Photo à l'étranger
+      mots: cin cnie mre taille format fond couleur visage
+      texte: À l'étranger, la photo pour la carte nationale d'identité est en couleur, sur fond blanc ou bleu, au format trente-cinq sur quarante-cinq millimètres, avec le visage bien visible.
+    - id: cout
+      titre: Coût à l'étranger
+      mots: cin cnie mre consulat prix coûte tarif payer combien frais
+      texte: À l'étranger, la carte nationale d'identité coûte soixante-quinze dirhams de droits consulaires, plus trente dirhams pour les services.
+    - id: delai
+      titre: Délai à l'étranger
+      mots: cin cnie mre consulat temps durée jours attendre
+      texte: À l'étranger, le délai annoncé pour la carte nationale d'identité est de soixante jours.
+    - id: guichet
+      titre: Lieu de dépôt à l'étranger
+      mots: cin cnie mre où déposer aller france europe vivre habiter
+      texte: À l'étranger, la demande de carte nationale d'identité se dépose au consulat ou à l'ambassade du Maroc.
+
+- id: cnie_etranger_renouvellement
+  titre: Renouvellement de la carte nationale d'identité à l'étranger
+  source:
+    nom: Portail national Idarati, ministère des Affaires étrangères
+    url: https://www.idarati.ma/idarati-procedures/procedures/procedure/89e0050f-6d4e-4027-97a9-882da35846a5
+    consulte_le: "2026-12-27"
+  passages:
+    - id: expiration
+      titre: Carte expirée, à l'étranger
+      mots: cin cnie mre consulat renouveler périmée fin validité refaire
+      texte: À l'étranger, pour renouveler une carte nationale d'identité expirée, il faut le certificat d'immatriculation consulaire avec votre adresse actuelle, une photo récente en couleur et l'ancienne carte.
+    - id: adresse
+      titre: Changement d'adresse, à l'étranger
+      mots: cin cnie mre consulat déménager déménagement nouvelle adresse habiter
+      texte: À l'étranger, après un changement d'adresse, la carte nationale d'identité se renouvelle avec le certificat d'immatriculation consulaire à la nouvelle adresse, une photo récente et l'ancienne carte.
+    - id: perte
+      titre: Carte perdue ou volée, à l'étranger
+      mots: cin cnie mre consulat perdu volé perdre voler déclaration
+      texte: À l'étranger, si la carte nationale d'identité est perdue ou volée, faites une déclaration auprès du responsable de la carte, avec le certificat d'immatriculation consulaire et une photo récente, visage découvert et sans lunettes sombres.
+    - id: modification
+      titre: Changement de nom, à l'étranger
+      mots: cin cnie mre consulat prénom nom erreur corriger modifier naissance
+      texte: À l'étranger, pour changer le nom, le prénom ou la date de naissance sur la carte nationale d'identité, ajoutez la carte à modifier et les documents administratifs ou judiciaires qui justifient le changement.

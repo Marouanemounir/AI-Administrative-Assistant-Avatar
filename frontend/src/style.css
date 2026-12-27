@@ -21,13 +21,17 @@ main { height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) clam
 .attente { position: absolute; inset: auto 1rem 45%; text-align: center; font-weight: 600; }
 .lacher { position: absolute; inset: 1rem; display: grid; place-items: center; font-size: 1.5rem; font-weight: 700; background: rgb(255 214 46 / .88); border-radius: 6px; pointer-events: none; }
 .sous-titre { min-height: 4.4rem; padding: .7rem 1.2rem; display: grid; gap: .2rem; align-content: center; justify-items: center; text-align: center; text-wrap: balance; font-size: 1.25rem; font-weight: 550; line-height: 1.35; }
-.sous-titre a { font-size: .9rem; font-weight: 400; }
+.sous-titre a, .sous-titre .aide { font-size: .9rem; font-weight: 400; }
+.source { font-size: .9rem; font-weight: 400; }
+.source summary { cursor: pointer; }
+.source blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid #7f9798; }
 .question { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .5rem .8rem; align-items: end; padding: .9rem 1.2rem; color: var(--papier); background: var(--encre); }
 .question label { font-size: .9rem; }
 .question input { color: var(--papier); background: #1e4b52; border-color: #6d9395; }
 .question input::placeholder { color: #a9c3c2; opacity: 1; }
 .question button { color: var(--papier); border-color: #b7cfcd; }
 .question button:hover:not(:disabled) { background: #1e4b52; }
+.question .aide { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: #b7cfcd; }
 .etat { grid-column: 1 / -1; min-height: 1.3rem; font-size: .85rem; color: #b7cfcd; }
 
 aside { overflow-y: auto; padding: 1.4rem 1.4rem 2rem; display: grid; gap: 1.5rem; align-content: start; border-left: 1px solid var(--trait); }

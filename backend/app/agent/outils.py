@@ -2,11 +2,12 @@
 import time
 
 from .. import export, perception
-from ..connaissances import chercher
-from ..contrats import Appel, Cible, Citation, Demande, Document
+from ..connaissances import Extrait, chercher, trouver
+from ..contrats import Appel, Cible, Demande, Document
 from ..dossiers import Dossier
 from ..perception import image
-from ..regles import LISTE, Resultat, fiche
+from ..regles import LISTE, Resultat
+from . import dialogue
 
 PERMIS = {
     "analyse": {"analyser_document"},
@@ -14,7 +15,7 @@ PERMIS = {
     "verification": {"verifier_dossier", "montrer_champ"},
     "preparation": {"preremplir_formulaire"},
     "export": {"exporter_dossier"},
-    "reponse": {"chercher_procedure"},
+    "reponse": {"chercher_procedure", "dialoguer", "chercher_par_mots"},
 }
 
 
@@ -64,10 +65,14 @@ class Boite:
     def _preremplir_formulaire(self) -> dict[str, str]:
         return self.dossier.brouillon()
 
-    def _chercher_procedure(self, question: str) -> Citation | None:
-        f = fiche()
-        p = chercher(f, question)
-        return p and f.citation(p.titre, p.texte)
+    def _chercher_procedure(self, question: str, avant: str | None) -> list[Extrait]:
+        return trouver(question, avant)
+
+    def _chercher_par_mots(self, question: str) -> Extrait | None:
+        return chercher(question)
+
+    def _dialoguer(self, passages: list[Extrait], question: str, historique: list[dict]) -> dialogue.Reponse:
+        return dialogue.demander(passages, question, self.dossier.motif, historique)
 
     def _exporter_dossier(self) -> None:
         d = self.dossier

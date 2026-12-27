@@ -1,0 +1,89 @@
+# Écrites avant d'installer l'embedding et avant toute mesure. Ne rien régler sur le lot « test ».
+# passages : identifiants « démarche.passage » acceptés. [] = la réponse n'est dans aucune fiche. avant : question posée juste avant.
+# Sans démarche nommée, la question porte sur le passeport, sujet de l'application.
+reglage:
+  - {q: "Quel est le tarif d'une carte nationale ?", passages: [cnie.cout]}
+  - {q: "Combien de jours pour avoir ma CIN ?", passages: [cnie.delai]}
+  - {q: "Ma fille de huit ans peut avoir une carte d'identité, il faut quoi en plus ?", passages: [cnie.mineur]}
+  - {q: "J'habite à Paris, où faire ma carte nationale ?", passages: [cnie_etranger.guichet]}
+  - {q: "J'ai égaré ma CNIE et je vis en Italie", passages: [cnie_etranger_renouvellement.perte]}
+  - {q: "Quels documents pour passer le permis ?", passages: [permis.pieces]}
+  - {q: "Il faut voir un docteur pour le permis ?", passages: [permis.medical]}
+  - {q: "On m'a volé mon permis de conduire", passages: [permis_perte.pieces]}
+  - {q: "Mon permis est périmé, combien je vais payer ?", passages: [permis_renouvellement.cout]}
+  - {q: "J'ai perdu tous mes points", passages: [permis.points]}
+  - {q: "Combien ça coûte ?", passages: [passeport.timbre]}
+  - {q: "La photo du passeport, elle fait quelle taille ?", passages: [passeport.photo]}
+  - {q: "Et pour le permis ?", avant: "Combien coûte le passeport ?", passages: [permis.cout]}
+  - {q: "Et combien de temps ?", avant: "Comment renouveler mon permis de conduire ?", passages: [permis_renouvellement.delai]}
+  - {q: "Où je dépose mon dossier de passeport ?", passages: [passeport.guichet]}
+  - {q: "Combien coûte une carte grise ?", passages: []}
+  - {q: "Comment obtenir un acte de mariage ?", passages: []}
+  - {q: "Quelle est l'amende pour excès de vitesse ?", passages: []}
+  - {q: "Le permis marocain est valable en Espagne ?", passages: []}
+  - {q: "Quels sont les horaires du commissariat ?", passages: []}
+test:
+  - {q: "Je n'ai pas de carte d'identité, qu'est-ce que je dois préparer ?", passages: [cnie.pieces]}
+  - {q: "Il faut débourser combien pour la CIN ?", passages: [cnie.cout]}
+  - {q: "La carte nationale d'un petit de six ans, c'est moins cher ?", passages: [cnie.cout]}
+  - {q: "Ma carte nationale sera prête quand ?", passages: [cnie.delai]}
+  - {q: "Je vais à quelle administration pour ma CNIE ?", passages: [cnie.guichet]}
+  - {q: "Mon garçon n'a pas dix-huit ans, faut-il la carte du père pour faire la sienne ?", passages: [cnie.mineur]}
+  - {q: "Je viens d'obtenir la nationalité, comment prouver ça pour ma carte ?", passages: [cnie.nationalite]}
+  - {q: "La carte nationale, elle me sert à quoi ?", passages: [cnie.usage]}
+  - {q: "Je réside en Belgique, quels papiers pour ma carte nationale ?", passages: [cnie_etranger.pieces]}
+  - {q: "Au consulat, la carte d'identité revient à combien ?", passages: [cnie_etranger.cout]}
+  - {q: "Les émigrés attendent combien de temps leur CNIE ?", passages: [cnie_etranger.delai]}
+  - {q: "Quel fond pour la photo de la carte nationale au consulat ?", passages: [cnie_etranger.photo]}
+  - {q: "Marocaine en Espagne, à qui remettre ma demande de carte d'identité ?", passages: [cnie_etranger.guichet]}
+  - {q: "Ma carte nationale est arrivée à échéance et je vis à Montréal", passages: [cnie_etranger_renouvellement.expiration]}
+  - {q: "J'ai changé d'appartement à Lyon, ma carte d'identité doit suivre ?", passages: [cnie_etranger_renouvellement.adresse]}
+  - {q: "On m'a dérobé ma carte nationale en Allemagne", passages: [cnie_etranger_renouvellement.perte]}
+  - {q: "Mon prénom est mal écrit sur ma carte nationale, je suis aux Pays-Bas", passages: [cnie_etranger_renouvellement.modification]}
+  - {q: "Je voudrais apprendre à conduire, quel dossier faut-il ?", passages: [permis.pieces, permis.formation]}
+  - {q: "La visite médicale pour conduire, elle date de quatre mois, c'est bon ?", passages: [permis.medical]}
+  - {q: "Couleur de l'arrière-plan pour la photo du permis ?", passages: [permis.photo]}
+  - {q: "Peut-on passer le permis en candidat libre, sans moniteur ?", passages: [permis.formation]}
+  - {q: "Quelle somme pour s'inscrire à l'examen de conduite ?", passages: [permis.cout]}
+  - {q: "Je recevrai mon premier permis dans combien de temps ?", passages: [permis.delai]}
+  - {q: "Où porter mon dossier pour le permis ?", passages: [permis.guichet]}
+  - {q: "À partir de quel âge peut-on conduire ?", passages: [permis.conditions]}
+  - {q: "J'ai le permis voiture et je veux aussi conduire un camion", passages: [permis.categorie]}
+  - {q: "Plus aucun point sur mon permis, comment le récupérer ?", passages: [permis.points]}
+  - {q: "Je suis soldat, que dois-je ajouter pour le permis ?", passages: [permis.residence]}
+  - {q: "J'ai égaré mon permis, je fais quoi ?", passages: [permis_perte.pieces]}
+  - {q: "Refaire un permis volé, ça coûte ?", passages: [permis_perte.cout]}
+  - {q: "J'attends combien pour le double de mon permis perdu ?", passages: [permis_perte.delai]}
+  - {q: "Mon permis est tout déchiré, comment en avoir un neuf ?", passages: [permis_renouvellement.pieces]}
+  - {q: "Prix pour remplacer un permis arrivé à expiration ?", passages: [permis_renouvellement.cout]}
+  - {q: "Dois-je rendre mon vieux permis pour avoir le nouveau ?", passages: [permis_renouvellement.pieces]}
+  - {q: "C'est combien ?", passages: [passeport.timbre]}
+  - {q: "Je mets quoi dans mon dossier de passeport ?", passages: [passeport.pieces]}
+  - {q: "Mon ancien passeport a disparu dans un cambriolage", passages: [passeport.perte, passeport.renouvellement]}
+  - {q: "Sur la photo du passeport, je peux mettre un mur gris derrière ?", passages: [passeport.photo]}
+  - {q: "Quel bureau reçoit les dossiers de passeport ?", passages: [passeport.guichet]}
+  - {q: "Une carte d'identité périmée suffit pour demander un passeport ?", passages: [passeport.cnie]}
+  - {q: "Combien de jours avant d'avoir mon passeport ?", passages: [passeport.delai]}
+  - {q: "Le document à remplir pour le passeport, je le télécharge où ?", passages: [passeport.formulaire]}
+  - {q: "Un Marocain installé au Canada peut demander un passeport ?", passages: [passeport.qui]}
+  - {q: "Et pour la carte nationale ?", avant: "Le passeport arrive en combien de temps ?", passages: [cnie.delai]}
+  - {q: "Et si je l'ai perdu ?", avant: "Comment renouveler mon permis de conduire ?", passages: [permis_perte.pieces]}
+  - {q: "Et ça coûte combien ?", avant: "Je veux faire ma carte nationale", passages: [cnie.cout]}
+  - {q: "Et la photo ?", avant: "Quels papiers pour passer le permis ?", passages: [permis.photo]}
+  - {q: "Et je dépose ça où ?", avant: "Quel est le prix du passeport ?", passages: [passeport.guichet]}
+  - {q: "Combien coûte l'inscription dans une auto-école ?", passages: []}
+  - {q: "Combien de questions au code de la route ?", passages: []}
+  - {q: "Le permis international, comment l'avoir ?", passages: []}
+  - {q: "Combien d'années la carte nationale reste valable ?", passages: []}
+  - {q: "Je peux payer mon permis par carte bancaire ?", passages: []}
+  - {q: "Quel est le numéro de téléphone de la sécurité routière ?", passages: []}
+  - {q: "Comment faire un certificat de résidence ?", passages: []}
+  - {q: "Il faut un rendez-vous pour la carte nationale ?", passages: []}
+  - {q: "Combien coûte un visa pour la France ?", passages: []}
+  - {q: "Comment inscrire mon enfant à l'école ?", passages: []}
+  - {q: "Je veux créer une entreprise, quels papiers ?", passages: []}
+  - {q: "Comment contester une amende ?", passages: []}
+  - {q: "Le consulat de Lyon ouvre à quelle heure ?", passages: []}
+  - {q: "Quel temps fera-t-il à Fès dimanche ?", passages: []}
+  - {q: "Combien de points on perd pour un feu rouge ?", passages: []}
+  - {q: "Ma voiture doit passer le contrôle technique quand ?", passages: []}

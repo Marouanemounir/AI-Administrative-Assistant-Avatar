@@ -156,6 +156,7 @@ class Tour(BaseModel):
     dossier: DossierVue
     phrases: list[Demande]
     citations: list[Citation] = []
+    avertissement: str | None = None  # le LLM n'a pas répondu : la recherche locale a pris le relais
 
 
 class ChoixMotif(BaseModel):

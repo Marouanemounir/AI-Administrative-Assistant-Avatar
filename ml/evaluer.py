@@ -92,7 +92,7 @@ def recherche():
     qs = yaml.safe_load((RACINE / "donnees/questions/passeport.yaml").read_text(encoding="utf-8"))
     bon, refus = [], []
     for x in qs:
-        p = chercher(fiche(), x["q"])
+        p = chercher(x["q"])
         ok = (p.id if p else None) == x["attendu"]
         (refus if x["attendu"] is None else bon).append(ok)
         if not ok:

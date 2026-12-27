@@ -15,6 +15,7 @@ export function App() {
   const [travail, setTravail] = useState<string | null>(null)
   const [question, setQuestion] = useState('')
   const [citations, setCitations] = useState<Citation[]>([])
+  const [avertissement, setAvertissement] = useState<string | null>(null)
   const [glisse, setGlisse] = useState(false)
   const dernieres = useRef<Demande[]>([])
   const v = useVoix(setAffiche)
@@ -26,6 +27,7 @@ export function App() {
     setDossier(null)
     setAffiche(LISTE)
     setCitations([])
+    setAvertissement(null)
     setSousTitre('')
     dernieres.current = []
   }, [couper, setSousTitre])
@@ -48,6 +50,7 @@ export function App() {
       sessionStorage.setItem(CLE, t.dossier.id)
       setDossier(t.dossier)
       setCitations(t.citations)
+      setAvertissement(t.avertissement)
       setAffiche((a) => (t.dossier.documents.some((d) => d.id === a) ? a : LISTE))
       dernieres.current = t.phrases
       void dire(t.phrases)
@@ -102,7 +105,14 @@ export function App() {
         </div>
         <div className="sous-titre">
           <p aria-live="polite">{travail ?? v.sousTitre}</p>
-          {!travail && citations.map((c) => <a key={c.titre} href={c.url} target="_blank" rel="noreferrer">Source : {c.source}, consulté le {new Date(c.consulte_le).toLocaleDateString('fr-FR')}</a>)}
+          {!travail && citations.map((c) => (
+            <details key={c.titre} className="source">
+              <summary>Source : fiche « {c.titre} »</summary>
+              <blockquote>{c.texte}</blockquote>
+              <a href={c.url} target="_blank" rel="noreferrer">{c.source}, consulté le {new Date(c.consulte_le).toLocaleDateString('fr-FR')}</a>
+            </details>
+          ))}
+          {!travail && avertissement && <p className="aide">{avertissement}</p>}
         </div>
         <form className="question" onSubmit={(e) => { e.preventDefault(); const t = question.trim(); if (t) { setQuestion(''); void agir('Je cherche…', () => api.demander(id, t)) } }}>
           <label>Votre question
@@ -112,6 +122,7 @@ export function App() {
           <button type="button" disabled={!parle && !dernieres.current.length} onClick={() => (parle ? couper() : void dire(dernieres.current))}>
             {v.phase === 'prepare' ? 'Annuler la voix' : parle ? 'Couper la parole' : 'Réécouter'}
           </button>
+          <p className="aide">Votre question peut être envoyée à un service d’IA en ligne (Groq ou Mistral) : n’y écrivez aucune donnée personnelle.</p>
           <p className="etat" role="status">{v.phase === 'prepare' ? 'La voix se prépare…' : v.voix}</p>
         </form>
       </div>

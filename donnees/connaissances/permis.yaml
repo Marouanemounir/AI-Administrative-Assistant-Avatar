@@ -1,0 +1,92 @@
+# Mêmes règles que cnie.yaml. Le montant des droits perçus par les impôts n'est pas écrit sur ces pages : on le dit.
+- id: permis
+  titre: Obtention du permis de conduire
+  source:
+    nom: Portail national Idarati, Agence nationale de la sécurité routière
+    url: https://www.idarati.ma/idarati-procedures/procedures/procedure/2433c56b-4cce-45ec-883b-5f844f26abed
+    consulte_le: "2026-12-27"
+  passages:
+    - id: pieces
+      titre: Pièces à fournir pour l'examen
+      mots: documents papiers dossier passer premier voiture inscription
+      texte: Pour passer le permis de conduire, il faut la demande d'examen signée, une copie de la carte d'identité ou du passeport valable, un certificat médical, une photo, le reçu de paiement, le contrat de formation et l'attestation de fin de formation.
+    - id: medical
+      titre: Certificat médical
+      mots: médecin santé vue docteur visite aptitude
+      texte: Pour le permis de conduire, le certificat médical doit dater de moins de trois mois. Il est délivré par un médecin reconnu et atteste l'aptitude physique et mentale.
+    - id: photo
+      titre: Photo pour le permis
+      mots: taille format fond couleur dimension
+      texte: Pour passer le permis de conduire, la photo est récente, de face, en couleur, sur fond bleu, au format trente-cinq sur quarante-cinq millimètres.
+    - id: formation
+      titre: Auto-école
+      mots: autoécole auto école leçons cours code conduite contrat apprendre
+      texte: Pour passer le permis de conduire, il faut un contrat de formation avec une auto-école et une attestation de fin de formation délivrée par une auto-école autorisée.
+    - id: cout
+      titre: Coût de l'examen
+      mots: prix coûte tarif payer combien frais argent
+      texte: Pour passer le permis de conduire, il faut payer deux cent cinquante dirhams à l'Agence nationale de la sécurité routière, plus des droits aux impôts. La fiche ne donne pas le montant de ces droits.
+    - id: delai
+      titre: Délai
+      mots: temps durée jours attendre combien recevoir
+      texte: Le délai annoncé pour obtenir le permis de conduire est de soixante jours.
+    - id: guichet
+      titre: Lieu de dépôt
+      mots: où déposer guichet bureau narsa adresse aller
+      texte: Le dossier du permis de conduire se dépose au service provincial de la sécurité routière.
+    - id: conditions
+      titre: Conditions
+      mots: âge ans minimum majeur droit catégorie moto camion
+      texte: Pour passer le permis de conduire, il faut être apte physiquement et mentalement et avoir l'âge minimum. Cet âge dépend de la catégorie du permis.
+    - id: categorie
+      titre: Nouvelle catégorie
+      mots: ajouter autre moto camion déjà permis étendre
+      texte: Pour ajouter une catégorie au permis de conduire, joignez une copie de votre permis. Après la réussite à l'examen, l'original est remis au service de la sécurité routière.
+    - id: points
+      titre: Permis annulé après perte des points
+      mots: solde zéro points retirés annulation repasser stage
+      texte: Si le permis de conduire est annulé après la perte de tous les points, il faut le reçu de remise de l'ancien permis. Si c'était un permis probatoire, il faut aussi l'attestation de stage de sécurité routière.
+    - id: residence
+      titre: Résidents à l'étranger et militaires
+      mots: mre vivre habiter france armée soldat certificat résidence
+      texte: Pour le permis de conduire, les Marocains résidant à l'étranger et les militaires en activité ajoutent un certificat de résidence de moins de trois mois.
+
+- id: permis_perte
+  titre: Permis de conduire perdu ou volé
+  source:
+    nom: Portail national Idarati, Agence nationale de la sécurité routière
+    url: https://www.idarati.ma/idarati-procedures/procedures/procedure/31e7e316-4f36-4f60-a68a-8e2295dcb5c5
+    consulte_le: "2026-12-27"
+  passages:
+    - id: pieces
+      titre: Pièces pour un duplicata
+      mots: perdu volé perdre voler double déclaration documents papiers
+      texte: Pour un permis de conduire perdu ou volé, il faut la demande de duplicata signée, la déclaration de perte ou de vol, une copie de la carte d'identité ou du passeport valable, un certificat médical de moins de trois mois, une photo sur fond bleu et le reçu de paiement.
+    - id: cout
+      titre: Coût du duplicata
+      mots: prix coûte tarif payer combien frais perdu volé
+      texte: Le duplicata d'un permis de conduire perdu ou volé coûte cent dirhams pour l'Agence nationale de la sécurité routière, plus des droits aux impôts qui dépendent du cas.
+    - id: delai
+      titre: Délai du duplicata
+      mots: temps durée jours attendre combien perdu volé
+      texte: Le délai annoncé pour le duplicata d'un permis de conduire perdu ou volé est de soixante jours.
+
+- id: permis_renouvellement
+  titre: Renouvellement du permis de conduire abîmé ou expiré
+  source:
+    nom: Portail national Idarati, Agence nationale de la sécurité routière
+    url: https://www.idarati.ma/idarati-procedures/procedures/procedure/e043c7c8-9793-401e-bbcb-20d5c25ba96a
+    consulte_le: "2026-12-27"
+  passages:
+    - id: pieces
+      titre: Pièces pour le renouvellement
+      mots: renouveler périmé abîmé déchiré carte plastique documents papiers refaire
+      texte: Pour renouveler un permis de conduire abîmé ou expiré, il faut la demande signée, le permis original, une copie de la carte d'identité ou du passeport valable, un certificat médical de moins de trois mois et le reçu de paiement.
+    - id: cout
+      titre: Coût du renouvellement
+      mots: prix coûte tarif payer combien frais renouveler périmé
+      texte: Renouveler un permis de conduire abîmé ou expiré coûte cent dirhams pour l'Agence nationale de la sécurité routière, plus des droits aux impôts.
+    - id: delai
+      titre: Délai du renouvellement
+      mots: temps durée jours attendre combien renouveler périmé
+      texte: Le délai annoncé pour renouveler le permis de conduire est de soixante jours.

@@ -1,0 +1,321 @@
+[
+ {
+  "intention": "question",
+  "q": "Quel est le tarif d'une carte nationale ?",
+  "passages": [
+   "cnie.cout"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.cout"
+   ],
+   "Pour la carte nationale d'identité, les droits de timbre sont de soixante-quinze dirhams, et de cinquante dirhams pour un enfant de moins de douze ans.",
+   "libre",
+   1230
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Combien de jours pour avoir ma CIN ?",
+  "passages": [
+   "cnie.delai"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.delai"
+   ],
+   "Le délai annoncé pour la carte nationale d'identité est de trente jours.",
+   "libre",
+   637
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Ma fille de huit ans peut avoir une carte d'identité, il faut quoi en plus ?",
+  "passages": [
+   "cnie.mineur"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie.mineur",
+    "cnie.pieces"
+   ],
+   "Il faut fournir une copie de la carte d’identité du représentant légal ainsi qu’un extrait d’acte de naissance, un certificat de résidence et une photo d’identité.",
+   "libre",
+   910
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "J'habite à Paris, où faire ma carte nationale ?",
+  "passages": [
+   "cnie_etranger.guichet"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   1009
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "J'ai égaré ma CNIE et je vis en Italie",
+  "passages": [
+   "cnie_etranger_renouvellement.perte"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "cnie_etranger_renouvellement.perte"
+   ],
+   "À l'étranger, si la carte nationale d'identité est perdue ou volée, faites une déclaration auprès du responsable de la carte, avec le certificat d'immatriculation consulaire et une photo récente, visage découvert et sans lunettes sombres.",
+   "libre",
+   1125
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Quels documents pour passer le permis ?",
+  "passages": [
+   "permis.pieces"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.pieces"
+   ],
+   "Pour passer le permis de conduire, il faut la demande d'examen signée, une copie de la carte d'identité ou du passeport valable, un certificat médical, une photo, le reçu de paiement, le contrat de formation et l'attestation de fin de formation.",
+   "libre",
+   1026
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Il faut voir un docteur pour le permis ?",
+  "passages": [
+   "permis.medical"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.medical"
+   ],
+   "Pour le permis de conduire, le certificat médical doit dater de moins de trois mois et être délivré par un médecin reconnu.",
+   "libre",
+   921
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "On m'a volé mon permis de conduire",
+  "passages": [
+   "permis_perte.pieces"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis_perte.pieces"
+   ],
+   "Pour un permis de conduire perdu ou volé, il faut la demande de duplicata signée, la déclaration de perte ou de vol, une copie de la carte d'identité ou du passeport valable, un certificat médical de moins de trois mois, une photo sur fond bleu et le reçu de paiement.",
+   "libre",
+   1094
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Mon permis est périmé, combien je vais payer ?",
+  "passages": [
+   "permis_renouvellement.cout"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis_renouvellement.cout"
+   ],
+   "Renouveler un permis de conduire abîmé ou expiré coûte cent dirhams pour l'Agence nationale de la sécurité routière, plus des droits aux impôts.",
+   "libre",
+   919
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "J'ai perdu tous mes points",
+  "passages": [
+   "permis.points"
+  ],
+  "obtenu": [
+   "motif",
+   "perte",
+   [],
+   "",
+   "",
+   1050
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Combien ça coûte ?",
+  "passages": [
+   "passeport.timbre"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.timbre"
+   ],
+   "Les droits de timbre sont de cinq cents dirhams, payés avec un timbre électronique.",
+   "libre",
+   1020
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "La photo du passeport, elle fait quelle taille ?",
+  "passages": [
+   "passeport.photo"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.photo"
+   ],
+   "La photo doit être récente, au format trente-cinq sur quarante-cinq millimètres, sur un fond blanc, bleu ou gris.",
+   "libre",
+   1175
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Et pour le permis ?",
+  "avant": "Combien coûte le passeport ?",
+  "passages": [
+   "permis.cout"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis.cout"
+   ],
+   "Pour passer le permis de conduire, il faut payer deux cent cinquante dirhams à l'Agence nationale de la sécurité routière, plus des droits aux impôts.",
+   "libre",
+   956
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Et combien de temps ?",
+  "avant": "Comment renouveler mon permis de conduire ?",
+  "passages": [
+   "permis_renouvellement.delai"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "permis_renouvellement.delai"
+   ],
+   "Le délai annoncé pour renouveler le permis de conduire est de soixante jours.",
+   "libre",
+   895
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Où je dépose mon dossier de passeport ?",
+  "passages": [
+   "passeport.guichet"
+  ],
+  "obtenu": [
+   "question",
+   null,
+   [
+    "passeport.guichet"
+   ],
+   "Le dossier se dépose à l'annexe administrative ou au caïdat.",
+   "libre",
+   831
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Combien coûte une carte grise ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   766
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Comment obtenir un acte de mariage ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   977
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Quelle est l'amende pour excès de vitesse ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   655
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Le permis marocain est valable en Espagne ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   861
+  ]
+ },
+ {
+  "intention": "question",
+  "q": "Quels sont les horaires du commissariat ?",
+  "passages": [],
+  "obtenu": [
+   "question",
+   null,
+   [],
+   "",
+   "",
+   805
+  ]
+ }
+]
