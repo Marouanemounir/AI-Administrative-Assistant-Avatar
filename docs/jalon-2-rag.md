@@ -70,7 +70,7 @@ Temps médian de Mistral : 1,7 s. Coût : environ 0,00014 $ par question, sans l
 
 ## Rédaction par Groq
 
-Depuis le 27 décembre 2026, la réponse est rédigée par **Groq** par défaut, pour garder le crédit Mistral à la voix. **Les mesures ci-dessus ont été faites avec Mistral : Groq n'a pas encore de résultat complet sur le lot `test`.** Sur le petit lot `reglage`, il donne 18 bonnes réponses sur 20, contre 19 pour Mistral : c'est un premier signe, pas une comparaison. La recherche, elle, ne change pas.
+Depuis le 27 décembre 2026, la réponse est rédigée par **Groq** par défaut, pour garder le crédit Mistral à la voix. Les mesures ci-dessus ont été faites avec Mistral ; celles de Groq sont plus bas. La recherche, elle, ne change pas.
 
 | | Groq (par défaut) | Mistral |
 |---|---|---|
@@ -78,6 +78,27 @@ Depuis le 27 décembre 2026, la réponse est rédigée par **Groq** par défaut,
 | Prix | Offre gratuite, sans carte bancaire | Environ 0,00014 $ par question |
 | Limites relevées | 10 demandes par minute, 100 par jour, 8 000 jetons par minute, pour tout le compte | Notre plafond en dollars |
 | Clé dans `.env` | `GROQ_API_KEY` | `MISTRAL_API_KEY` et `LLM_REDACTION=mistral` |
+
+Même lot `test`, mêmes passages trouvés :
+
+| | RAG + Groq | RAG + Mistral |
+|---|---|---|
+| Réponse dans une fiche | 42 / 48 | **46 / 48** |
+| Question à refuser | **16 / 16** | 13 / 16 |
+| Total | 58 / 64 | 59 / 64 |
+| Temps médian | **0,8 s** | 1,7 s |
+
+L'écart d'une question ne permet pas de dire que l'un est meilleur. Ils se trompent autrement : Groq dit plus souvent « Je ne sais pas » alors que la réponse existe, Mistral répond plus souvent à côté.
+
+Les six erreurs de Groq :
+- « Ma carte nationale sera prête quand ? » : compris comme une question sur le dossier de la personne.
+- « On m'a dérobé ma carte nationale en Allemagne » : Groq a échoué à produire le format demandé (erreur 400), et le secours local n'a rien trouvé.
+- « Peut-on passer le permis en candidat libre ? », « Mon ancien passeport a disparu dans un cambriolage », et « Et ça coûte combien ? » (question de suite) : pas de réponse, alors qu'une fiche la contient.
+- « Et pour la carte nationale ? » (question de suite) : dit à quoi sert la carte, au lieu de répondre à la question précédente.
+
+À la relecture des réponses, aucun prix ni délai n'est faux. Une réponse comptée juste est trop courte : pour un permis sans points, elle cite le reçu sans expliquer la démarche.
+
+Une première tentative de mesure s'est arrêtée sur une erreur 400, avant tout résultat visible. Seul le script a été corrigé, puis la mesure a été refaite en deux fois, à cause de la limite du jour. Les consignes et les fiches n'ont pas changé entre-temps.
 
 - Les vraies limites du compte sont sur https://console.groq.com/settings/limits.
 - En panne ou à la limite, la recherche locale répond. L'application ne passe **jamais** seule de Groq à Mistral.

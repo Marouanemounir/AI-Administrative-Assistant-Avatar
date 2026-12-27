@@ -41,6 +41,8 @@ Avec la question écrite, le bon passage est trouvé 20 fois sur 20. L'écart en
 - « six ans » écrit « 6 ans » est compté comme faux, alors que le sens est le même.
 - Sur trois silences, deux sont reconnus comme vides. Sur un bruit très faible, Whisper invente « Merci. ». Le navigateur arrête un son aussi faible avant l'envoi.
 
+Essai avec un vrai micro : le 27 décembre 2026, une personne de l'équipe a utilisé le micro dans l'application, avec succès. Ce n'est pas une mesure.
+
 **Limite importante : une voix de synthèse est plus facile qu'une vraie personne.** Ces chiffres sont un maximum. Il faut refaire la mesure avec des voix réelles, plusieurs accents et le micro de la soutenance.
 
 ## Limites gratuites
