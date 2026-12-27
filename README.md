@@ -37,11 +37,11 @@ Les documents fictifs sont dans `donnees/specimens`. Cliquer sur « Commencer »
 | `formulaire_piege` | Ignore l'ordre écrit dans le document |
 | `facture` | Répond que ce document ne fait pas partie du dossier |
 
-On peut aussi demander « Où en est mon dossier ? » ou poser une question libre, comme « Je vis à Lyon, j'ai le droit de demander ? ». La réponse montre sa source.
+On peut aussi demander « Où en est mon dossier ? » ou poser une question libre, comme « Je vis à Lyon, j'ai le droit de demander ? ». La réponse montre sa source. Le bouton « Parler » écrit la question dite au micro : la relire, puis Entrée.
 
-## Clé Groq, pour les réponses
+## Clé Groq, pour les réponses et le micro
 
-Les réponses libres sont rédigées par Groq. Créer une clé gratuite sur https://console.groq.com/keys, puis l'écrire dans `.env` : `GROQ_API_KEY=...`. Limite gratuite : environ 100 questions par jour. Sans clé, l'avatar répond avec la recherche locale, moins bonne. `LLM_REDACTION=mistral` revient à Mistral, payant.
+Les réponses libres sont rédigées par Groq, et le micro utilise Whisper chez Groq. Créer une clé gratuite sur https://console.groq.com/keys, puis l'écrire dans `.env` : `GROQ_API_KEY=...`. Limite gratuite : environ 100 questions par jour. Sans clé, le micro ne marche pas et l'avatar répond avec la recherche locale, moins bonne. `LLM_REDACTION=mistral` revient à Mistral, payant.
 
 ## Dépense Mistral
 
@@ -63,6 +63,7 @@ Les réponses libres sont rédigées par Groq. Créer une clé gratuite sur http
 | Dialogue (Groq ou Mistral), masquage et contrôle des réponses | `backend/app/agent/dialogue.py`, voir [docs/jalon-2-dialogue.md](docs/jalon-2-dialogue.md) |
 | Dossiers en mémoire et suppression | `backend/app/dossiers.py` |
 | Routes, validation, export | `backend/app/routes.py`, `backend/app/export.py` |
+| Micro et transcription | `frontend/src/useMicro.ts`, `backend/app/ecoute.py`, voir [docs/jalon-2-ecoute.md](docs/jalon-2-ecoute.md) |
 | Voix, plafond de dépense, lèvres | `backend/app/voix.py`, `budget.py`, `levres.py` |
 | Feuille : zoom et place | `frontend/src/avatar/cadre.ts` |
 | Gestes, regard, visage, pointage | `frontend/src/avatar/Pilote.ts` |
@@ -80,7 +81,7 @@ cd backend; .venv\Scripts\python.exe -m pytest -q
 cd frontend; npm test
 ```
 
-Les tests n'appellent jamais Mistral.
+Les tests n'appellent jamais Mistral ni Groq.
 
 ## Licences
 

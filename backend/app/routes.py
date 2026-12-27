@@ -5,8 +5,8 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Response, UploadFile
 
-from . import agent, export
-from .contrats import ChoixMotif, ChoixType, Correction, DossierVue, Question, Tour, Validation
+from . import agent, ecoute, export
+from .contrats import ChoixMotif, ChoixType, Correction, DossierVue, Question, Tour, Transcription, Validation
 from .dossiers import MAX_DOCUMENTS, RESERVE, Dossier, Trop, corrigeable
 from .perception import extraire, image
 from .regles import SEUIL
@@ -113,6 +113,22 @@ def corriger(d: DossierDep, champ_id: str, c: Correction) -> Tour:
         x.valeur, x.confiance, x.corrige = valeur, 1, True
         d.change()
         return agent.agir(d, {"type": "correction"})
+
+
+@routes.post("/{id_}/ecoute", max_body_size=ecoute.OCTETS_MAX + 4096)
+def ecouter(d: DossierDep, son: UploadFile) -> Transcription:
+    """Écrit la question dite au micro. Rien n'est demandé à l'avatar : la personne relit puis envoie."""
+    octets = son.file.read(ecoute.OCTETS_MAX + 1)
+    if len(octets) > ecoute.OCTETS_MAX:
+        raise HTTPException(413, "Enregistrement trop long. Posez une question plus courte.")
+    try:
+        return Transcription(texte=ecoute.transcrire(octets))
+    except ecoute.SonRefuse as e:
+        raise HTTPException(422, str(e)) from None
+    except ecoute.RienEntendu:
+        raise HTTPException(422, "Je n'ai pas entendu de question. Rapprochez-vous du micro, puis réessayez.") from None
+    except ecoute.EcouteIndisponible as e:
+        raise HTTPException(503, f"Le micro ne marche pas pour l'instant ({e}). Écrivez votre question.") from None
 
 
 @routes.post("/{id_}/questions")

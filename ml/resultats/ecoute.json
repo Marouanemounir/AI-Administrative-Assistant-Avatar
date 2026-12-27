@@ -1,0 +1,413 @@
+{
+ "modele": "whisper-large-v3",
+ "voix": "Piper siwis",
+ "bruit_db": 10,
+ "graine": 7,
+ "silences": [
+  "",
+  "Merci.",
+  ""
+ ],
+ "questions": [
+  {
+   "cas": "calme",
+   "dit": "Je n'ai pas de carte d'identité, qu'est-ce que je dois préparer ?",
+   "entendu": "Je n'ai pas de carte d'identité. Qu'est-ce que je dois préparer ?",
+   "erreurs": 0,
+   "mots": 15,
+   "ms": 1286,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Je n'ai pas de carte d'identité, qu'est-ce que je dois préparer ?",
+   "entendu": "Je n'ai pas de carte d'identité. Qu'est-ce que je dois préparer ?",
+   "erreurs": 0,
+   "mots": 15,
+   "ms": 1246,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "La carte nationale d'un petit de six ans, c'est moins cher ?",
+   "entendu": "La carte nationale d'un petit de 6 ans, c'est moins cher ?",
+   "erreurs": 1,
+   "mots": 13,
+   "ms": 1052,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "La carte nationale d'un petit de six ans, c'est moins cher ?",
+   "entendu": "La carte nationale d'un petit de 6 ans, c'est moins cher.",
+   "erreurs": 1,
+   "mots": 13,
+   "ms": 1107,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Je vais à quelle administration pour ma CNIE ?",
+   "entendu": "Je vais à quelle administration pour McKinney ?",
+   "erreurs": 2,
+   "mots": 8,
+   "ms": 873,
+   "trouve_ecrit": true,
+   "trouve_dit": false
+  },
+  {
+   "cas": "bruit",
+   "dit": "Je vais à quelle administration pour ma CNIE ?",
+   "entendu": "Je vais à quelle administration pour ma CNIE ?",
+   "erreurs": 0,
+   "mots": 8,
+   "ms": 1003,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Je viens d'obtenir la nationalité, comment prouver ça pour ma carte ?",
+   "entendu": "Je viens d'obtenir la nationalité, comment prouver ça pour ma carte ?",
+   "erreurs": 0,
+   "mots": 12,
+   "ms": 1729,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Je viens d'obtenir la nationalité, comment prouver ça pour ma carte ?",
+   "entendu": "Je viens d'obtenir la nationalité, comment prouver ça pour ma carte ?",
+   "erreurs": 0,
+   "mots": 12,
+   "ms": 1214,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Je réside en Belgique, quels papiers pour ma carte nationale ?",
+   "entendu": "Je réside en Belgique. Quel papier pour ma carte nationale ?",
+   "erreurs": 2,
+   "mots": 10,
+   "ms": 1229,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Je réside en Belgique, quels papiers pour ma carte nationale ?",
+   "entendu": "Je réside en Belgique. Quel papier pour ma carte nationale ?",
+   "erreurs": 2,
+   "mots": 10,
+   "ms": 882,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Quel fond pour la photo de la carte nationale au consulat ?",
+   "entendu": "Quel fonds pour la photo de la carte nationale au consulat ?",
+   "erreurs": 1,
+   "mots": 11,
+   "ms": 1112,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Quel fond pour la photo de la carte nationale au consulat ?",
+   "entendu": "Quel fond pour la photo de la carte nationale au consulat ?",
+   "erreurs": 0,
+   "mots": 11,
+   "ms": 1240,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Ma carte nationale est arrivée à échéance et je vis à Montréal",
+   "entendu": "Ma carte nationale est arrivée à échéance et je vis à Montréal.",
+   "erreurs": 0,
+   "mots": 12,
+   "ms": 1183,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Ma carte nationale est arrivée à échéance et je vis à Montréal",
+   "entendu": "Ma carte nationale est arrivée à échéance et je vis à Montréal.",
+   "erreurs": 0,
+   "mots": 12,
+   "ms": 1070,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "On m'a dérobé ma carte nationale en Allemagne",
+   "entendu": "On m'a dérobé ma carte nationale en Allemagne.",
+   "erreurs": 0,
+   "mots": 9,
+   "ms": 1227,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "On m'a dérobé ma carte nationale en Allemagne",
+   "entendu": "On m'a dérobé ma carte nationale en Allemagne.",
+   "erreurs": 0,
+   "mots": 9,
+   "ms": 1382,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Je voudrais apprendre à conduire, quel dossier faut-il ?",
+   "entendu": "Je voudrais apprendre à conduire. Quel dossier faut-il ?",
+   "erreurs": 0,
+   "mots": 9,
+   "ms": 2655,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Je voudrais apprendre à conduire, quel dossier faut-il ?",
+   "entendu": "Je voudrais apprendre à conduire. Quel dossier faut-il ?",
+   "erreurs": 0,
+   "mots": 9,
+   "ms": 1850,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Couleur de l'arrière-plan pour la photo du permis ?",
+   "entendu": "Couleur de l'arrière-plan pour la photo du permis ?",
+   "erreurs": 0,
+   "mots": 10,
+   "ms": 1823,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Couleur de l'arrière-plan pour la photo du permis ?",
+   "entendu": "Couleur de l'arrière-plan pour la photo du permis.",
+   "erreurs": 0,
+   "mots": 10,
+   "ms": 1632,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Je recevrai mon premier permis dans combien de temps ?",
+   "entendu": "Je recevrai mon premier permis dans combien de temps ?",
+   "erreurs": 0,
+   "mots": 9,
+   "ms": 1497,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Je recevrai mon premier permis dans combien de temps ?",
+   "entendu": "Je recevrai mon premier permis dans combien de temps ?",
+   "erreurs": 0,
+   "mots": 9,
+   "ms": 1365,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "À partir de quel âge peut-on conduire ?",
+   "entendu": "À partir de quel âge peut-on conduire ?",
+   "erreurs": 0,
+   "mots": 8,
+   "ms": 1749,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "À partir de quel âge peut-on conduire ?",
+   "entendu": "A partir de quel âge peut-on conduire ?",
+   "erreurs": 0,
+   "mots": 8,
+   "ms": 2158,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Plus aucun point sur mon permis, comment le récupérer ?",
+   "entendu": "Plus aucun point sur mon permis, comment le récupérer ?",
+   "erreurs": 0,
+   "mots": 9,
+   "ms": 1718,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Plus aucun point sur mon permis, comment le récupérer ?",
+   "entendu": "Plus aucun point sur mon permis, comment le récupérer ?",
+   "erreurs": 0,
+   "mots": 9,
+   "ms": 2258,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "J'ai égaré mon permis, je fais quoi ?",
+   "entendu": "J'ai égaré mon permis, je fais quoi ?",
+   "erreurs": 0,
+   "mots": 8,
+   "ms": 1818,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "J'ai égaré mon permis, je fais quoi ?",
+   "entendu": "J'ai égaré mon permis ? Je fais quoi ?",
+   "erreurs": 0,
+   "mots": 8,
+   "ms": 1410,
+   "trouve_ecrit": true,
+   "trouve_dit": false
+  },
+  {
+   "cas": "calme",
+   "dit": "J'attends combien pour le double de mon permis perdu ?",
+   "entendu": "J'attends combien pour le double de mon permis perdu ?",
+   "erreurs": 0,
+   "mots": 10,
+   "ms": 1460,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "J'attends combien pour le double de mon permis perdu ?",
+   "entendu": "J'attends combien pour le double de mon permis perdu ?",
+   "erreurs": 0,
+   "mots": 10,
+   "ms": 1903,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Dois-je rendre mon vieux permis pour avoir le nouveau ?",
+   "entendu": "Dois-je rendre mon vieux permis pour avoir le nouveau ?",
+   "erreurs": 0,
+   "mots": 10,
+   "ms": 1328,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Dois-je rendre mon vieux permis pour avoir le nouveau ?",
+   "entendu": "Dois-je rendre mon vieux permis pour avoir le nouveau ?",
+   "erreurs": 0,
+   "mots": 10,
+   "ms": 1732,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Je mets quoi dans mon dossier de passeport ?",
+   "entendu": "Je mets quoi dans mon dossier de passeport ?",
+   "erreurs": 0,
+   "mots": 8,
+   "ms": 1200,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Je mets quoi dans mon dossier de passeport ?",
+   "entendu": "Je mets quoi dans mon dossier de passeport ?",
+   "erreurs": 0,
+   "mots": 8,
+   "ms": 1052,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Sur la photo du passeport, je peux mettre un mur gris derrière ?",
+   "entendu": "Sur la photo du passeport, je peux mettre un mur gris derrière.",
+   "erreurs": 0,
+   "mots": 12,
+   "ms": 1226,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Sur la photo du passeport, je peux mettre un mur gris derrière ?",
+   "entendu": "Sur la photo du passeport, je peux mettre un mur gris derrière",
+   "erreurs": 0,
+   "mots": 12,
+   "ms": 1935,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Une carte d'identité périmée suffit pour demander un passeport ?",
+   "entendu": "Une carte d'identité périmée suffit pour demander un passeport ?",
+   "erreurs": 0,
+   "mots": 10,
+   "ms": 1137,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Une carte d'identité périmée suffit pour demander un passeport ?",
+   "entendu": "Une carte d'identité périmée suffit pour demander un passeport,",
+   "erreurs": 0,
+   "mots": 10,
+   "ms": 1302,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "calme",
+   "dit": "Un Marocain installé au Canada peut demander un passeport ?",
+   "entendu": "Un Marocain installé au Canada peut demander un passeport,",
+   "erreurs": 0,
+   "mots": 9,
+   "ms": 1418,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  },
+  {
+   "cas": "bruit",
+   "dit": "Un Marocain installé au Canada peut demander un passeport ?",
+   "entendu": "Un Marocain installé au Canada peut demander un passeport,",
+   "erreurs": 0,
+   "mots": 9,
+   "ms": 1079,
+   "trouve_ecrit": true,
+   "trouve_dit": true
+  }
+ ]
+}

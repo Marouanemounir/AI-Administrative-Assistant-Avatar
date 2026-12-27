@@ -1,4 +1,4 @@
-import type { Comportement, Demande, Dossier, Motif, Tour, TypeChoisi } from './contrat'
+import type { Comportement, Demande, Dossier, Motif, Tour, Transcription, TypeChoisi } from './contrat'
 
 export class ErreurApi extends Error {
   constructor(message: string, readonly code: number) { super(message) }
@@ -35,6 +35,11 @@ export const api = {
   identifier: (id: string, doc: string, type: TypeChoisi) => json<Tour>(appeler(`/api/dossiers/${id}/documents/${doc}`, corps('PATCH', { type }))),
   corriger: (id: string, champ: string, valeur: string) => json<Tour>(appeler(`/api/dossiers/${id}/champs/${encodeURIComponent(champ)}`, corps('PATCH', { valeur }))),
   demander: (id: string, texte: string) => json<Tour>(appeler(`/api/dossiers/${id}/questions`, corps('POST', { texte }))),
+  ecouter: (id: string, son: Blob) => {
+    const f = new FormData()
+    f.append('son', son, 'question')
+    return json<Transcription>(appeler(`/api/dossiers/${id}/ecoute`, { method: 'POST', body: f }))
+  },
   valider: (id: string, version: number, points: number) =>
     json<Tour>(appeler(`/api/dossiers/${id}/validation`, corps('POST', { version, confirmations: Array(points).fill(true) }))),
   export: (id: string, format: 'pdf' | 'json') => `/api/dossiers/${id}/export?format=${format}`,

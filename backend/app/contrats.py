@@ -163,6 +163,10 @@ class ChoixMotif(BaseModel):
     motif: Motif
 
 
+class Transcription(BaseModel):
+    texte: str
+
+
 class Question(BaseModel):
     texte: str = Field(min_length=1, max_length=300)
 

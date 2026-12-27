@@ -72,7 +72,7 @@ Les cinq couches du cahier des charges sont présentes : perception, intelligenc
 | Agent | LangGraph | États explicites, pause pour validation humaine | Boucle Python avec appels d'outils |
 | LLM | Groq, `openai/gpt-oss-120b` ; Mistral `mistral-small-2603` au choix | Gratuit, format de réponse garanti, garde le crédit Mistral pour la voix | Mode guidé sans LLM |
 | RAG | Embeddings `multilingual-e5-small` en mémoire, comparés à BM25 et à l'hybride (`docs/jalon-2-rag.md`) | Multilingue, léger et local ; 44 passages ne demandent pas de base vectorielle | BM25 seul |
-| STT | `voxtral-mini-transcribe-3-1` (Mistral) | Même clé, vocabulaire métier ajoutable | faster-whisper local, puis clavier |
+| STT | `whisper-large-v3` (Groq) | Gratuit, vocabulaire métier ajoutable, voir [jalon-2-ecoute.md](jalon-2-ecoute.md) | Clavier. faster-whisper local reste possible |
 | TTS | `voxtral-mini-tts-3-1` (Mistral), sortie WAV | Voix prédéfinies, balises d'émotion | Piper en local |
 | Lip-sync | Rhubarb, mode phonétique | Prévu pour les langues autres que l'anglais ; ses formes A à H sont à convertir en visèmes VRM | Ouverture selon le volume |
 | Avatar | React Three Fiber + three-vrm | Recommandé par le sujet, tourne dans le navigateur | Avatar VRM avec gestes simples |
@@ -270,8 +270,8 @@ Les fichiers Mixamo bruts ne vont pas dans un dépôt Git public : noter leur no
 
 ### 7.4 L'écouter
 
-1. L'utilisateur maintient un bouton pour parler. C'est plus fiable qu'une écoute permanente dans une salle bruyante.
-2. Le navigateur envoie l'audio au backend, qui appelle Voxtral avec un vocabulaire métier : CNIE, timbre, certificat de résidence.
+1. L'utilisateur clique pour parler, puis clique quand il a fini. C'est plus fiable qu'une écoute permanente dans une salle bruyante.
+2. Le navigateur envoie l'audio au backend, qui appelle Whisper chez Groq avec un vocabulaire métier : CNIE, timbre, certificat de résidence.
 3. Le texte reconnu s'affiche et peut être corrigé.
 4. Appuyer sur le bouton pendant que l'avatar parle coupe sa réponse.
 

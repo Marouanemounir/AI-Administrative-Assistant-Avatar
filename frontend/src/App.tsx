@@ -4,6 +4,7 @@ import { Scene, type Page } from './avatar/Scene'
 import type { Champ, Citation, Demande, Document, Dossier, Tour } from './contrat'
 import { LISTE, PAGE } from './document'
 import { PanneauDossier } from './Dossier'
+import { DUREE_MAX, useMicro } from './useMicro'
 import { useVoix } from './useVoix'
 
 const CLE = 'dossier' // seulement l'identifiant : les données restent sur le serveur
@@ -21,7 +22,20 @@ export function App() {
   const v = useVoix(setAffiche)
   const { dire, couper, designer, setErreur, setSousTitre } = v
 
+  const id = dossier?.id ?? ''
+  const champ = useRef<HTMLInputElement>(null)
+  const micro = useMicro(useCallback(async (son: Blob) => {
+    try {
+      setQuestion((await api.ecouter(id, son)).texte)
+      champ.current?.focus() // relire, corriger, puis Entrée
+    } catch (e) {
+      setErreur(e instanceof Error ? e.message : 'Le micro ne marche pas. Écrivez votre question.')
+    }
+  }, [id, setErreur]), setErreur)
+  const { annuler: fermerMicro } = micro
+
   const oublier = useCallback(() => {
+    fermerMicro()
     sessionStorage.removeItem(CLE)
     couper()
     setDossier(null)
@@ -30,7 +44,7 @@ export function App() {
     setAvertissement(null)
     setSousTitre('')
     dernieres.current = []
-  }, [couper, setSousTitre])
+  }, [couper, fermerMicro, setSousTitre])
 
   // Après un rechargement de la page, on retrouve son dossier
   useEffect(() => {
@@ -43,6 +57,7 @@ export function App() {
 
   const agir = useCallback(async (message: string, action: () => Promise<Tour>) => {
     couper()
+    fermerMicro()
     setErreur(null)
     setTravail(message)
     try {
@@ -60,9 +75,8 @@ export function App() {
     } finally {
       setTravail(null)
     }
-  }, [couper, dire, oublier, setErreur])
+  }, [couper, dire, fermerMicro, oublier, setErreur])
 
-  const id = dossier?.id ?? ''
   const deposer = useCallback((f: File[]) => agir(f.length > 1 ? `Lecture de ${f.length} documents…` : 'Lecture du document…', () => api.deposer(id, f)), [agir, id])
   const pret = useCallback(() => setAvatar('pret'), [])
   const echec = useCallback(() => setAvatar('erreur'), [])
@@ -116,14 +130,18 @@ export function App() {
         </div>
         <form className="question" onSubmit={(e) => { e.preventDefault(); const t = question.trim(); if (t) { setQuestion(''); void agir('Je cherche…', () => api.demander(id, t)) } }}>
           <label>Votre question
-            <input value={question} maxLength={300} disabled={!dossier} placeholder="Où en est mon dossier ?" onChange={(e) => setQuestion(e.target.value)} />
+            <input ref={champ} value={question} maxLength={300} disabled={!dossier} readOnly={micro.phase !== 'repos'} placeholder="Où en est mon dossier ?" onChange={(e) => setQuestion(e.target.value)} />
           </label>
-          <button disabled={!dossier || !!travail || !question.trim()}>Demander</button>
+          <button type="button" ref={micro.bouton} className={micro.phase === 'ecoute' ? 'micro ouvert' : 'micro'} disabled={!dossier || !!travail || micro.phase === 'ouvre' || micro.phase === 'transcrit'}
+            onClick={() => { if (micro.phase === 'ecoute') micro.finir(); else { couper(); setErreur(null); void micro.commencer() } }}>
+            {{ repos: 'Parler', ouvre: 'Micro…', ecoute: 'J’ai fini', transcrit: 'J’écris…' }[micro.phase]}
+          </button>
+          <button disabled={!dossier || !!travail || micro.phase !== 'repos' || !question.trim()}>Demander</button>
           <button type="button" disabled={!parle && !dernieres.current.length} onClick={() => (parle ? couper() : void dire(dernieres.current))}>
             {v.phase === 'prepare' ? 'Annuler la voix' : parle ? 'Couper la parole' : 'Réécouter'}
           </button>
-          <p className="aide">Votre question peut être envoyée à un service d’IA en ligne (Groq ou Mistral) : n’y écrivez aucune donnée personnelle.</p>
-          <p className="etat" role="status">{v.phase === 'prepare' ? 'La voix se prépare…' : v.voix}</p>
+          <p className="aide">Vos questions et votre voix peuvent être envoyées à un service d’IA en ligne (Groq ou Mistral) : ne donnez aucune donnée personnelle.</p>
+          <p className="etat" role="status">{micro.phase === 'ecoute' ? `Je vous écoute. Encore ${DUREE_MAX - micro.secondes} s.` : v.phase === 'prepare' ? 'La voix se prépare…' : v.voix}</p>
         </form>
       </div>
       <aside aria-label="Dossier">

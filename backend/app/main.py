@@ -48,6 +48,7 @@ def sante():
     return {"mistral": bool(r.get("MISTRAL_API_KEY")), "depense_usd": budget.depense(), "plafond_usd": budget.plafond(r),
             "voix_locale": voix.PIPER.exists(), "rhubarb": bool(levres.executable()),
             "classification": "image et texte" if modele.pret() else "titres", "dialogue": dialogue.service(r) if r.get(f"{dialogue.service(r).upper()}_API_KEY") else "fiche",
+            "ecoute": "groq" if r.get("GROQ_API_KEY") else "clavier",
             "recherche": "sens" if connaissances.vecteurs.pret() else "mots",
             "champs": "modèle et libellés" if champs.pret() else "libellés"}
 

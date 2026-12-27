@@ -25,12 +25,15 @@ main { height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) clam
 .source { font-size: .9rem; font-weight: 400; }
 .source summary { cursor: pointer; }
 .source blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid #7f9798; }
-.question { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .5rem .8rem; align-items: end; padding: .9rem 1.2rem; color: var(--papier); background: var(--encre); }
+.question { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: .5rem .8rem; align-items: end; padding: .9rem 1.2rem; color: var(--papier); background: var(--encre); }
 .question label { font-size: .9rem; }
 .question input { color: var(--papier); background: #1e4b52; border-color: #6d9395; }
 .question input::placeholder { color: #a9c3c2; opacity: 1; }
 .question button { color: var(--papier); border-color: #b7cfcd; }
 .question button:hover:not(:disabled) { background: #1e4b52; }
+.question .micro { min-width: 6.2rem; }
+/* Le fond monte avec la voix : on voit que le micro entend */
+.question .micro.ouvert, .question .micro.ouvert:hover { color: var(--encre); border-color: var(--surligneur); background: linear-gradient(to top, var(--surligneur) var(--niveau, 0%), #fff3b8 var(--niveau, 0%)); }
 .question .aide { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: #b7cfcd; }
 .etat { grid-column: 1 / -1; min-height: 1.3rem; font-size: .85rem; color: #b7cfcd; }
 
@@ -94,6 +97,6 @@ summary { cursor: pointer; min-height: 2rem; }
   .scene { position: sticky; top: 0; z-index: 2; height: var(--scene); }
   .sous-titre { position: sticky; top: var(--scene); z-index: 2; min-height: 3.6rem; padding: .5rem .9rem; font-size: 1.02rem; background: var(--papier); border-bottom: 1px solid var(--trait); }
   .question { grid-template-columns: 1fr 1fr; }
-  .question label { grid-column: 1 / -1; }
+  .question label, .question button:last-of-type { grid-column: 1 / -1; }
   aside { border: 0; overflow: visible; }
 }

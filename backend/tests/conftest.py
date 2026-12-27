@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from app import budget, voix
+from app import budget, ecoute, voix
 from app.agent import dialogue
 from app.dossiers import RESERVE
 
@@ -17,6 +17,7 @@ def isole(monkeypatch, tmp_path):
     monkeypatch.setattr(budget, "FICHIER", tmp_path / "local/depenses.json")
     monkeypatch.setattr(voix, "CACHE", tmp_path / "voix")
     monkeypatch.setattr(dialogue, "reglages", dict)  # sans clé : la recherche locale répond
+    monkeypatch.setattr(ecoute, "reglages", dict)
     monkeypatch.setattr(voix.httpx, "post", interdit)
     yield
     for id_ in list(RESERVE.tous):

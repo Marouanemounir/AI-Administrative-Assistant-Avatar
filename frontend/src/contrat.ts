@@ -50,3 +50,5 @@ export interface Dossier {
   journal: Appel[]
 }
 export interface Tour { dossier: Dossier; phrases: Demande[]; citations: Citation[]; avertissement: string | null }
+
+export interface Transcription { texte: string }
