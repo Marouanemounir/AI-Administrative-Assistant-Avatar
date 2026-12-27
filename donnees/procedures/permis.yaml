@@ -1,0 +1,233 @@
+# Fiche écrite par l'équipe à partir de deux pages arabes officielles : renouvellement, et perte ou vol. À relire par une personne qui lit l'arabe.
+# Le premier permis (examen, auto-école) n'est pas vérifié. Le montant des droits versés aux impôts n'est pas écrit sur ces pages.
+# origine « officielle » : exigence écrite sur la page source. origine « projet » : contrôle ajouté par l'équipe.
+# Les phrases sont dites par l'avatar et partent vers le service vocal : ne jamais y mettre une valeur lue.
+# Les passages de recherche sont dans donnees/connaissances/permis.yaml.
+id: permis
+titre: Permis de conduire, renouvellement ou duplicata
+nom: dossier de permis de conduire
+de: du permis de conduire
+demande: Dossier de renouvellement ou de duplicata du permis de conduire
+accueil: Bonjour ! Je vous aide à préparer votre dossier de permis de conduire.
+question_motif: Est-ce pour renouveler un permis abîmé ou expiré, ou pour un permis perdu ou volé ?
+rappel_motif: "Dites-moi d'abord le motif : renouvellement, ou permis perdu ou volé ?"
+phrase_complet: Votre dossier est complet. J'ai prérempli la fiche de la demande.
+titre_brouillon: Fiche de la demande, préremplie
+source:
+  nom: Portail national Idarati, Agence nationale de la sécurité routière
+  url: https://www.idarati.ma/idarati-procedures/procedures/procedure/e043c7c8-9793-401e-bbcb-20d5c25ba96a
+  consulte_le: "2026-12-27"
+# Page officielle propre à un motif, quand elle change
+sources:
+  perte:
+    nom: Portail national Idarati, Agence nationale de la sécurité routière
+    url: https://www.idarati.ma/idarati-procedures/procedures/procedure/31e7e316-4f36-4f60-a68a-8e2295dcb5c5
+    consulte_le: "2026-12-27"
+motifs:
+  renouvellement: Permis abîmé ou expiré
+  perte: Permis perdu ou volé
+# Noms des documents dans cette démarche, quand ils changent
+libelles:
+  formulaire: Demande de renouvellement ou duplicata
+  timbre: Reçu de paiement
+  passeport: Passeport
+
+consigne:
+  dossier: renouvellement ou de duplicata du permis de conduire marocain
+  autres: le passeport et la carte nationale d'identité
+  annonce: annonce sa démarche de permis (« je veux renouveler mon permis »)
+  jamais: Jamais pour un passeport, une carte, un premier permis ou des points perdus
+  sujet: le permis de conduire, pour le motif choisi, et non sur l'examen du premier permis
+
+pieces:
+  - id: formulaire
+    types: [formulaire]
+    libelle: Demande signée
+    origine: officielle
+    phrase: Il manque la demande de renouvellement ou de duplicata, signée.
+  - id: identite
+    types: [cnie, passeport]
+    libelle: Carte d'identité ou passeport
+    origine: officielle
+    phrase: Il manque la copie de votre carte d'identité, ou de votre passeport.
+  - id: certificat_medical
+    types: [certificat_medical]
+    libelle: Certificat médical récent
+    origine: officielle
+    phrase: Il manque le certificat médical.
+  - id: recu
+    types: [timbre]
+    libelle: Reçu de paiement
+    origine: officielle
+    phrase: Il manque le reçu de paiement.
+  - id: permis
+    types: [permis]
+    libelle: Permis original
+    origine: officielle
+    motifs: [renouvellement]
+    phrase: Il manque votre permis de conduire actuel.
+  - id: photo_identite
+    types: [photo_identite]
+    libelle: Photo sur fond bleu
+    origine: officielle
+    motifs: [perte]
+    phrase: Il manque votre photo d'identité, sur fond bleu.
+  - id: declaration_perte
+    types: [declaration_perte]
+    libelle: Déclaration de perte ou de vol
+    origine: officielle
+    motifs: [perte]
+    phrase: Il manque la déclaration de perte ou de vol.
+
+regles:
+  - id: P1
+    controle: present
+    champs: [formulaire.signature]
+    origine: officielle
+    libelle: La demande est signée
+    phrase: Il manque votre signature, juste ici.
+  - id: P2
+    controle: non_expire
+    champs: [cnie.date_expiration]
+    origine: officielle
+    libelle: La carte d'identité est valable
+    phrase: Votre carte d'identité n'est plus valable. Regardez la date, ici.
+  - id: P3
+    controle: non_expire
+    champs: [passeport.date_expiration]
+    origine: officielle
+    libelle: Le passeport est valable
+    phrase: Votre passeport n'est plus valable. Regardez la date, ici.
+  - id: P4
+    controle: moins_de_mois
+    valeur: 3
+    champs: [certificat_medical.date_delivrance]
+    origine: officielle
+    libelle: Le certificat médical ne dépasse pas trois mois
+    phrase: Le certificat médical ne doit pas dépasser trois mois. Regardez la date, ici.
+  - id: P5
+    controle: apte
+    champs: [certificat_medical.aptitude]
+    origine: officielle
+    libelle: Le certificat médical confirme l'aptitude
+    phrase: Le certificat médical ne confirme pas l'aptitude à conduire. Regardez ici.
+  - id: P6
+    controle: au_moins
+    valeur: 100
+    champs: [timbre.montant]
+    origine: officielle
+    libelle: Le reçu atteint au moins 100 DH
+    phrase: Le montant du reçu est trop faible. Il faut au moins cent dirhams, plus les droits versés aux impôts.
+  - id: P7
+    controle: date_passee
+    champs: [formulaire.date_signature]
+    origine: projet
+    libelle: La date de la demande est possible
+    phrase: La date de signature est à corriger, ici.
+  - id: P8
+    controle: motif
+    champs: [formulaire.motif]
+    origine: projet
+    libelle: Le motif écrit correspond à la demande
+    phrase: Le motif écrit sur la demande ne correspond pas à votre choix. Regardez ici.
+  - id: P9
+    controle: identique
+    champs: [cnie.nom, formulaire.nom]
+    origine: projet
+    libelle: Même nom sur la carte et la demande
+    phrase: Le nom n'est pas le même sur vos deux documents. Voici le premier.
+  - id: P10
+    controle: identique
+    champs: [cnie.prenom, formulaire.prenom]
+    origine: projet
+    libelle: Même prénom sur la carte et la demande
+    phrase: Le prénom n'est pas le même sur vos deux documents. Voici le premier.
+  - id: P11
+    controle: identique
+    champs: [cnie.numero, formulaire.numero_cnie]
+    origine: projet
+    libelle: Même numéro de carte sur les deux documents
+    phrase: Le numéro de carte n'est pas le même sur vos deux documents. Voici le premier.
+  - id: P12
+    controle: identique
+    champs: [cnie.date_naissance, formulaire.date_naissance]
+    origine: projet
+    libelle: Même date de naissance sur les deux documents
+    phrase: La date de naissance n'est pas la même sur vos deux documents. Voici la première.
+  - id: P13
+    controle: identique
+    champs: [passeport.nom, formulaire.nom]
+    origine: projet
+    libelle: Même nom sur le passeport et la demande
+    phrase: Le nom n'est pas le même sur vos deux documents. Voici le premier.
+  - id: P14
+    controle: identique
+    champs: [passeport.prenom, formulaire.prenom]
+    origine: projet
+    libelle: Même prénom sur le passeport et la demande
+    phrase: Le prénom n'est pas le même sur vos deux documents. Voici le premier.
+  - id: P15
+    controle: identique
+    champs: [formulaire.nom, certificat_medical.nom]
+    origine: projet
+    libelle: Même nom sur le certificat médical
+    phrase: Le nom du certificat médical n'est pas celui de la demande. Voici la demande.
+  - id: P16
+    controle: identique
+    champs: [formulaire.prenom, certificat_medical.prenom]
+    origine: projet
+    libelle: Même prénom sur le certificat médical
+    phrase: Le prénom du certificat médical n'est pas celui de la demande. Voici la demande.
+  - id: P17
+    controle: identique
+    champs: [formulaire.nom, permis.nom]
+    motifs: [renouvellement]
+    origine: projet
+    libelle: Même nom sur le permis
+    phrase: Le nom du permis n'est pas celui de la demande. Voici la demande.
+  - id: P18
+    controle: identique
+    champs: [formulaire.date_naissance, permis.date_naissance]
+    motifs: [renouvellement]
+    origine: projet
+    libelle: Même date de naissance sur le permis
+    phrase: La date de naissance du permis n'est pas celle de la demande. Voici la demande.
+  - id: P19
+    controle: identique
+    champs: [formulaire.nom, declaration_perte.nom]
+    motifs: [perte]
+    origine: projet
+    libelle: Même nom sur la déclaration
+    phrase: Le nom de la déclaration n'est pas celui de la demande. Voici la demande.
+  - id: P20
+    controle: date_passee
+    champs: [declaration_perte.date_declaration]
+    motifs: [perte]
+    origine: projet
+    libelle: La date de la déclaration est possible
+    phrase: La date de la déclaration est à corriger, ici.
+
+# Fiche préremplie : le premier champ lu est gardé. L'aptitude médicale n'y est pas recopiée.
+brouillon:
+  Nom: [formulaire.nom]
+  Prénom: [formulaire.prenom]
+  Date de naissance: [formulaire.date_naissance]
+  Numéro de la carte d'identité: [cnie.numero]
+  Numéro du passeport: [passeport.numero]
+  Numéro du permis: [permis.numero, declaration_perte.numero_passeport]
+  Date du certificat médical: [certificat_medical.date_delivrance]
+  Référence du reçu: [timbre.reference]
+
+# Ce que le système ne sait pas contrôler : la personne qui valide doit le confirmer.
+a_confirmer:
+  - La demande est bien le formulaire du permis de conduire, pas celui d'une autre démarche.
+  - Le reçu concerne le permis et couvre aussi les droits versés aux impôts. Leur montant n'est pas écrit sur la page officielle.
+  - Le certificat médical vient d'un médecin reconnu.
+  - La personne est marocaine, vit au Maroc et n'est pas militaire en activité. Sinon, d'autres pièces sont demandées.
+  - Les originaux correspondent aux copies déposées.
+  - texte: Le permis original sera remis avec le dossier.
+    motifs: [renouvellement]
+  - texte: La déclaration concerne bien le permis de conduire.
+    motifs: [perte]
+  - texte: La photo est récente, de face, en couleur, sur fond bleu, et mesure 35 x 45 mm.
+    motifs: [perte]

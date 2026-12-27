@@ -13,7 +13,7 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, Field
 
-from ..contrats import Citation, Demarche
+from ..contrats import Citation, Demarche, Motif
 from ..regles import Source, fiche
 from ..texte import simple
 from ..voix import RACINE
@@ -29,9 +29,13 @@ VIDES = set(simple("""a ai as au aux avec avoir ce ces cette comment d dans de d
  quoi s sa se ses si son sont sur t te tu un une vos votre vous y c ca cela est ce marche grave sera peuvent demande""").split())
 CARTE, PERMIS = "carte cnie cin identite nationale", "permis conduire conduite points"
 # Par démarche : les mots des autres démarches, ses propres mots, et le sujet ajouté à une question qui n'en nomme aucun
-AUTRES = {"passeport": set(f"{PERMIS} {CARTE}".split()), "cnie": set(f"{PERMIS} passeport".split())}
-PROPRES = {"passeport": {"passeport"}, "cnie": set(CARTE.split())}
-SUJET = {"passeport": "passeport", "cnie": "carte nationale d'identité"}
+AUTRES = {"passeport": set(f"{PERMIS} {CARTE}".split()), "cnie": set(f"{PERMIS} passeport".split()), "permis": set(f"{CARTE} passeport".split())}
+PROPRES = {"passeport": {"passeport"}, "cnie": set(CARTE.split()), "permis": set(PERMIS.split())}
+SUJET = {"passeport": "passeport", "cnie": "carte nationale d'identité", "permis": "permis de conduire"}
+# Le permis a une fiche par motif : le motif choisi précise le sujet
+SUJET_MOTIF = {("permis", "renouvellement"): "renouvellement du permis de conduire", ("permis", "perte"): "duplicata du permis de conduire perdu ou volé"}
+# Dans un dossier de permis, « j'ai perdu mes points » ou « mon premier permis » n'est ni une perte ni un renouvellement
+HORS_MOTIF = set("point points examen premier premiere".split())
 # Une fiche « à l'étranger » ne répond qu'à une question qui parle de l'étranger
 ETRANGER = set("etranger consulat consulaire ambassade mre france europe espagne belgique italie canada allemagne".split())
 # Mots qui nomment une démarche. Sans eux, la question porte sur la démarche du dossier
@@ -84,14 +88,19 @@ def autre_demarche(question: str, demarche: Demarche = "passeport") -> bool:
     return bool(m & AUTRES[demarche]) and not m & PROPRES[demarche]
 
 
-def requete(question: str, avant: str | None = None, demarche: Demarche = "passeport") -> str:
+def peut_annoncer(question: str, demarche: Demarche = "passeport") -> bool:
+    """La phrase peut choisir le motif du dossier."""
+    return not autre_demarche(question, demarche) and not (demarche == "permis" and HORS_MOTIF & set(simple(question).split()))
+
+
+def requete(question: str, avant: str | None = None, demarche: Demarche = "passeport", motif: Motif | None = None) -> str:
     """Question autonome : une suite (« et pour une perte ? ») reprend la question d'avant, sans son sujet s'il a changé."""
     nomme = lambda t: bool(set(simple(t).split()) & SUJETS)  # noqa: E731
     if avant and (simple(question).startswith("et ") or len(mots(question)) < 2):
         if nomme(question):
             avant = " ".join(m for m in avant.split() if not nomme(m))
         question = f"{avant} {question}"
-    return question if nomme(question) else f"{question} {SUJET[demarche]}"
+    return question if nomme(question) else f"{question} {SUJET_MOTIF.get((demarche, motif), SUJET[demarche])}"
 
 
 @lru_cache(maxsize=1)
@@ -128,9 +137,10 @@ def par_sens(q: str) -> list[int]:
     return (-(_matrice() @ vecteurs.encoder([f"query: {q}"])[0])).argsort().tolist()
 
 
-def trouver(question: str, avant: str | None = None, nombre: int = NOMBRE, methode: Methode = "sens", demarche: Demarche = "passeport") -> list[Extrait]:
+def trouver(question: str, avant: str | None = None, nombre: int = NOMBRE, methode: Methode = "sens", demarche: Demarche = "passeport",
+            motif: Motif | None = None) -> list[Extrait]:
     """Les passages les plus proches, à donner à Mistral. Il peut n'y en avoir aucun de juste : c'est lui qui refuse."""
-    q = requete(question, avant, demarche)
+    q = requete(question, avant, demarche, motif)
     if methode != "bm25" and not vecteurs.pret():
         methode = "bm25"
     if methode == "hybride":
@@ -144,13 +154,13 @@ def trouver(question: str, avant: str | None = None, nombre: int = NOMBRE, metho
     return [base()[i] for i in rangs[:nombre]]
 
 
-def chercher(question: str, demarche: Demarche = "passeport") -> Extrait | None:
+def chercher(question: str, demarche: Demarche = "passeport", motif: Motif | None = None) -> Extrait | None:
     """Sans Mistral : un seul passage, ou rien si la question contient trop de mots qu'il ne connaît pas."""
     q = mots(question)
     # Sans LLM pour relire, on reste dans la démarche nommée : le mot « perdu » existe aussi dans la fiche du permis
     ailleurs = autre_demarche(question, demarche)
     dehors = bool(ETRANGER & set(simple(question).split()))
-    rangs = [i for i in par_mots(requete(question, demarche=demarche))
+    rangs = [i for i in par_mots(requete(question, demarche=demarche, motif=motif))
              if base()[i].id.startswith(demarche) != ailleurs and (dehors or "etranger" not in base()[i].id)] if q else []
     if not rangs:
         return None

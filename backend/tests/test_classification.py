@@ -3,6 +3,8 @@ import numpy as np
 import pytest
 
 from app import perception
+from app.agent.outils import Boite
+from app.dossiers import Dossier
 from app.perception import analyser, image, modele
 
 from .conftest import SPECIMENS
@@ -36,16 +38,18 @@ def test_accord_accepte(avis):
 
 
 @pytest.mark.parametrize("im,texte,suggestions", [(("timbre", .99), ("cnie", .99), ["cnie", "timbre"]), (("cnie", .45), ("cnie", .99), ["cnie"]),
-                                                  (("cnie", .99), ("cnie", .45), ["cnie"]), (("permis", .9), ("autre", .9), ["autre"])])
+                                                  (("cnie", .99), ("cnie", .45), ["cnie"]), (("permis", .9), ("autre", .9), ["autre", "permis"])])
 def test_doute_demande_a_la_personne(avis, im, texte, suggestions):
     avis(im, texte)
     d = analyser(specimen("cnie"), "d")
     assert d.type == "inconnu" and d.suggestions == suggestions and d.champs == []
 
 
-def test_type_hors_demarche_reconnu_mais_ignore(avis):
+def test_type_hors_demarche_reconnu_mais_ignore(avis, monkeypatch):
+    monkeypatch.setattr(perception, "analyser", analyser)  # sans la mémoire des autres tests : l'avis est faux
     avis(("permis", .9), ("permis", .9))
-    d = analyser(specimen("cnie"), "d")
+    dossier = Dossier(recues=[("d", specimen("cnie"), None)])
+    d = Boite(dossier, "analyse").appeler("analyser_document")
     assert (d.type, d.libelle, d.champs) == ("autre", "Permis de conduire", [])
 
 

@@ -1,0 +1,21 @@
+# Questions posées dans un dossier de permis. Écrites avant toute mesure. attendu: null = pas dans les fiches.
+- {q: "Combien ça coûte ?", motif: renouvellement, attendu: permis_renouvellement.cout}
+- {q: "Combien ça coûte ?", motif: perte, attendu: permis_perte.cout}
+- {q: "Quels documents dois-je apporter ?", motif: renouvellement, attendu: permis_renouvellement.pieces}
+- {q: "Quels documents dois-je apporter ?", motif: perte, attendu: permis_perte.pieces}
+- {q: "Combien de temps faut-il attendre ?", motif: renouvellement, attendu: permis_renouvellement.delai}
+- {q: "Je reçois le duplicata quand ?", motif: perte, attendu: permis_perte.delai}
+- {q: "Combien je paie pour mon permis ?", motif: perte, attendu: permis_perte.cout}
+- {q: "Mon permis est déchiré, que faire ?", motif: null, attendu: permis_renouvellement.pieces}
+- {q: "On m'a volé mon permis, il faut quoi ?", motif: null, attendu: permis_perte.pieces}
+- {q: "Le certificat du médecin doit dater de quand ?", motif: renouvellement, attendu: permis.medical}
+- {q: "La photo doit avoir quel fond ?", motif: perte, attendu: permis.photo}
+- {q: "Où est-ce que je dépose mon dossier ?", motif: renouvellement, attendu: permis.guichet}
+- {q: "Combien coûte l'examen du permis ?", motif: null, attendu: permis.cout}
+- {q: "J'ai perdu tous mes points, que faire ?", motif: null, attendu: permis.points}
+- {q: "Je veux ajouter la catégorie moto", motif: null, attendu: permis.categorie}
+- {q: "Je suis militaire, dois-je ajouter un papier ?", motif: renouvellement, attendu: permis.residence}
+- {q: "Combien coûte la carte d'identité ?", motif: renouvellement, attendu: cnie.cout}
+- {q: "Quels sont les horaires d'ouverture ?", motif: renouvellement, attendu: null}
+- {q: "Puis-je conduire en attendant le nouveau ?", motif: perte, attendu: null}
+- {q: "Mon permis marocain est-il valable en Espagne ?", motif: null, attendu: null}

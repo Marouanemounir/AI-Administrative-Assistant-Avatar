@@ -9,7 +9,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import START, StateGraph
 from langgraph.types import Command, interrupt
 
-from ..connaissances import autre_demarche
+from ..connaissances import peut_annoncer
 from ..contrats import Demande, Tour
 from ..dossiers import RESERVE, Dossier
 from . import dialogue, intentions, outils
@@ -160,7 +160,7 @@ def reponse(e: Etat) -> Command[Literal["collecte", "validation_humaine", "verif
                     f"Dialogue : {panne}. Réponse prise dans la fiche.")
     if r.intention == "statut":
         return Command(goto="verification")
-    if r.intention == "motif" and r.motif and not autre_demarche(q, b.dossier.demarche):
+    if r.intention == "motif" and r.motif and peut_annoncer(q, b.dossier.demarche):
         if b.dossier.motif in (None, r.motif):
             if b.dossier.motif is None:
                 b.dossier.motif = r.motif

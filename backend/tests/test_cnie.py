@@ -112,7 +112,7 @@ def test_motif_ou_type_d_une_autre_demarche_refuse():
     p = Parcours(None, "cnie")
     assert client.post(f"{p.url}/motif", json={"motif": "perte"}).status_code == 422
     assert client.post(f"{Parcours(None).url}/motif", json={"motif": "mineur"}).status_code == 422
-    assert client.post("/api/dossiers", json={"demarche": "permis"}).status_code == 422
+    assert client.post("/api/dossiers", json={"demarche": "visa"}).status_code == 422
     p.envoyer("acte_naissance")
     doc = p.d["documents"][0]["id"]
     assert client.patch(f"{p.url}/documents/{doc}", json={"type": "passeport"}).status_code == 422

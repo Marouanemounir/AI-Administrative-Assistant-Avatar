@@ -28,14 +28,17 @@ CHAMPS: dict[str, dict[str, tuple[str, str, list[str]]]] = {
     "passeport": {"numero": ("Numéro du passeport", "numero", ["ndupasseport", "numerodupasseport"]), "nom": NOM, "prenom": PRENOM,
                   "date_expiration": ("Date d'expiration", "date", ["datedexpiration", "expirele"])},
     "declaration_perte": {"nom": NOM, "prenom": PRENOM,
-                          "numero_passeport": ("Numéro du passeport", "numero", ["ndupasseport", "numerodupasseport"]),
+                          "numero_passeport": ("Numéro du document perdu", "numero", ["ndupasseport", "numerodupasseport", "ndupermis", "numerodupermis"]),
                           "date_declaration": ("Date de déclaration", "date", ["declarele", "datededeclaration"])},
-    # LayoutLMv3 n'a pas appris ces deux types : seuls les libellés les lisent
+    # LayoutLMv3 n'a pas appris les types qui suivent : seuls les libellés les lisent
     "acte_naissance": {"nom": NOM, "prenom": PRENOM, "date_naissance": NAISSANCE,
                        "lieu_naissance": ("Lieu de naissance", "texte", ["lieudenaissance", "neea", "nea"]),
                        "numero_acte": ("Numéro de l'acte", "libre", ["ndelacte", "numerodelacte"])},
     "certificat_residence": {"nom": NOM, "prenom": PRENOM, "adresse": ("Adresse", "libre", ["adresse", "demeurantau"]),
                              "date_delivrance": ("Date de délivrance", "date", ["delivrele", "datededelivrance"])},
+    "certificat_medical": {"nom": NOM, "prenom": PRENOM, "aptitude": ("Aptitude", "texte", ["aptitude", "conclusion"]),
+                           "date_delivrance": ("Date de délivrance", "date", ["delivrele", "datededelivrance"])},
+    "permis": {"numero": ("Numéro du permis", "numero", ["ndupermis", "numerodupermis"]), "nom": NOM, "prenom": PRENOM, "date_naissance": NAISSANCE},
 }
 MOTIFS = {"premiere": "premieredemande", "renouvellement": "renouvellement", "perte": "perteouvol"}
 SIGNE, VIDE = .015, .003  # part de pixels d'encre : au-dessus signé, au-dessous vide, entre les deux on ne sait pas

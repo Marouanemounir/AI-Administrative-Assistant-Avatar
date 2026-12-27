@@ -45,7 +45,25 @@ MODELES |= {
         ("nom", "Nom", "Nom de famille"), ("prenom", "Prénom", "Prénoms"), ("adresse", "Adresse", "Demeurant au"),
         ("date_delivrance", "Délivré le", "Date de délivrance")]),
 }
+CNIE = ["acte_naissance", "certificat_residence"]
+MODELES |= {
+    "permis": ((1240, 860), "Permis de conduire", [
+        ("numero", "N° du permis", "Numéro du permis"), ("nom", "Nom", "Nom de famille"), ("prenom", "Prénom", "Prénoms"),
+        ("date_naissance", "Date de naissance", "Né(e) le")]),
+    "certificat_medical": ((1240, 1500), "Certificat médical", [
+        ("nom", "Nom", "Nom de famille"), ("prenom", "Prénom", "Prénoms"), ("aptitude", "Aptitude", "Conclusion"),
+        ("date_delivrance", "Délivré le", "Date de délivrance")]),
+    # Mêmes types que pour le passeport, avec les mots du permis
+    "demande_permis": ((1240, 1600), "Demande de renouvellement ou duplicata", MODELES["formulaire"][2]),
+    "recu_permis": ((1240, 760), "Reçu de paiement", [("montant", "Montant", "Montant payé"), ("reference", "Référence", "Référence du reçu"), ("date_paiement", "Payé le", "Date de paiement")]),
+    "declaration_permis": ((1240, 1300), "Déclaration de perte ou de vol", [
+        ("nom", "Nom", "Nom de famille"), ("prenom", "Prénom", "Prénoms"), ("numero_passeport", "N° du permis", "Numéro du permis"),
+        ("date_declaration", "Déclaré le", "Date de déclaration")]),
+}
+PERMIS = ["permis", "certificat_medical", "demande_permis", "recu_permis", "declaration_permis"]
+TYPES = {"demande_permis": "formulaire", "recu_permis": "timbre", "declaration_permis": "declaration_perte"}  # variante -> type de l'application
 PHRASES = {
+    "certificat_medical": ["Certificat fictif, sans valeur médicale,", "remis à la demande de la personne", "pour son permis de conduire."],
     "acte_naissance": ["Extrait fictif du registre des naissances,", "remis à la demande de la personne.", "Mentions marginales : aucune."],
     "certificat_residence": ["Il est certifié que la personne nommée ci-dessus habite", "à l'adresse indiquée. Ce certificat fictif est remis", "à la demande de la personne."],
 }
@@ -84,7 +102,7 @@ def document(type_: str, valeurs: dict, gabarit="A", graine=0, note: str | None 
     d.text((70, 60), titre.upper() if en_ligne else titre, font=police(gabarit, 54 if en_ligne else 56, True), fill=ENCRE)
     d.text((70, 135), "Document fictif, sans valeur", font=police(gabarit, 28), fill=GRIS)
     verite, y0 = {}, 215
-    portrait = type_ in ("cnie", "passeport")
+    portrait = type_ in ("cnie", "passeport", "permis")
     if portrait:
         bx = 900 if gabarit == "A" else 70
         d.rectangle((bx, 230, bx + 260, 560), fill="#d7dedd")
@@ -182,13 +200,13 @@ def enregistrer(im, verite, type_, chemin: Path, table: dict, qualite=88):
         x1, y1, x2, y2 = v["bbox"]
         v["bbox"] = [round(x1 / l, 4), round(y1 / h, 4), round(x2 / l, 4), round(y2 / h, 4)]
     im.save(chemin, quality=qualite)
-    table[chemin.name] = {"type": type_, "champs": verite}
+    table[chemin.name] = {"type": TYPES.get(type_, type_), "champs": verite}
 
 
 SALMA = {"nom": "EXEMPLE", "prenom": "Salma", "date_naissance": "04/09/1998", "numero": "XX000001", "numero_cnie": "XX000001",
          "date_expiration": "12/03/2031", "date_signature": "20/12/2026", "signature": "oui", "montant": "500,00 DH",
          "reference": "TEST-2026-0042", "date_paiement": "19/12/2026", "numero_passeport": "ZZ4170352", "date_declaration": "18/12/2026",
-         "numero_acte": "TEST-417", "lieu_naissance": "Villetest", "adresse": "12 rue de l'Exemple, Villetest", "date_delivrance": "15/12/2026"}
+         "numero_acte": "TEST-417", "lieu_naissance": "Villetest", "adresse": "12 rue de l'Exemple, Villetest", "date_delivrance": "15/12/2026", "aptitude": "Apte à la conduite"}
 NOUR = {"prenom": "Nour", "date_naissance": "10/05/2018", "numero_acte": "TEST-902"}  # enfant de moins de 12 ans
 
 
@@ -222,6 +240,16 @@ def demonstration():
     doc("timbre_cnie", "timbre", montant="75,00 DH", reference="TEST-2026-0075")
     doc("timbre_cnie_enfant", "timbre", montant="50,00 DH", reference="TEST-2026-0050")
     doc("cnie_parent", "cnie", prenom="Karim", date_naissance="17/02/1985", numero="XX000002")
+    doc("permis", "permis", numero="PC417352")
+    doc("permis_autre_nom", "permis", numero="PC417352", nom="MODELE")
+    doc("certificat_medical", "certificat_medical")
+    doc("certificat_medical_ancien", "certificat_medical", date_delivrance="15/06/2026")
+    doc("certificat_medical_inapte", "certificat_medical", aptitude="Inapte à la conduite")
+    doc("demande_permis", "demande_permis", **renouv)
+    doc("demande_permis_perte", "demande_permis", motif=MOTIFS["perte"])
+    doc("recu_permis", "recu_permis", montant="100,00 DH", reference="TEST-2026-0100")
+    doc("recu_permis_faible", "recu_permis", montant="50,00 DH", reference="TEST-2026-0051")
+    doc("declaration_perte_permis", "declaration_permis", numero_passeport="PC417352")
     enregistrer(*photo(), "photo_identite", dossier / "photo.jpg", t)
     enregistrer(*autre(0), "autre", dossier / "facture.jpg", t)
     (dossier / "verite.json").write_text(json.dumps(t, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -237,7 +265,7 @@ def evaluation(n: int, graine: int):
     dossier, t, r = RACINE / "ml/donnees/eval", {}, random.Random(graine)
     dossier.mkdir(parents=True, exist_ok=True)
     date = lambda a, b: f"{r.randint(1, 28):02d}/{r.randint(1, 12):02d}/{r.randint(a, b)}"  # noqa: E731
-    lots = [(g, [*PASSEPORT, "photo_identite", "autre"]) for g in "AB"] + [(g, [x for x in MODELES if x not in PASSEPORT]) for g in "AB"]
+    lots = [(g, [*PASSEPORT, "photo_identite", "autre"]) for g in "AB"] + [(g, CNIE) for g in "AB"] + [(g, PERMIS) for g in "AB"]
     for g, types in lots:
         for type_ in types:
             for i in range(n):
@@ -247,7 +275,10 @@ def evaluation(n: int, graine: int):
                      "motif": r.choice(list(MOTIFS.values())), "montant": r.choice(["500,00 DH", "500 DH", "300,00 DH"]),
                      "reference": f"TEST-{r.randint(2025, 2026)}-{r.randint(0, 9999):04d}", "date_paiement": date(2025, 2026),
                      "numero_passeport": f"ZZ{r.randint(0, 9999999):07d}", "date_declaration": date(2025, 2026)}
-                if type_ in PHRASES:
+                if type_ in PERMIS:
+                    v |= {"date_delivrance": date(2025, 2026), "aptitude": r.choice(["Apte à la conduite", "Apte avec correction", "Inapte à la conduite"]),
+                          "montant": r.choice(["100,00 DH", "250 DH", "50,00 DH"]), "numero_passeport": f"PC{r.randint(0, 999999):06d}"}
+                if type_ in CNIE:
                     v |= {"numero_acte": f"TEST-{r.randint(1, 9999)}", "lieu_naissance": r.choice(["Villetest", "Port-Essai", "Sidi Modèle"]),
                           "adresse": f"{r.randint(1, 200)} rue de l'Exemple, {r.choice(['Villetest', 'Port-Essai'])}", "date_delivrance": date(2025, 2026)}
                 if type_ == "passeport":

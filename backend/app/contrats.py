@@ -60,9 +60,10 @@ class Comportement(Demande):
 
 # --- Dossier ---
 
-TypeDocument = Literal["cnie", "formulaire", "timbre", "photo_identite", "passeport", "declaration_perte", "acte_naissance", "certificat_residence", "autre", "inconnu"]  # inconnu : une personne doit dire le type
-Demarche = Literal["passeport", "cnie"]
-# Passeport : la raison de la demande. CNIE : pour qui est la carte
+TypeDocument = Literal["cnie", "formulaire", "timbre", "photo_identite", "passeport", "declaration_perte", "acte_naissance", "certificat_residence",
+                       "certificat_medical", "permis", "autre", "inconnu"]  # inconnu : une personne doit dire le type
+Demarche = Literal["passeport", "cnie", "permis"]
+# Passeport et permis : la raison de la demande. CNIE : pour qui est la carte
 Motif = Literal["premiere", "renouvellement", "perte", "majeur", "mineur"]
 Verdict = Literal["COMPLET", "INCOMPLET", "À VÉRIFIER"]
 Origine = Literal["officielle", "projet"]
@@ -185,7 +186,8 @@ class Correction(BaseModel):
 
 
 class ChoixType(BaseModel):
-    type: Literal["cnie", "formulaire", "timbre", "photo_identite", "passeport", "declaration_perte", "acte_naissance", "certificat_residence", "autre"]
+    type: Literal["cnie", "formulaire", "timbre", "photo_identite", "passeport", "declaration_perte", "acte_naissance", "certificat_residence",
+                  "certificat_medical", "permis", "autre"]
 
 
 class Validation(BaseModel):

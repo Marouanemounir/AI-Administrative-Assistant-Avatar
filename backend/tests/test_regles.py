@@ -18,6 +18,8 @@ BON = {
     "declaration_perte": {"nom": "EXEMPLE", "prenom": "Salma", "numero_passeport": "ZZ0000001", "date_declaration": "18/12/2026"},
     "acte_naissance": {"nom": "EXEMPLE", "prenom": "Salma", "date_naissance": "04/09/1998", "lieu_naissance": "Villetest", "numero_acte": "T-1"},
     "certificat_residence": {"nom": "Exemple", "prenom": "SALMA", "adresse": "12 rue X", "date_delivrance": "15/12/2026"},
+    "certificat_medical": {"nom": "EXEMPLE", "prenom": "Salma", "aptitude": "Apte à la conduite", "date_delivrance": "15/12/2026"},
+    "permis": {"numero": "PC417352", "nom": "EXEMPLE", "prenom": "Salma", "date_naissance": "04/09/1998"},
 }
 
 

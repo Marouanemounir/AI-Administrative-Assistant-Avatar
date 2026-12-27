@@ -1,4 +1,5 @@
 """Moteur de règles déterministe : il décide seul du verdict, à partir d'une fiche relue à la main."""
+import re
 from datetime import date, datetime
 from difflib import SequenceMatcher
 from functools import lru_cache
@@ -9,7 +10,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from ..contrats import Champ, Cible, Citation, Controle, Demande, Demarche, Document, Motif, Origine, Piece, TypeDocument, Verdict
 from ..perception import extraire
-from ..texte import compact, en_date, en_montant
+from ..texte import compact, en_date, en_montant, simple
 from ..voix import RACINE
 
 SEUIL = .9  # sous cette confiance, une personne doit confirmer. Voir ml/evaluer.py
@@ -32,7 +33,7 @@ class PieceAttendue(BaseModel):
 class Regle(BaseModel):
     id: str
     # Liste fermée : une fiche ne peut pas faire exécuter autre chose
-    controle: Literal["present", "non_expire", "date_passee", "majeur", "mineur", "au_moins", "tarif_enfant", "identique", "motif"]
+    controle: Literal["present", "non_expire", "date_passee", "majeur", "mineur", "au_moins", "tarif_enfant", "moins_de_mois", "apte", "identique", "motif"]
     champs: list[str] = Field(min_length=1, max_length=2)
     valeur: float | None = None
     valeur_enfant: float | None = None  # tarif_enfant : montant suffisant avant cet âge
@@ -48,7 +49,7 @@ class Regle(BaseModel):
             type_, nom = c.split(".")
             extraire.genre(type_, nom)  # KeyError si la fiche nomme un champ inconnu
         enfant = self.controle == "tarif_enfant"
-        if (self.controle == "identique" or enfant) != (len(self.champs) == 2) or (self.controle == "au_moins" or enfant) != (self.valeur is not None) \
+        if (self.controle == "identique" or enfant) != (len(self.champs) == 2) or (self.controle in ("au_moins", "moins_de_mois") or enfant) != (self.valeur is not None) \
                 or enfant != (self.valeur_enfant is not None) or enfant != (self.avant_age is not None):
             raise ValueError(f"règle {self.id} mal écrite")
         return self
@@ -94,7 +95,9 @@ class Fiche(BaseModel):
     titre_brouillon: str
     consigne: Consigne
     source: Source
+    sources: dict[Motif, Source] = {}
     motifs: dict[Motif, str]
+    libelles: dict[TypeDocument, str] = {}  # nom d'un document dans cette démarche, quand il change
     pieces: list[PieceAttendue]
     regles: list[Regle]
     brouillon: dict[str, list[str]]
@@ -118,8 +121,12 @@ class Fiche(BaseModel):
     def confirmations(self, motif: Motif | None) -> list[str]:
         return [c if isinstance(c, str) else c.texte for c in self.a_confirmer if isinstance(c, str) or _applique(c.motifs, motif)]
 
-    def citation(self, titre: str, texte: str) -> Citation:
-        return Citation(titre=titre, texte=texte, source=self.source.nom, url=self.source.url, consulte_le=self.source.consulte_le)
+    def source_de(self, motif: Motif | None) -> Source:
+        return self.sources.get(motif, self.source)
+
+    def citation(self, titre: str, texte: str, motif: Motif | None = None) -> Citation:
+        s = self.source_de(motif)
+        return Citation(titre=titre, texte=texte, source=s.nom, url=s.url, consulte_le=s.consulte_le)
 
 
 class Resultat(BaseModel):
@@ -141,9 +148,10 @@ def _applique(motifs: list | None, motif: str | None) -> bool:
     return motifs is None or motif in motifs
 
 
-def _place(i: int):
+def _place(i: int, n: int):
     """Ligne i de la feuille « liste ». Le site dessine la feuille avec ces mêmes positions."""
-    return (.05, .2 + i * .155, .95, .2 + i * .155 + .125)
+    pas = min(.155, .775 / n)  # six lignes tiennent aussi sur la feuille
+    return (.05, .2 + i * pas, .95, .2 + i * pas + pas - .03)
 
 
 def _age(d: date) -> int:
@@ -174,11 +182,17 @@ def _controler(r: Regle, valeurs: list[Champ], motif: Motif | None) -> str:
         if m is None or d is None:
             return "incertain"
         return "ok" if m >= (r.valeur_enfant if _age(d) < r.avant_age else r.valeur) else "echec"
+    if r.controle == "apte":
+        t = simple(v[0])
+        return "echec" if re.search(r"\b(inapte|non apte|pas apte)\b", t) else "ok" if re.match(r"apte\b", t) else "incertain"
     d, j = en_date(v[0]), aujourd_hui()
     if d is None:
         return "incertain"
     if r.controle == "non_expire":
         return "ok" if d >= j else "echec"
+    if r.controle == "moins_de_mois":  # du 15 septembre au 15 décembre compris
+        mois = (j.year - d.year) * 12 + j.month - d.month
+        return "ok" if d <= j and (mois, j.day) <= (r.valeur, d.day) else "echec"
     if r.controle == "date_passee":
         return "ok" if d <= j else "echec"
     if d > j:  # une naissance dans le futur est une erreur de lecture ou de saisie, pas un enfant
@@ -199,19 +213,28 @@ def _confirmer(doc: Document, c: Champ) -> Demande:
     return _montrer(texte, doc, c, "interrogative")
 
 
-def evaluer(f: Fiche, motif: Motif | None, documents: list[Document]) -> Resultat:
-    """Le dernier document lisible de chaque type compte."""
-    par_type = {d.type: d for d in documents if d.lisible and d.type not in ("autre", "inconnu")}
-    pieces: list[Piece] = []
+def retenus(f: Fiche, motif: Motif | None, documents: list[Document]) -> list[Document]:
+    """Un document par pièce attendue : le dernier déposé. Un passeport valable déposé après une carte expirée la remplace."""
+    r = []
     for a in f.pieces:
         if _applique(a.motifs, motif):
-            d = next((par_type[t] for t in a.types if t in par_type), None)
-            p = Piece(id=a.id, libelle=a.libelle, origine=a.origine, etat="ok" if d else "manquante", document_id=d and d.id, bbox=_place(len(pieces)))
-            if not d:
-                p.problemes = ["Pièce manquante"]
-                p.demandes = [Demande(texte=a.phrase, expression="preoccupee", geste="pointer", reutilisable=True,
-                                      cible=Cible(document_id=LISTE, champ=a.id, bbox=p.bbox))]
-            pieces.append(p)
+            r += [d for d in documents if d.lisible and d.type in a.types][-1:]
+    return r
+
+
+def evaluer(f: Fiche, motif: Motif | None, documents: list[Document]) -> Resultat:
+    """Le dernier document lisible de chaque pièce compte."""
+    par_type = {d.type: d for d in retenus(f, motif, documents)}
+    attendues = [a for a in f.pieces if _applique(a.motifs, motif)]
+    pieces: list[Piece] = []
+    for a in attendues:
+        d = next((par_type[t] for t in a.types if t in par_type), None)
+        p = Piece(id=a.id, libelle=a.libelle, origine=a.origine, etat="ok" if d else "manquante", document_id=d and d.id, bbox=_place(len(pieces), len(attendues)))
+        if not d:
+            p.problemes = ["Pièce manquante"]
+            p.demandes = [Demande(texte=a.phrase, expression="preoccupee", geste="pointer", reutilisable=True,
+                                  cible=Cible(document_id=LISTE, champ=a.id, bbox=p.bbox))]
+        pieces.append(p)
 
     controles, demandes_faites = [], set()
     for r in f.regles:
@@ -259,15 +282,15 @@ def evaluer(f: Fiche, motif: Motif | None, documents: list[Document]) -> Resulta
         inconnu = any(d.type == "inconnu" for d in documents)
         if "a_corriger" in etats or "manquante" in etats and not inconnu:
             verdict = "INCOMPLET"
-        elif inconnu or "a_verifier" in etats or any(c.etat != "ok" and not _facultatif(c, f, par_type) for c in controles):
+        elif inconnu or "a_verifier" in etats or any(c.etat != "ok" and not _facultatif(c, f, attendues, par_type) for c in controles):
             verdict = "À VÉRIFIER"
         else:
             verdict = "COMPLET"
     return Resultat(verdict=verdict, pieces=pieces, controles=controles)
 
 
-def _facultatif(c: Controle, f: Fiche, par_type: dict) -> bool:
-    """R11 compare l'ancien passeport : sans objet si une déclaration de perte le remplace."""
+def _facultatif(c: Controle, f: Fiche, attendues: list[PieceAttendue], par_type: dict) -> bool:
+    """R11 compare l'ancien passeport : sans objet si une déclaration de perte le remplace. De même pour la carte et le passeport du permis."""
     r = next(r for r in f.regles if r.id == c.id)
-    return c.etat == "non_evalue" and any(p.motifs and x.split(".")[0] in p.types and any(t in par_type for t in p.types)
-                                          for p in f.pieces for x in r.champs)
+    absents = {x.split(".")[0] for x in r.champs} - set(par_type)
+    return c.etat == "non_evalue" and bool(absents) and all(any(t in a.types and any(u in par_type for u in a.types) for a in attendues) for t in absents)

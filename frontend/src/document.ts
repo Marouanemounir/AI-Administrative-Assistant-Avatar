@@ -3,6 +3,7 @@ import type { Dossier } from './contrat'
 export const LISTE = 'liste'
 export const PAGE = { l: 1240, h: 1000 }
 export const ETATS = { ok: 'Reçu', manquante: 'Manque', a_corriger: 'À corriger', a_verifier: 'À confirmer' } as const
+const DEMARCHES = { passeport: 'Passeport, ', cnie: 'Carte d’identité, ', permis: '' } as const
 const COULEURS = { ok: '#1f6b4a', manquante: '#a32135', a_corriger: '#a32135', a_verifier: '#7a5200' }
 
 /** Feuille « pièces du dossier ». Le serveur donne la place de chaque ligne : l'avatar peut désigner une pièce absente. */
@@ -19,7 +20,7 @@ export function dessinerListe(d: Dossier | null): HTMLCanvasElement {
   g.fillText('Pièces du dossier', PAGE.l * 0.05, 104)
   g.fillStyle = '#4b6367'
   police(34)
-  g.fillText(d?.motif ? `${d.demarche === 'cnie' ? 'Carte d’identité' : 'Passeport'}, ${d.motifs[d.motif]?.toLowerCase()}` : d?.titre ?? 'Passeport ou carte d’identité', PAGE.l * 0.05, 158)
+  g.fillText(d?.motif ? DEMARCHES[d.demarche] + (d.demarche === 'permis' ? d.motifs[d.motif] : d.motifs[d.motif]?.toLowerCase()) : d?.titre ?? 'Choisissez votre démarche', PAGE.l * 0.05, 158)
   for (const p of d?.pieces ?? []) {
     const [x, y, X, Y] = [p.bbox[0] * PAGE.l, p.bbox[1] * PAGE.h, p.bbox[2] * PAGE.l, p.bbox[3] * PAGE.h]
     g.strokeStyle = '#9fb3b3'

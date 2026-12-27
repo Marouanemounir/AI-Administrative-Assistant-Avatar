@@ -20,10 +20,10 @@ export interface Comportement extends Demande {
 
 // --- Dossier ---
 
-export type Demarche = 'passeport' | 'cnie'
+export type Demarche = 'passeport' | 'cnie' | 'permis'
 export type Motif = 'premiere' | 'renouvellement' | 'perte' | 'majeur' | 'mineur'
 export type Verdict = 'COMPLET' | 'INCOMPLET' | 'À VÉRIFIER'
-export type TypeChoisi = 'cnie' | 'formulaire' | 'timbre' | 'photo_identite' | 'passeport' | 'declaration_perte' | 'acte_naissance' | 'certificat_residence' | 'autre'
+export type TypeChoisi = 'cnie' | 'formulaire' | 'timbre' | 'photo_identite' | 'passeport' | 'declaration_perte' | 'acte_naissance' | 'certificat_residence' | 'certificat_medical' | 'permis' | 'autre'
 export type TypeDocument = TypeChoisi | 'inconnu'
 export interface Champ { id: string; nom: string; libelle: string; valeur: string | null; confiance: number; bbox: Bbox | null; valeur_lue: string | null; corrige: boolean }
 export interface Document { id: string; type: TypeDocument; suggestions: TypeDocument[]; choisi: boolean; libelle: string; confiance: number; lisible: boolean; message: string | null; largeur: number; hauteur: number; image_url: string; champs: Champ[] }

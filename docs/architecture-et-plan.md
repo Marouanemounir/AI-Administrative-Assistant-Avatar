@@ -328,7 +328,7 @@ Un jalon est terminé quand son critère est vérifié, pas quand le code est é
 | J0 Cadrage | 10 % | Contrats, dépôt, CI, gabarits, faux services | Les quatre modules démarrent avec des données factices |
 | J1 Parcours minimal (terminé) | 25 % | Passeport de bout en bout avec modèles simples | Dossier incomplet → l'avatar parle et montre la pièce manquante |
 | J2 Intelligence | 30 % | Modèles entraînés, RAG hybride, agent complet | Chaque module bat sa référence simple, ou l'écart est expliqué |
-| J3 Solidité | 20 % | CNIE ([faite](jalon-3-cnie.md)) et permis, cas d'erreur, test photographié | Tous les scénarios de la section 11 passent |
+| J3 Solidité | 20 % | CNIE ([faite](jalon-3-cnie.md)) et permis ([fait](jalon-3-permis.md)), cas d'erreur, test photographié | Tous les scénarios de la section 11 passent |
 | J4 Livrables | 15 % | Rapport, vidéo, diapositives, répétitions | Trois démonstrations complètes de suite sans erreur |
 
 **Travail en parallèle**

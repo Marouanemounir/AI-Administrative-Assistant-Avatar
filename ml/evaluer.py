@@ -92,9 +92,9 @@ def recherche(demarche="passeport"):
     qs = yaml.safe_load((RACINE / f"donnees/questions/{demarche}.yaml").read_text(encoding="utf-8"))
     bon, refus, cinq = [], [], []
     for x in qs:
-        p = chercher(x["q"], demarche)
+        p = chercher(x["q"], demarche, x.get("motif"))
         if x["attendu"]:
-            cinq.append(x["attendu"] in [e.id for e in trouver(x["q"], demarche=demarche)])
+            cinq.append(x["attendu"] in [e.id for e in trouver(x["q"], demarche=demarche, motif=x.get("motif"))])
         ok = (p.id if p else None) == x["attendu"]
         (refus if x["attendu"] is None else bon).append(ok)
         if not ok:
@@ -109,6 +109,7 @@ if __name__ == "__main__":
     else:
         recherche()
         recherche("cnie")
+        recherche("permis")
         signatures()
         documents("A")
         documents("B")

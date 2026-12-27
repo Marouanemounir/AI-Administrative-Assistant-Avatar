@@ -4,11 +4,10 @@ from . import champs as champs_modele, classer, extraire, image, modele, ocr
 
 LIBELLES = {"cnie": "Carte d'identité", "formulaire": "Formulaire", "timbre": "Timbre électronique", "photo_identite": "Photo d'identité",
             "passeport": "Ancien passeport", "declaration_perte": "Déclaration de perte ou de vol",
-            "acte_naissance": "Extrait d'acte de naissance", "certificat_residence": "Certificat de résidence", "autre": "Document non reconnu",
+            "acte_naissance": "Extrait d'acte de naissance", "certificat_residence": "Certificat de résidence",
+            "certificat_medical": "Certificat médical", "permis": "Permis de conduire", "autre": "Document non reconnu",
             "inconnu": "Document à identifier"}
 CHOIX = {k: v for k, v in LIBELLES.items() if k not in ("autre", "inconnu")} | {"autre": "Autre document"}
-# Types que le modèle connaît, mais qu'aucune démarche ne demande
-HORS_DEMARCHE = {"permis": "Permis de conduire", "certificat_medical": "Certificat médical"}
 
 
 def analyser(im: image.Image, id_: str, choix: str | None = None) -> Document:
@@ -28,8 +27,7 @@ def analyser(im: image.Image, id_: str, choix: str | None = None) -> Document:
         type_, confiance = classer.classer(lignes, im)
     else:
         type_, confiance = choix, 1
-    libelle = HORS_DEMARCHE.get(type_) or LIBELLES[type_]
-    type_ = type_ if type_ in LIBELLES else "autre"
+    libelle = LIBELLES[type_]
     champs = extraire.extraire(type_, lignes, im, id_)
     if champs and champs_modele.pret():
         champs = champs_modele.fusionner(type_, champs, lignes, im.width, im.height)

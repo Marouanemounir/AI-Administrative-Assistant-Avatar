@@ -160,7 +160,7 @@ export function App() {
             <p>Déposez vos documents. L’avatar les lit, vous montre ce qui manque et prépare un dossier que vous validez.</p>
             <section className="demarches">
               <h2>Quelle est votre démarche ?</h2>
-              {([['passeport', 'Passeport'], ['cnie', 'Carte d’identité']] as const).map(([k, t]) => (
+              {([['passeport', 'Passeport'], ['cnie', 'Carte d’identité'], ['permis', 'Permis de conduire']] as const).map(([k, t]) => (
                 <button key={k} className="grand" disabled={avatar === 'charge' || !!travail} onClick={() => void agir('J’arrive…', () => api.creer(k))}>{t}</button>
               ))}
             </section>

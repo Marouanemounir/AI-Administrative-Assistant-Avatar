@@ -12,7 +12,7 @@ Branché le 27 décembre 2026. C'est maintenant un vrai RAG : une recherche choi
 | CNIE | `donnees/connaissances/cnie.yaml` | Au Maroc ; à l'étranger ; renouvellement à l'étranger |
 | Permis | `donnees/connaissances/permis.yaml` | Obtention ; perte ou vol ; renouvellement |
 
-- L'avatar **renseigne** sur la CNIE et le permis. Il ne vérifie un dossier que pour le passeport.
+- À cette date, l'avatar ne vérifiait que le dossier de passeport. Depuis, voir [CNIE](jalon-3-cnie.md) et [permis](jalon-3-permis.md).
 - Nous avons traduit la version arabe, seule officielle. **Une personne qui lit l'arabe doit relire ces fiches avant la soutenance.**
 - Certaines phrases sont coupées sur le portail : rien n'a été complété. Le renouvellement de la CNIE au Maroc et le montant des droits du permis versés aux impôts n'y sont pas écrits, l'avatar ne les donne donc pas.
 - `service-public.ma` refuse la lecture automatique : il n'a pas été utilisé.

@@ -22,7 +22,7 @@ def en_json(d: Dossier) -> dict:
             "corrections": [{"document": x.libelle, "champ": c.libelle, "lu": c.valeur_lue, "saisi": c.valeur}
                             for x in d.documents for c in x.champs if c.corrige],
             "types_choisis": [x.libelle for x in d.documents if x.choisi and x.type != "autre"],
-            "source": d.fiche.source.model_dump()}
+            "source": d.fiche.source_de(d.motif).model_dump()}
 
 
 def en_pdf(d: Dossier) -> bytes:

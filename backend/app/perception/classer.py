@@ -9,12 +9,14 @@ from .ocr import Ligne
 
 SEUIL_TYPE = .6
 TITRES = {
-    "formulaire": ["formulairededemandedepasseport", "formulairededemande"],
+    "formulaire": ["formulairededemandedepasseport", "formulairededemande", "demandederenouvellementouduplicata"],
     "cnie": ["cartenationaledidentite", "cartenationaledidentiteelectronique"],
-    "timbre": ["timbreelectronique", "timbrefiscal"],
+    "timbre": ["timbreelectronique", "timbrefiscal", "recudepaiement"],
     "declaration_perte": ["declarationdeperteoudevol", "declarationdeperte", "declarationdevol"],
     "passeport": ["passeport", "passeportbiometrique"],
     "acte_naissance": ["extraitdactedenaissance", "actedenaissance"],
+    "permis": ["permisdeconduire"],
+    "certificat_medical": ["certificatmedical", "certificatmedicaldaptitude"],
     "certificat_residence": ["certificatderesidence", "attestationderesidence"],
 }
 

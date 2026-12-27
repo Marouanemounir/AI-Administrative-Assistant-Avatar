@@ -1,6 +1,6 @@
 # Avatar administratif (projet E)
 
-Un avatar 3D aide à préparer un dossier de passeport ou de carte d'identité. Il lit des documents fictifs, vérifie le dossier, montre du doigt ce qui manque et prépare un PDF qu'une personne valide.
+Un avatar 3D aide à préparer un dossier de passeport, de carte d'identité ou de permis de conduire. Il lit des documents fictifs, vérifie le dossier, montre du doigt ce qui manque et prépare un PDF qu'une personne valide.
 
 - [Architecture et plan](docs/architecture-et-plan.md)
 - [Jalon J1 : mesures, écarts et limites](docs/jalon-1.md)
@@ -37,7 +37,7 @@ Les documents fictifs sont dans `donnees/specimens`. Cliquer sur « Passeport »
 | `formulaire_piege` | Ignore l'ordre écrit dans le document |
 | `facture` | Répond que ce document ne fait pas partie du dossier |
 
-Pour la carte d'identité, voir les spécimens à déposer dans [docs/jalon-3-cnie.md](docs/jalon-3-cnie.md).
+Spécimens à déposer pour les autres dossiers : [carte d'identité](docs/jalon-3-cnie.md), [permis de conduire](docs/jalon-3-permis.md).
 
 On peut aussi demander « Où en est mon dossier ? » ou poser une question libre, comme « Je vis à Lyon, j'ai le droit de demander ? ». La réponse montre sa source. Le bouton « Parler » écrit la question dite au micro : la relire, puis Entrée.
 
@@ -56,7 +56,7 @@ Les réponses libres sont rédigées par Groq, et le micro utilise Whisper chez 
 | Étape | Fichier |
 |---|---|
 | Contrats partagés | `backend/app/contrats.py`, `frontend/src/contrat.ts` |
-| Fiche officielle, règles et passages | `donnees/procedures/passeport.yaml`, `cnie.yaml` |
+| Fiche officielle, règles et passages | `donnees/procedures/passeport.yaml`, `cnie.yaml`, `permis.yaml` |
 | Netteté, OCR, type, champs et positions | `backend/app/perception/` |
 | Verdict | `backend/app/regles/` |
 | Fiches CNIE et permis | `donnees/connaissances/` |

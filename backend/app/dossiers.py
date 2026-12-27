@@ -9,7 +9,7 @@ from PIL import Image
 
 from .contrats import Appel, Champ, Demarche, Document, DossierVue, Motif
 from .perception import CHOIX, extraire
-from .regles import Fiche, Resultat, evaluer, fiche
+from .regles import Fiche, Resultat, evaluer, fiche, retenus
 
 DUREE = 3600
 MAX_DOSSIERS = 30
@@ -78,18 +78,14 @@ class Dossier:
 
     def valeurs_personnelles(self) -> list[str]:
         """Tout ce qui a été lu ou saisi et peut désigner une personne : à masquer avant un envoi au LLM."""
-        return [v for d in self.documents for c in d.champs if c.nom not in ("motif", "signature", "montant") for v in (c.valeur, c.valeur_lue) if v]
+        return [v for d in self.documents for c in d.champs if c.nom not in ("motif", "signature", "montant", "aptitude") for v in (c.valeur, c.valeur_lue) if v]
 
     def brouillon(self) -> dict[str, str]:
         """Formulaire prérempli avec les champs que la fiche nomme, dans son ordre."""
-        lus = {f"{d.type}.{c.nom}": c.valeur for d in self.documents if d.type in self._utiles() for c in d.champs if c.valeur}
+        lus = {f"{d.type}.{c.nom}": c.valeur for d in retenus(self.fiche, self.motif, self.documents) for c in d.champs if c.valeur}
         lignes = {"Démarche": self.fiche.titre, "Motif": self.fiche.motifs.get(self.motif, "")}
         lignes |= {k: next((lus[c] for c in cs if c in lus), "") for k, cs in self.fiche.brouillon.items()}
         return {k: v for k, v in lignes.items() if v}
-
-    def _utiles(self) -> set[str]:
-        """Une pièce déposée pour un autre motif (carte d'un parent, puis « personne majeure ») ne remplit rien."""
-        return {t for p in self.fiche.pieces if p.motifs is None or self.motif in p.motifs for t in p.types}
 
     def confirmations(self) -> list[str]:
         """Ce que la machine ne peut pas garantir : la personne qui valide le confirme point par point."""
@@ -104,12 +100,12 @@ class Dossier:
 
     def vue(self) -> DossierVue:
         r, f = self.resultat(), self.fiche
-        return DossierVue(id=self.id, version=self.version, demarche=f.id, titre=f.titre, nom=f.nom, motif=self.motif, motifs=f.motifs, types={k: v for k, v in CHOIX.items() if k in f.types or k == "autre"}, etape=self.etape, verdict=r.verdict,
+        return DossierVue(id=self.id, version=self.version, demarche=f.id, titre=f.titre, nom=f.nom, motif=self.motif, motifs=f.motifs, types={k: f.libelles.get(k, v) for k, v in CHOIX.items() if k in f.types or k == "autre"}, etape=self.etape, verdict=r.verdict,
                           pieces=r.pieces,
                           documents=[d.model_copy(update={"image_url": f"/api/dossiers/{self.id}/documents/{d.id}/image"}) for d in self.documents],
                           controles=r.controles, brouillon=self.brouillon(), titre_brouillon=f.titre_brouillon,
                           confirmations=self.confirmations(), valide=self.valide, expire_dans_min=round((self.vu + DUREE - time.monotonic()) / 60),
-                          source=f.citation(f.titre, ""), journal=self.journal[-40:])
+                          source=f.citation(f.titre, "", self.motif), journal=self.journal[-40:])
 
 
 def corrigeable(d: Document, c: Champ, seuil: float) -> bool:

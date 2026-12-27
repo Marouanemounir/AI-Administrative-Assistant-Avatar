@@ -45,6 +45,7 @@ class Boite:
         f = self.dossier.fiche
         if d.type not in f.types | {"autre", "inconnu"}:  # bien reconnu, mais utile à une autre démarche
             d = d.model_copy(update={"type": "autre", "champs": []})
+        d.libelle = f.libelles.get(d.type, d.libelle)
         if d.type == "autre" and d.lisible:
             d.message = f"Ce document ne fait pas partie des pièces {f.de}."
         d.suggestions = list(dict.fromkeys(t if t in f.types else "autre" for t in d.suggestions))
@@ -72,10 +73,10 @@ class Boite:
         return self.dossier.brouillon()
 
     def _chercher_procedure(self, question: str, avant: str | None) -> list[Extrait]:
-        return trouver(question, avant, demarche=self.dossier.demarche)
+        return trouver(question, avant, demarche=self.dossier.demarche, motif=self.dossier.motif)
 
     def _chercher_par_mots(self, question: str) -> Extrait | None:
-        return chercher(question, self.dossier.demarche)
+        return chercher(question, self.dossier.demarche, self.dossier.motif)
 
     def _dialoguer(self, passages: list[Extrait], question: str, historique: list[dict]) -> dialogue.Reponse:
         return dialogue.demander(passages, question, self.dossier.motif, historique, self.dossier.demarche)

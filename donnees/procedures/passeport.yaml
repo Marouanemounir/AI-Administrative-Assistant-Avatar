@@ -153,6 +153,7 @@ brouillon:
 a_confirmer:
   - La photo est récente, mesure 35 x 45 mm et montre clairement le visage.
   - Les originaux correspondent aux copies déposées.
+  - Le formulaire et la déclaration éventuelle concernent bien le passeport, pas une autre démarche.
 
 passages:
   - id: pieces

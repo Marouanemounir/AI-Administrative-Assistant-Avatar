@@ -10,7 +10,7 @@ import httpx
 from pydantic import BaseModel, ValidationError, field_validator
 
 from .. import budget
-from ..connaissances import Extrait, autre_demarche, mots
+from ..connaissances import Extrait, mots, peut_annoncer
 from ..contrats import Demarche, Motif
 from ..regles import fiche
 from ..texte import simple
@@ -84,7 +84,7 @@ def masquer(texte: str, valeurs: list[str] = ()) -> str:
 
 def _schema(passages: list[Extrait], question: str, demarche: Demarche) -> dict:
     # Une autre démarche n'est pas un motif de ce dossier : ce choix n'existe alors pas
-    intentions = ["question", "statut", "politesse"] + ([] if autre_demarche(question, demarche) else ["motif"])
+    intentions = ["question", "statut", "politesse"] + (["motif"] if peut_annoncer(question, demarche) else [])
     return {"type": "json_schema", "json_schema": {"name": "reponse", "strict": True, "schema": {
         "type": "object", "additionalProperties": False, "required": ["intention", "motif", "passages", "reponse"],
         "properties": {

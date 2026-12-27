@@ -990,6 +990,452 @@
    }
   }
  },
+ "permis.jpg": {
+  "type": "permis",
+  "champs": {
+   "numero": {
+    "valeur": "PC417352",
+    "bbox": [
+     0.0565,
+     0.3023,
+     0.2145,
+     0.3372
+    ]
+   },
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.4724,
+     0.2185,
+     0.5073
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.6424,
+     0.1556,
+     0.6773
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.8125,
+     0.2242,
+     0.8474
+    ]
+   }
+  }
+ },
+ "permis_autre_nom.jpg": {
+  "type": "permis",
+  "champs": {
+   "numero": {
+    "valeur": "PC417352",
+    "bbox": [
+     0.0565,
+     0.3023,
+     0.2145,
+     0.3372
+    ]
+   },
+   "nom": {
+    "valeur": "MODELE",
+    "bbox": [
+     0.0565,
+     0.4724,
+     0.2016,
+     0.5073
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.6424,
+     0.1556,
+     0.6773
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.8125,
+     0.2242,
+     0.8474
+    ]
+   }
+  }
+ },
+ "certificat_medical.jpg": {
+  "type": "certificat_medical",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1733,
+     0.2185,
+     0.1933
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2567,
+     0.1556,
+     0.2767
+    ]
+   },
+   "aptitude": {
+    "valeur": "Apte à la conduite",
+    "bbox": [
+     0.0565,
+     0.3393,
+     0.3492,
+     0.3653
+    ]
+   },
+   "date_delivrance": {
+    "valeur": "15/12/2026",
+    "bbox": [
+     0.0565,
+     0.4233,
+     0.2242,
+     0.4433
+    ]
+   }
+  }
+ },
+ "certificat_medical_ancien.jpg": {
+  "type": "certificat_medical",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1733,
+     0.2185,
+     0.1933
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2567,
+     0.1556,
+     0.2767
+    ]
+   },
+   "aptitude": {
+    "valeur": "Apte à la conduite",
+    "bbox": [
+     0.0565,
+     0.3393,
+     0.3492,
+     0.3653
+    ]
+   },
+   "date_delivrance": {
+    "valeur": "15/06/2026",
+    "bbox": [
+     0.0565,
+     0.4233,
+     0.2242,
+     0.4433
+    ]
+   }
+  }
+ },
+ "certificat_medical_inapte.jpg": {
+  "type": "certificat_medical",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1733,
+     0.2185,
+     0.1933
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2567,
+     0.1556,
+     0.2767
+    ]
+   },
+   "aptitude": {
+    "valeur": "Inapte à la conduite",
+    "bbox": [
+     0.0565,
+     0.3393,
+     0.3742,
+     0.3653
+    ]
+   },
+   "date_delivrance": {
+    "valeur": "15/12/2026",
+    "bbox": [
+     0.0565,
+     0.4233,
+     0.2242,
+     0.4433
+    ]
+   }
+  }
+ },
+ "demande_permis.jpg": {
+  "type": "formulaire",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1625,
+     0.2185,
+     0.1812
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2808,
+     0.1556,
+     0.2996
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.3991,
+     0.2242,
+     0.4179
+    ]
+   },
+   "numero_cnie": {
+    "valeur": "XX000001",
+    "bbox": [
+     0.0565,
+     0.5174,
+     0.2129,
+     0.5362
+    ]
+   },
+   "motif": {
+    "valeur": "Renouvellement",
+    "bbox": [
+     0.0565,
+     0.6357,
+     0.3177,
+     0.6545
+    ]
+   },
+   "date_signature": {
+    "valeur": "20/12/2026",
+    "bbox": [
+     0.0565,
+     0.754,
+     0.2242,
+     0.7728
+    ]
+   },
+   "signature": {
+    "valeur": "oui",
+    "bbox": [
+     0.0565,
+     0.8723,
+     0.4758,
+     0.9661
+    ]
+   }
+  }
+ },
+ "demande_permis_perte.jpg": {
+  "type": "formulaire",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.1625,
+     0.2185,
+     0.1812
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.2808,
+     0.1556,
+     0.2996
+    ]
+   },
+   "date_naissance": {
+    "valeur": "04/09/1998",
+    "bbox": [
+     0.0565,
+     0.3991,
+     0.2242,
+     0.4179
+    ]
+   },
+   "numero_cnie": {
+    "valeur": "XX000001",
+    "bbox": [
+     0.0565,
+     0.5174,
+     0.2129,
+     0.5362
+    ]
+   },
+   "motif": {
+    "valeur": "Perte ou vol",
+    "bbox": [
+     0.0565,
+     0.6357,
+     0.2508,
+     0.6545
+    ]
+   },
+   "date_signature": {
+    "valeur": "20/12/2026",
+    "bbox": [
+     0.0565,
+     0.754,
+     0.2242,
+     0.7728
+    ]
+   },
+   "signature": {
+    "valeur": "oui",
+    "bbox": [
+     0.0565,
+     0.8723,
+     0.4758,
+     0.9661
+    ]
+   }
+  }
+ },
+ "recu_permis.jpg": {
+  "type": "timbre",
+  "champs": {
+   "montant": {
+    "valeur": "100,00 DH",
+    "bbox": [
+     0.0565,
+     0.3421,
+     0.2169,
+     0.3908
+    ]
+   },
+   "reference": {
+    "valeur": "TEST-2026-0100",
+    "bbox": [
+     0.0565,
+     0.5548,
+     0.3145,
+     0.5943
+    ]
+   },
+   "date_paiement": {
+    "valeur": "19/12/2026",
+    "bbox": [
+     0.0565,
+     0.7675,
+     0.2242,
+     0.807
+    ]
+   }
+  }
+ },
+ "recu_permis_faible.jpg": {
+  "type": "timbre",
+  "champs": {
+   "montant": {
+    "valeur": "50,00 DH",
+    "bbox": [
+     0.0565,
+     0.3421,
+     0.1984,
+     0.3908
+    ]
+   },
+   "reference": {
+    "valeur": "TEST-2026-0051",
+    "bbox": [
+     0.0565,
+     0.5548,
+     0.3145,
+     0.5943
+    ]
+   },
+   "date_paiement": {
+    "valeur": "19/12/2026",
+    "bbox": [
+     0.0565,
+     0.7675,
+     0.2242,
+     0.807
+    ]
+   }
+  }
+ },
+ "declaration_perte_permis.jpg": {
+  "type": "declaration_perte",
+  "champs": {
+   "nom": {
+    "valeur": "EXEMPLE",
+    "bbox": [
+     0.0565,
+     0.2,
+     0.2185,
+     0.2231
+    ]
+   },
+   "prenom": {
+    "valeur": "Salma",
+    "bbox": [
+     0.0565,
+     0.3971,
+     0.1556,
+     0.4202
+    ]
+   },
+   "numero_passeport": {
+    "valeur": "PC417352",
+    "bbox": [
+     0.0565,
+     0.5942,
+     0.2145,
+     0.6173
+    ]
+   },
+   "date_declaration": {
+    "valeur": "18/12/2026",
+    "bbox": [
+     0.0565,
+     0.7913,
+     0.2242,
+     0.8144
+    ]
+   }
+  }
+ },
  "photo.jpg": {
   "type": "photo_identite",
   "champs": {}

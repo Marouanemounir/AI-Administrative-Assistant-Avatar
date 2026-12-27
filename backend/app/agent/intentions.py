@@ -2,7 +2,7 @@
 import re
 from typing import Literal
 
-from ..connaissances import autre_demarche
+from ..connaissances import peut_annoncer
 from ..contrats import Demarche, Motif
 from ..texte import simple
 
@@ -30,12 +30,14 @@ def _pour_qui(t: str, texte: str) -> Motif | None:
 
 def comprendre(texte: str, demarche: Demarche = "passeport") -> tuple[Literal["motif", "statut", "question"], Motif | None]:
     t = simple(texte)
-    if autre_demarche(texte, demarche):  # « je veux renouveler mon permis » ne change pas le dossier de passeport
+    if not peut_annoncer(texte, demarche):  # « je veux renouveler mon permis » ne change pas le dossier de passeport
         return "question", None
     if demarche == "cnie":
         if motif := _pour_qui(t, texte):
             return "motif", motif
         return ("statut", None) if STATUT.search(t) else ("question", None)
+    if demarche == "permis" and t in ("permis abime", "permis expire", "permis abime ou expire", "permis perdu", "permis vole", "permis perdu ou vole"):
+        return "motif", "renouvellement" if "abime" in t or "expire" in t else "perte"
     if t in ("renouvellement", "premiere demande", "perte", "vol", "perte ou vol"):
         return "motif", {"renouvellement": "renouvellement", "premiere demande": "premiere"}.get(t, "perte")
     for motif, forme in MOTIFS:

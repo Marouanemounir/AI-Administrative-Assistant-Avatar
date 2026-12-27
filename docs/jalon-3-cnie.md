@@ -1,6 +1,6 @@
 # Jalon J3 : dossier de carte nationale d'identité
 
-Fait le 27 décembre 2026. L'avatar vérifie maintenant deux dossiers : passeport et CNIE. Le permis reste limité aux réponses de l'avatar.
+Fait le 27 décembre 2026. L'avatar vérifie maintenant deux dossiers : passeport et CNIE. Le permis a suivi, voir [jalon-3-permis.md](jalon-3-permis.md).
 
 ## Source et périmètre
 
