@@ -1,6 +1,6 @@
 """Deuxième avis sur le type d'un document : notre EfficientNet-B0 (image) et TF-IDF + régression logistique (texte de l'OCR).
 
-Entraînement et mesures : ml/classification_v2.ipynb, ml/combiner.py, docs/jalon-2-classification.md.
+Entraînement et mesures : ml/classification_v3.ipynb, ml/combiner.py, docs/jalon-2-classification.md.
 Les calculs doivent rester identiques à ceux de ml/combiner.py.
 """
 import json
@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-DOSSIER = Path(__file__).resolve().parents[3] / "ml/modeles/classification_v2"
+DOSSIER = Path(__file__).resolve().parents[3] / "ml/modeles/classification_v3"
 FICHIERS = ("classification_efficientnet_b0.onnx", "rapport.json", "texte.npz")
 SEUIL_IMAGE = SEUIL_TEXTE = .5  # figés avant la mesure sur le jeu neuf
 
@@ -24,7 +24,7 @@ def pret() -> bool:
     """Faux si un fichier manque ou est abîmé : l'application se sert alors des titres (classer.py)."""
     try:
         if not all((DOSSIER / f).exists() for f in FICHIERS):
-            raise FileNotFoundError("fichiers du modèle absents de ml/modeles/classification_v2")
+            raise FileNotFoundError("fichiers du modèle absents de ml/modeles/classification_v3")
         decider(Image.new("RGB", (640, 480), "white"), "")
         return True
     except Exception as e:

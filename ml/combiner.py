@@ -2,9 +2,10 @@
 
     python ml/combiner.py regler    # sur les anciennes données (validation et ancien test)
     python ml/combiner.py exporter  # écrit texte.npz pour l'application
-    python ml/combiner.py mesurer   # sur ml/donnees/neuf ou neuf2, une fois la règle figée
+    python ml/combiner.py mesurer   # sur ml/donnees/neuf, neuf2 ou neuf3, une fois la règle figée
 
-Variable VERSION : 1 par défaut, ou 2 (données classification_v2 et neuf2, modèle dans ml/modeles/classification_v2).
+Variable VERSION : 1 par défaut, 2 ou 3 (données et modèle classification_v2 ou v3, jeu neuf neuf2 ou neuf3).
+Variable NEUF : autre jeu neuf, par exemple VERSION=2 et NEUF=neuf3 pour comparer deux versions sur les mêmes images.
 
 Demande numpy, pandas, scikit-learn, pillow et onnxruntime.
 """
@@ -23,8 +24,9 @@ from sklearn.metrics import f1_score
 from sklearn.pipeline import make_pipeline
 
 ICI = Path(__file__).resolve().parent
-V2 = os.environ.get("VERSION") == "2"
-JEU, NEUF = ("classification_v2", "neuf2") if V2 else ("classification", "neuf")
+VERSION = os.environ.get("VERSION", "1")
+JEU, NEUF = {"1": ("classification", "neuf"), "2": ("classification_v2", "neuf2"), "3": ("classification_v3", "neuf3")}[VERSION]
+PAR_DEFAUT, NEUF = NEUF, os.environ.get("NEUF", NEUF)
 MODELE = ICI / "modeles" / JEU
 R = json.loads((MODELE / "rapport.json").read_text(encoding="utf-8"))
 CLASSES = R["classes"]
@@ -104,7 +106,7 @@ def main(action):
         exporter(train)
     elif action == "regler":
         dev = anciens[anciens.jeu != "train"]
-        cache = ICI / f"donnees/dev_{JEU}.npy" if V2 else ICI / "donnees/dev.npy"  # supprimer ce fichier si le modèle change
+        cache = ICI / f"donnees/dev_{JEU}.npy" if VERSION != "1" else ICI / "donnees/dev.npy"  # supprimer ce fichier si le modèle change
         if not cache.exists():
             np.save(cache, image(dev))
         pi, pt, y = np.load(cache), texte(train, dev), dev.y.to_numpy()
@@ -120,7 +122,8 @@ def main(action):
         print(tableau(y, pi, pt, SEUILS).round(3).to_string(index=False))
         neuf = neuf.assign(image=[CLASSES[k] for k in pi.argmax(1)], conf_image=pi.max(1).round(3), texte_lu=[CLASSES[k] for k in pt.argmax(1)],
                            conf_texte=pt.max(1).round(3), decision=[CLASSES[k] if k >= 0 else "demander" for k in combiner(pi, pt, *SEUILS)])
-        neuf.drop(columns=["texte", "chemin", "y"]).to_csv(ICI / f"resultats/combinaison_{NEUF}.csv", index=False)
+        suffixe = "" if NEUF == PAR_DEFAUT else f"_v{VERSION}"
+        neuf.drop(columns=["texte", "chemin", "y"]).to_csv(ICI / f"resultats/combinaison_{NEUF}{suffixe}.csv", index=False)
 
 
 if __name__ == "__main__":

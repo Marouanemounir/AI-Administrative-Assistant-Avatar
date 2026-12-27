@@ -3,9 +3,10 @@
     backend/.venv/Scripts/python.exe ml/jeu_classification.py
 
 La variable JEU choisit le jeu, écrit dans ml/donnees/<JEU>/ (images, index.csv, ocr.csv) :
-    classification_v2  par défaut : 18 gabarits d'entraînement au lieu de 6 pour timbre, passeport et déclaration de perte.
-                       Écrit aussi classification_v2.zip et ses morceaux pour Colab. Le jeu « test » est le même qu'en v1.
-    neuf2              jeu séparé pour mesurer le modèle v2, une seule fois. Aucune archive.
+    classification_v3  par défaut : 24 gabarits d'entraînement pour tous les types sauf la photo, et des lettres « autre ».
+                       Écrit aussi classification_v3.zip et ses morceaux pour Colab. Le jeu « test » est le même qu'en v1.
+    neuf3              jeu séparé pour mesurer le modèle v3, une seule fois. Aucune archive.
+    classification_v2, neuf2  deuxième version (27/12/2026), pour la refaire à l'identique.
     classification, neuf  première version (26/12/2026), pour la refaire à l'identique.
 Mises en page inventées, marquées SPÉCIMEN, sans emblème ni élément de sécurité. Identités fictives.
 
@@ -28,7 +29,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 cv2.setNumThreads(1)  # le travail est déjà réparti sur plusieurs processus
 
-SORTIE = Path(__file__).resolve().parent / "donnees" / os.environ.get("JEU", "classification_v2")
+SORTIE = Path(__file__).resolve().parent / "donnees" / os.environ.get("JEU", "classification_v3")
 CLASSES = ["acte_naissance", "autre", "certificat_medical", "certificat_residence", "cnie", "declaration_perte", "formulaire",
            "passeport", "permis", "photo_identite", "timbre"]
 JEUX = {
@@ -44,11 +45,18 @@ JEUX = {
              "prenoms": ["Hiba", "Younes", "Clara", "Mehdi"], "ville": ["Val-Imaginaire", "Pont-Essai", "Baie-Modèle"]},
     "neuf2": {"gabarits": range(40, 48), "docs": 2, "polices": ["ebrima", "gadugi", "malgun", "pala"], "noms": ["IRREEL", "BENLEURRE", "FIGURANT", "EL PASTICHE"],
               "prenoms": ["Aya", "Hamza", "Louise", "Idriss"], "ville": ["Fort-Chimère", "Lac-Essai", "Plaine-Fictive"]},
+    "neuf3": {"gabarits": range(60, 72), "docs": 2, "polices": ["BOOKOS", "GIL_____", "ROCK", "CALIST"], "noms": ["CHIMERE", "BENMIRAGE", "LEURRON", "EL FEINTE"],
+              "prenoms": ["Meryem", "Anas", "Camille", "Tarik"], "ville": ["Cap-Imaginaire", "Oasis-Test", "Roche-Fictive"]},
 }
 # Types que le réseau v1 confondait : il n'avait vu qu'une seule forme de page pour chacun.
 # Plus de gabarits, moins de copies de chacun : le nombre d'images par type reste presque le même.
 VARIES = {"timbre", "passeport", "declaration_perte"}
 GABARITS_VARIES = {"train": (range(20, 32), 9), "val": (range(32, 35), 6)}
+
+# v3 : tous les types sauf la photo. Les gabarits 100 et plus sont dessinés par « variee3 ».
+VARIES3 = {c: {"train": [*range(0, 6), *range(100, 118)], "val": [6, 7, *range(118, 122)]} for c in CLASSES if c != "photo_identite"}
+VARIES3 |= {c: {"train": [*range(0, 6), *range(20, 32), *range(100, 106)], "val": [6, 7, 32, 33, 34, 118]} for c in VARIES}
+DOCS3 = {"train": 7, "val": 5}
 
 
 def plan():
@@ -59,12 +67,15 @@ def plan():
             gabarits, docs = JEUX[jeu]["gabarits"], JEUX[jeu]["docs"]
             if nom == "classification_v2" and c in VARIES and jeu in GABARITS_VARIES:
                 gabarits, docs = [*gabarits, *GABARITS_VARIES[jeu][0]], GABARITS_VARIES[jeu][1]
+            if nom == "classification_v3" and c in VARIES3 and jeu in DOCS3:
+                gabarits, docs = VARIES3[c][jeu], DOCS3[jeu]
             yield from ((jeu, c, g, i) for g in gabarits for i in range(docs))
 
 
 GRAS = {"arial": "arialbd", "calibri": "calibrib", "times": "timesbd", "verdana": "verdanab", "georgia": "georgiab", "tahoma": "tahomabd",
         "trebuc": "trebucbd", "cour": "courbd", "Candara": "Candarab", "constan": "constanb", "corbel": "corbelb", "segoeui": "segoeuib",
-        "ebrima": "ebrimabd", "gadugi": "gadugib", "malgun": "malgunbd", "pala": "palab", "consola": "consolab", "framd": "framd"}
+        "ebrima": "ebrimabd", "gadugi": "gadugib", "malgun": "malgunbd", "pala": "palab", "consola": "consolab", "framd": "framd",
+        "BOOKOS": "BOOKOSB", "GIL_____": "GILB____", "ROCK": "ROCKB", "CALIST": "CALISTB"}
 TITRES = {
     "cnie": ["Carte nationale d'identité", "Carte d'identité", "Carte nationale d'identité électronique"],
     "permis": ["Permis de conduire", "Permis de conduire, modèle", "Permis"],
@@ -88,18 +99,45 @@ TITRES_NEUFS = {
     "certificat_medical": ["Certificat du médecin", "Avis médical", "Certificat de santé"],
     "declaration_perte": ["Avis de perte", "Attestation de perte de passeport", "Déclaration de vol de passeport"],
 }
+# v3 : titres ajoutés à l'entraînement et à la validation, dont ceux des démarches du permis
+TITRES_V3 = {c: [*TITRES[c], *TITRES_NEUFS[c]] for c in TITRES}
+TITRES_V3["formulaire"] += ["Demande de duplicata de permis", "Demande de permis de conduire", "Formulaire de renouvellement", "Demande de carte d'identité"]
+TITRES_V3["timbre"] = [*["Reçu de paiement des droits", "Quittance de paiement", "Reçu de paiement en ligne"], *TITRES_V3["timbre"]]  # six gabarits seulement : les nouveaux d'abord
+TITRES_V3["declaration_perte"] += ["Déclaration de perte du permis", "Déclaration de vol de permis"]
+# Titres du jeu neuf 3, absents de tout le reste, pour ses gabarits 66 à 71
+TITRES_NEUF3 = {
+    "cnie": ["Carte nationale électronique", "Carte d'identité du citoyen"],
+    "permis": ["Carte de conducteur", "Titre de conduite"],
+    "passeport": ["Livret de voyage", "Passeport électronique"],
+    "formulaire": ["Dossier de demande", "Imprimé de demande"],
+    "timbre": ["Reçu des droits de timbre", "Justificatif de paiement du timbre"],
+    "acte_naissance": ["Copie d'acte de naissance", "Certificat de naissance"],
+    "certificat_residence": ["Certificat de résidence habituelle", "Attestation de lieu de résidence"],
+    "certificat_medical": ["Certificat d'aptitude médicale", "Certificat d'examen médical"],
+    "declaration_perte": ["Constat de perte", "Déclaration de document perdu"],
+}
 # « autre » : les sujets du test ne sont jamais vus à l'entraînement
 AUTRES = ["facture", "menu", "scolarite", "releve", "affiche", "paysage", "cv", "recette", "billet", "dessin",
           "attestation_travail", "courrier", "contrat", "invitation", "recu_achat", "carte_visite", "ordonnance", "emploi_du_temps"]
 AUTRES_NEUF2 = ["quittance_loyer", "assurance", "certificat_travail", "bon_livraison", "bulletin_paie", "reclamation", "garantie", "carte_fidelite"]  # gabarits 40 à 47
 
+# v3, dessinés par « variee3 ». Sujets différents dans chaque jeu : 18 à l'entraînement, 4 en validation, 12 dans le jeu neuf 3.
+AUTRES3 = {
+    "train": ["attestation_travail", "courrier", "contrat", "invitation", "ordonnance", "recu_achat", "carte_visite", "emploi_du_temps", "quittance_loyer",
+              "assurance", "certificat_travail", "bon_livraison", "reclamation", "carte_fidelite", "carte_etudiant", "diplome", "devis", "avis_passage"],
+    "val": ["bulletin_paie", "garantie", "carte_bibliotheque", "lettre_motivation"],
+    "neuf3": ["abonnement_sport", "attestation_stage", "procuration", "releve_bancaire", "badge", "convocation", "resultat_analyse", "inscription_club",
+              "ticket_parking", "autorisation_sortie", "bon_commande", "lettre_recommandation"],
+}
+
 
 def police(nom, taille, gras=False):
-    return ImageFont.truetype((GRAS[nom] if gras else nom) + ".ttf", max(8, int(taille)))
+    return ImageFont.truetype((GRAS[nom] if gras else nom) + (".TTF" if nom.isupper() else ".ttf"), max(8, int(taille)))  # Pillow distingue la casse
 
 
 class Doc:
     """Un gabarit fixe la mise en page, un document fixe les valeurs."""
+    titre_choisi = None
 
     def __init__(self, classe, gabarit, jeu, graine):
         self.classe, self.gabarit = classe, gabarit
@@ -136,7 +174,7 @@ class Doc:
         self.d.text((x, y), t, font=police(self.police, taille, gras), fill=couleur or self.encre, anchor=ancre)
 
     def titre(self, taille):
-        t = (TITRES_NEUFS if self.gabarit in (14, 15, 16, 17, 44, 45, 46, 47) and self.classe != "autre" else TITRES)[self.classe][self.gabarit % 3]
+        t = self.titre_choisi or (TITRES_NEUFS if self.gabarit in (14, 15, 16, 17, 44, 45, 46, 47) and self.classe != "autre" else TITRES)[self.classe][self.gabarit % 3]
         t = t.upper() if self.g.random() < .4 else t
         while police(self.police, taille, True).getlength(t) > self.l - 110:
             taille -= 2
@@ -448,9 +486,167 @@ class Doc:
             page.paste(self.im, (90, 0))
             self.im = page
 
+    def contenu3(self):
+        """Titres possibles, champs et phrases d'un document pour « variee3 »."""
+        g, r, c, S = self.g, self.r, self.classe, f"{self.prenom} {self.nom}"
+        nom = (g.choice(["Nom", "Nom de famille"]), self.nom)
+        prenom = (g.choice(["Prénom", "Prénoms"]), self.prenom)
+        ne = (g.choice(["Date de naissance", "Né(e) le"]), self.date(1950, 2007))
+        carte = (g.choice(["N° CNIE", "Numéro de la carte", "Carte n°"]), self.numero())
+        recent, objet = self.date(2025, 2026), g.choice(["passeport", "permis", "carte"])
+        adresse = f"{r.randint(1, 200)} rue de l'Exemple, {self.ville}"
+        delivre = (g.choice(["Délivré le", "Date de délivrance", "Établi le"]), recent)
+        prix = f"{r.randint(20, 900)},{r.choice(['00', '00', '50'])} DH"
+        fictif = g.choice(["Document fictif, sans valeur.", "Fait à la demande de la personne.", "Exemplaire fictif remis à la personne."])
+        if c == "autre":
+            jeu = "neuf3" if self.gabarit < 100 else "train" if self.gabarit < 118 else "val"
+            sujet = AUTRES3[jeu][self.gabarit - {"neuf3": 60, "train": 100, "val": 118}[jeu]]
+            periode = f"du {self.date(2018, 2021)} au {self.date(2022, 2026)}"
+            return {
+                "attestation_travail": ("Attestation de travail", [nom, prenom, ("Fonction", "Technicien"), ("Depuis le", self.date(2010, 2024))], [f"Nous attestons que {S} travaille chez Société Exemple.", fictif]),
+                "courrier": ("Demande de rendez-vous", [], ["Madame, Monsieur,", f"Je souhaite un rendez-vous le {recent} à {self.ville}.", f"Cordialement, {S}."]),
+                "contrat": ("Contrat de location", [("Locataire", S), ("Adresse", adresse), ("Loyer", prix)], ["Le logement est loué pour une durée d'un an.", "Contrat fictif, sans valeur."]),
+                "invitation": ("Invitation", [("Le", recent), ("À", self.ville)], [f"{S} vous invite à une fête.", "Réponse souhaitée avant la fin du mois."]),
+                "ordonnance": ("Ordonnance", [("Patient", S), ("Date", recent)], ["Sirop fictif : une cuillère matin et soir.", "Repos pendant trois jours."]),
+                "recu_achat": ("Reçu d'achat", [("Magasin", "Boutique Exemple"), ("Article", r.choice(["Cahier", "Lampe", "Sac"])), ("Total", prix), ("Payé le", recent)], []),
+                "carte_visite": ("Société Exemple", [("Contact", S), ("Fonction", "Ingénieur"), ("Ville", self.ville)], []),
+                "emploi_du_temps": ("Emploi du temps", [("Lundi", "Réseaux"), ("Mardi", "Anglais"), ("Mercredi", "Projet"), ("Jeudi", "Sport")], []),
+                "quittance_loyer": ("Quittance de loyer", [("Locataire", S), ("Mois", recent[3:]), ("Montant payé", prix), ("Payé le", recent)], [f"Reçu la somme indiquée pour le logement de {self.ville}."]),
+                "assurance": ("Attestation d'assurance", [nom, prenom, ("Contrat", self.numero()), ("Valable jusqu'au", self.date(2026, 2028))], ["La compagnie Exemple assure la personne nommée.", fictif]),
+                "certificat_travail": ("Certificat de travail", [nom, prenom, ("Période", periode)], [f"Société Exemple certifie que {S} a travaillé dans ses services.", "La personne est libre de tout engagement."]),
+                "bon_livraison": ("Bon de livraison", [("Client", self.nom), ("Référence", f"BL-{r.randint(0, 9999):04d}"), ("Livré le", recent), ("Colis", str(r.randint(1, 9)))], []),
+                "reclamation": ("Lettre de réclamation", [], ["Madame, Monsieur,", f"Mon colis du {recent} n'est pas arrivé à {self.ville}.", f"Merci de me répondre. {S}."]),
+                "carte_fidelite": ("Carte de fidélité", [("Membre", S), ("Numéro", self.numero()), ("Points", str(r.randint(10, 900)))], []),
+                "carte_etudiant": ("Carte d'étudiant", [nom, prenom, ne, ("Filière", "Informatique")], []),
+                "diplome": ("Diplôme de fin de formation", [nom, prenom, ne, ("Mention", r.choice(["Bien", "Assez bien"]))], [f"L'école Exemple certifie que {S} a réussi la formation.", fictif]),
+                "devis": ("Devis de travaux", [("Client", S), ("Adresse", adresse), ("Montant", prix), ("Date", recent)], ["Devis valable trente jours."]),
+                "avis_passage": ("Avis de passage", [("Destinataire", S), ("Passage le", recent), ("Référence", self.numero())], ["Votre colis vous attend au bureau de l'Exemple."]),
+                "bulletin_paie": ("Bulletin de paie", [("Salarié", S), ("Période", recent[3:]), ("Net à payer", prix)], []),
+                "garantie": ("Bon de garantie", [("Appareil", r.choice(["Radio", "Four", "Montre"])), ("Acheté le", recent), ("Durée", "24 mois")], ["La garantie couvre les pannes fictives."]),
+                "carte_bibliotheque": ("Carte de bibliothèque", [nom, prenom, ("Numéro", self.numero()), ("Valable jusqu'au", self.date(2026, 2030))], []),
+                "lettre_motivation": ("Lettre de motivation", [], ["Madame, Monsieur,", "Votre entreprise m'intéresse et je souhaite la rejoindre.", f"Je suis disponible dès le {recent}. {S}."]),
+                "abonnement_sport": ("Abonnement de sport", [nom, prenom, ("Expire le", self.date(2026, 2028)), ("Salle", self.ville)], []),
+                "attestation_stage": ("Attestation de stage", [nom, prenom, ("Période", periode)], [f"Société Exemple atteste que {S} a effectué un stage.", fictif]),
+                "procuration": ("Procuration", [("Mandant", S), ("Fait le", recent)], [f"Je soussigné(e) {S} donne pouvoir à une autre personne", "pour retirer un colis à ma place."]),
+                "releve_bancaire": ("Relevé de compte", [("Titulaire", S), ("Mois", recent[3:]), ("Solde", prix)], ["Banque Exemple, relevé fictif."]),
+                "badge": ("Badge visiteur", [nom, prenom, ("Société", "Exemple"), ("Le", recent)], []),
+                "convocation": ("Convocation à une réunion", [("Le", recent), ("Lieu", self.ville)], [f"{S} est prié(e) de se présenter à la réunion.", "Merci d'apporter ce courrier."]),
+                "resultat_analyse": ("Résultats d'analyse", [("Patient", S), ("Prélevé le", recent), ("Glycémie", "0,90 g/L"), ("Fer", "normal")], ["Laboratoire Exemple, résultats fictifs."]),
+                "inscription_club": ("Bulletin d'inscription au club", [nom, prenom, ne, ("Activité", r.choice(["Échecs", "Natation"]))], ["Je souhaite participer aux activités du club."]),
+                "ticket_parking": ("Ticket de parking", [("Entrée le", recent), ("Payé", prix), ("Place", str(r.randint(1, 300)))], []),
+                "autorisation_sortie": ("Autorisation de sortie scolaire", [("Élève", S), ("Le", recent)], ["J'autorise mon enfant à participer à la visite du musée."]),
+                "bon_commande": ("Bon de commande", [("Client", S), ("Commande", self.numero()), ("Total", prix), ("Adresse", adresse)], []),
+                "lettre_recommandation": ("Lettre de recommandation", [], ["Madame, Monsieur,", f"Je recommande {S}, qui a travaillé avec moi à {self.ville}.", "Son travail a toujours été sérieux."]),
+            }[sujet]
+        titres = TITRES_V3[c] if self.gabarit >= 100 else TITRES_NEUF3[c] if self.gabarit >= 66 else TITRES[c]
+        # Chaque titre passe à son tour : pas de hasard sur ce que le réseau a vu
+        titre = titres[self.gabarit % len(titres)]
+        lignes, phrases = {
+            "cnie": ([carte, nom, prenom, ne, ("Valable jusqu'au", self.date(2024, 2036)), ("Lieu de naissance", self.ville)], []),
+            "permis": ([(g.choice(["N° du permis", "Numéro du permis", "Permis n°"]), self.numero()), nom, prenom, ne, delivre, ("Catégories", r.choice(["B", "A, B", "B, C"]))], []),
+            "passeport": ([(g.choice(["N° du passeport", "Numéro du passeport"]), self.numero()), nom, prenom, ne, (g.choice(["Expire le", "Date d'expiration"]), self.date(2024, 2036)), ("Délivré à", self.ville)], []),
+            "formulaire": ([nom, prenom, ne, carte, ("Motif", r.choice(["Première demande", "Renouvellement", "Perte ou vol"])), (g.choice(["Fait le", "Date de signature"]), recent), ("Adresse", adresse)], []),
+            "timbre": ([(g.choice(["Montant", "Montant payé", "Somme"]), r.choice(["500,00 DH", "300,00 DH", "100 DH", "75,00 DH"])), (g.choice(["Référence", "Référence du reçu", "Code"]), f"TEST-{r.randint(2025, 2026)}-{r.randint(0, 9999):04d}"),
+                        (g.choice(["Payé le", "Date de paiement"]), recent), ("Démarche", {"carte": "Carte d'identité"}.get(objet, objet.capitalize())), ("Payé par", S)], []),
+            "acte_naissance": ([(g.choice(["N° de l'acte", "Acte n°"]), f"TEST-{r.randint(1, 999)}"), nom, prenom, ne, (g.choice(["Lieu de naissance", "Né(e) à"]), self.ville), ("Père", r.choice(["Karim", "Omar", "Adam"]))],
+                               [f"Extrait fictif du registre de l'année {r.randint(1950, 2007)}.", "Mentions marginales : aucune."]),
+            "certificat_residence": ([nom, prenom, (g.choice(["Adresse", "Demeurant au", "Domicile"]), adresse), delivre, carte],
+                                     [f"Il est certifié que {S} habite à l'adresse indiquée.", fictif]),
+            "certificat_medical": ([nom, prenom, (g.choice(["Aptitude", "Conclusion", "Avis"]), r.choice(["Apte", "Apte avec correction", "Inapte"])), delivre, ("Médecin", "Docteur Fictif")],
+                                   [f"Je certifie avoir examiné {S}.", "Certificat fictif, sans valeur médicale."]),
+            "declaration_perte": ([nom, prenom, (g.choice(["Document perdu", "N° du document"]), self.numero()), (g.choice(["Déclaré le", "Date de déclaration", "Perdu le"]), recent), ("Lieu", self.ville)],
+                                  [f"Je déclare {r.choice(['la perte', 'le vol'])} de {'ma carte' if objet == 'carte' else 'mon ' + objet}.", "Ces renseignements fictifs sont exacts."]),
+        }[c]
+        garde = {"timbre": 3, "certificat_medical": 4, "certificat_residence": 4}.get(c, 4)
+        return titre, lignes[:garde + g.randint(0, len(lignes) - garde)], phrases
+
+    def variee3(self):
+        """v3 : la même famille de mises en page pour tous les types, « autre » compris. La forme de la page ne trahit plus le type.
+        Le jeu neuf 3 y ajoute deux formes jamais vues : titre en bas et bande sur le côté."""
+        g, r, c = self.g, self.r, self.classe
+        titre, lignes, phrases = self.contenu3()
+        petit = c in ("cnie", "permis", "passeport", "timbre") or not phrases
+        l, h = g.choice([(1000, 640), (1000, 700), (1000, 820), (1000, 1000), (760, 1000)] if petit and c != "formulaire" else
+                        [(1000, 1400), (1000, 1250), (1000, 1100), (1000, 1000), (1000, 820), (820, 1100)])
+        l, h = int(l * g.uniform(.94, 1.06)), int(h * g.uniform(.94, 1.06))
+        forme = ("bas" if self.gabarit % 2 else "bande") if self.gabarit < 100 and self.gabarit % 3 == 2 else None
+        self.page(l, h)
+        self.titre_choisi, taille = titre, g.randint(38, 60)
+        x0, bas = g.randint(40, 90), h - 40
+        if forme == "bas":
+            while police(self.police, taille, True).getlength(titre) > l - 110:
+                taille -= 2
+            self.ecrire(l / 2, h - 35, titre, taille, True, self.accent, "mb")
+            y, bas = 45, h - taille - 70
+        else:
+            y = self.titre(taille)
+        if g.random() < .5:
+            self.ecrire(x0, y - 8, g.choice(["Document fictif", "Sans valeur", "Exemplaire de test", "Document fictif, sans valeur"]), g.randint(20, 27), couleur=self.gris)
+            y += 38
+        x, large = x0, l - 2 * x0
+        if c in ("cnie", "permis", "passeport") or c == "autre" and titre.startswith(("Carte d'é", "Carte de b", "Badge", "Abonnement")):
+            p = int(min(l * .27, (bas - y) * .5))
+            place = g.choice(["gauche", "droite", "haut"]) if h >= l else g.choice(["gauche", "droite"])
+            self.visage({"gauche": x0, "droite": l - p - x0, "haut": x0}[place], y, p, int(p * 1.22))
+            if place == "haut":
+                y += int(p * 1.22) + 25
+            else:
+                x, large = x0 + (p + 45 if place == "gauche" else 0), large - p - 45
+        # Pied : signature et cachet, comme sur une lettre
+        if (phrases or c == "formulaire") and bas - y > 560:
+            Y = bas - 150
+            a, b = (x0, x0 + large * .6) if g.random() < .5 else (x0 + large * .6, x0)
+            if c == "formulaire" or g.random() < .5:
+                self.ecrire(a, Y, g.choice(["Signature", "Signature du demandeur"] if c == "formulaire" else ["Signature", "Fait pour servir et valoir"]), 23, couleur=self.gris)
+                if g.random() < .5:
+                    self.d.rectangle((a, Y + 34, a + 270, bas), outline=self.gris, width=2)
+            if r.random() < .8:
+                self.signature(a + 20, Y + 85)
+            if c != "formulaire" and g.random() < .6:
+                self.d.ellipse((b, Y - 15, b + 160, Y + 145), outline=self.accent, width=5)
+                self.ecrire(b + 80, Y + 65, "SPÉCIMEN", 22, True, self.accent, "mm")
+            bas = Y - 25
+        if c == "timbre" and g.random() < .4 and bas - y > 330:  # montant en gros
+            self.ecrire(x, y, lignes[0][1], 80, True, self.accent)
+            y, lignes = y + 115, lignes[1:]
+        if g.random() < .4:
+            g.shuffle(lignes)
+        t_phrase = g.randint(24, 31)
+        haut = t_phrase * 1.7 * 1.4 * sum(1 + int(police(self.police, t_phrase).getlength(p) / (l - 2 * x0) * 1.1) for p in phrases)
+        if phrases and lignes and bas - y - haut < 62 * len(lignes):  # pas la place pour les deux
+            phrases = []
+        if phrases and (not lignes or g.random() < .5):
+            y = self.texte(phrases, x0, y, t_phrase) + 12
+        elif phrases:
+            self.texte(phrases, x0, bas - haut, t_phrase)
+            bas -= haut + 15
+        n = len(lignes)
+        if n:
+            if self.style == "deux_colonnes" and large < 620 or self.style == "ligne" and large < 560:
+                self.style = "dessous"
+            colonnes = self.style == "deux_colonnes"
+            pas = min(g.randint(80, 150), (bas - y) / (math.ceil(n / 2) * 1.35 if colonnes else n))
+            t = min(g.randint(26, 40), pas / (1.35 if self.style == "ligne" else 2.4), large / 15)
+            if colonnes or self.style == "ligne":  # une longue valeur ne doit pas déborder
+                place_max = large / 2 - 20 if colonnes else large
+                while t > 15 and max(police(self.police, t, True).getlength(v if colonnes else f"{k} :   {v}") for k, v in lignes) > place_max:
+                    t -= 1
+            if g.random() < .35 and not colonnes:
+                for i in range(n + 1):
+                    self.d.line((x - 12, y + i * pas - 8, x + large, y + i * pas - 8), fill=self.gris, width=2)
+            self.champs(lignes, x, y, large, pas, t)
+        if forme == "bande":
+            page = Image.new("RGB", (l + 100, h), self.accent)
+            page.paste(self.im, (100 if g.random() < .5 else 0, 0))
+            self.im = page
+
     def rendre(self):
+        if self.classe != "photo_identite" and (self.gabarit >= 100 or 60 <= self.gabarit < 72 and (self.gabarit % 3 or self.classe == "autre")):
+            self.variee3()
+            marquer(self)
+            return self.im
         # Jeu neuf 2 : un gabarit sur deux garde la forme de la v1
-        varie = self.classe in VARIES and (20 <= self.gabarit < 40 or self.gabarit >= 40 and self.gabarit % 2)
+        varie = self.classe in VARIES and (20 <= self.gabarit < 40 or 40 <= self.gabarit < 60 and self.gabarit % 2)
         self.variee() if varie else getattr(self, self.classe)()
         marquer(self)
         return self.im
@@ -510,7 +706,7 @@ def fabriquer(tache):
     doc = Doc(classe, gabarit, jeu, cle)
     im, lignes = doc.rendre(), []
     r = random.Random("degradation-" + cle)
-    niveaux = {"test": range(4), "neuf": (i, i + 2), "neuf2": (i, i + 2)}.get(jeu) or [r.choice([0, 1, 1, 2, 2, 3])]
+    niveaux = {"test": range(4), "neuf": (i, i + 2), "neuf2": (i, i + 2), "neuf3": (i, i + 2)}.get(jeu) or [r.choice([0, 1, 1, 2, 2, 3])]
     for niveau in niveaux:
         nom = f"{jeu}/{classe}/g{gabarit}_{i:02d}_n{niveau}.jpg"
         (SORTIE / nom).parent.mkdir(parents=True, exist_ok=True)
@@ -535,14 +731,17 @@ def lire_texte(nom):
     return {"fichier": nom, "texte": " ".join(x.texte for x in ocr.lire(image.ouvrir((SORTIE / nom).read_bytes())))}
 
 
-def textes_v1(fichiers):
-    """Même image au bit près, donc même texte : inutile de la relire."""
-    v1 = SORTIE.parent / "classification"
-    if SORTIE.name != "classification_v2" or not (v1 / "ocr.csv").exists():
-        return {}
-    with (v1 / "ocr.csv").open(encoding="utf-8", newline="") as f:
-        textes = {x["fichier"]: x["texte"] for x in csv.DictReader(f)}
-    return {f: textes[f] for f in fichiers if f in textes and (v1 / f).exists() and (v1 / f).read_bytes() == (SORTIE / f).read_bytes()}
+def textes_connus(fichiers):
+    """Même image au bit près que dans une version précédente, donc même texte : inutile de la relire."""
+    connus = {}
+    precedents = {"classification_v2": ["classification"], "classification_v3": ["classification", "classification_v2"]}.get(SORTIE.name, [])
+    for ancien in (SORTIE.parent / n for n in precedents):
+        if not (ancien / "ocr.csv").exists():
+            continue
+        with (ancien / "ocr.csv").open(encoding="utf-8", newline="") as f:
+            textes = {x["fichier"]: x["texte"] for x in csv.DictReader(f)}
+        connus |= {f: textes[f] for f in fichiers if f in textes and (ancien / f).exists() and (ancien / f).read_bytes() == (SORTIE / f).read_bytes()}
+    return connus
 
 
 def ecrire_csv(nom, lignes):
@@ -564,11 +763,11 @@ def main():
         lignes = [x for r in ex.map(fabriquer, taches, chunksize=20) for x in r]
     ecrire_csv("index.csv", lignes)
     # Environ 1 s par image : 72 documents d'entraînement par type, toute la validation et tout le test
-    par_gabarit = lambda c: 4 if SORTIE.name == "classification_v2" and c in VARIES else 12  # noqa: E731
+    par_gabarit = lambda c: 3 if SORTIE.name == "classification_v3" and c in VARIES3 else 4 if SORTIE.name == "classification_v2" and c in VARIES else 12  # noqa: E731
     a_lire = [x["fichier"] for x in lignes if x["jeu"] != "train" or int(x["document"].rsplit("-", 1)[1]) < par_gabarit(x["classe"])]
-    connus = textes_v1(a_lire)
+    connus = textes_connus(a_lire)
     reste = [f for f in a_lire if f not in connus]
-    print(len(lignes), "images. Texte repris de la v1 :", len(connus), "; à lire :", len(reste), flush=True)
+    print(len(lignes), "images. Texte repris des versions précédentes :", len(connus), "; à lire :", len(reste), flush=True)
     with ProcessPoolExecutor(3, initializer=_un_moteur_par_processus) as ex:
         connus |= {x["fichier"]: x["texte"] for x in ex.map(lire_texte, reste, chunksize=8)}
     ecrire_csv("ocr.csv", [{"fichier": f, "texte": connus[f]} for f in a_lire])

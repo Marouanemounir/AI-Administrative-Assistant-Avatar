@@ -1,0 +1,529 @@
+fichier,classe,jeu,gabarit,document,nom,police,niveau,image,conf_image,texte_lu,conf_texte,decision
+neuf3/acte_naissance/g60_00_n0.jpg,acte_naissance,neuf3,60,acte_naissance-60-0,BENMIRAGE,BOOKOS,0,declaration_perte,0.448,acte_naissance,0.926,demander
+neuf3/acte_naissance/g60_00_n2.jpg,acte_naissance,neuf3,60,acte_naissance-60-0,BENMIRAGE,BOOKOS,2,acte_naissance,0.875,acte_naissance,0.926,acte_naissance
+neuf3/acte_naissance/g60_01_n1.jpg,acte_naissance,neuf3,60,acte_naissance-60-1,CHIMERE,BOOKOS,1,declaration_perte,0.844,acte_naissance,0.936,demander
+neuf3/acte_naissance/g60_01_n3.jpg,acte_naissance,neuf3,60,acte_naissance-60-1,CHIMERE,BOOKOS,3,declaration_perte,0.624,acte_naissance,0.92,demander
+neuf3/acte_naissance/g61_00_n0.jpg,acte_naissance,neuf3,61,acte_naissance-61-0,EL FEINTE,GIL_____,0,acte_naissance,0.66,acte_naissance,0.968,acte_naissance
+neuf3/acte_naissance/g61_00_n2.jpg,acte_naissance,neuf3,61,acte_naissance-61-0,EL FEINTE,GIL_____,2,acte_naissance,0.9,acte_naissance,0.978,acte_naissance
+neuf3/acte_naissance/g61_01_n1.jpg,acte_naissance,neuf3,61,acte_naissance-61-1,BENMIRAGE,GIL_____,1,certificat_medical,0.685,acte_naissance,0.973,demander
+neuf3/acte_naissance/g61_01_n3.jpg,acte_naissance,neuf3,61,acte_naissance-61-1,BENMIRAGE,GIL_____,3,acte_naissance,0.594,acte_naissance,0.971,acte_naissance
+neuf3/acte_naissance/g62_00_n0.jpg,acte_naissance,neuf3,62,acte_naissance-62-0,EL FEINTE,ROCK,0,acte_naissance,0.477,acte_naissance,0.991,demander
+neuf3/acte_naissance/g62_00_n2.jpg,acte_naissance,neuf3,62,acte_naissance-62-0,EL FEINTE,ROCK,2,acte_naissance,0.624,acte_naissance,0.99,acte_naissance
+neuf3/acte_naissance/g62_01_n1.jpg,acte_naissance,neuf3,62,acte_naissance-62-1,EL FEINTE,ROCK,1,acte_naissance,0.458,acte_naissance,0.989,demander
+neuf3/acte_naissance/g62_01_n3.jpg,acte_naissance,neuf3,62,acte_naissance-62-1,EL FEINTE,ROCK,3,certificat_medical,0.792,acte_naissance,0.989,demander
+neuf3/acte_naissance/g63_00_n0.jpg,acte_naissance,neuf3,63,acte_naissance-63-0,LEURRON,CALIST,0,acte_naissance,0.747,acte_naissance,0.944,acte_naissance
+neuf3/acte_naissance/g63_00_n2.jpg,acte_naissance,neuf3,63,acte_naissance-63-0,LEURRON,CALIST,2,acte_naissance,0.919,acte_naissance,0.946,acte_naissance
+neuf3/acte_naissance/g63_01_n1.jpg,acte_naissance,neuf3,63,acte_naissance-63-1,CHIMERE,CALIST,1,acte_naissance,0.93,acte_naissance,0.954,acte_naissance
+neuf3/acte_naissance/g63_01_n3.jpg,acte_naissance,neuf3,63,acte_naissance-63-1,CHIMERE,CALIST,3,acte_naissance,0.92,acte_naissance,0.938,acte_naissance
+neuf3/acte_naissance/g64_00_n0.jpg,acte_naissance,neuf3,64,acte_naissance-64-0,CHIMERE,BOOKOS,0,acte_naissance,0.814,acte_naissance,0.973,acte_naissance
+neuf3/acte_naissance/g64_00_n2.jpg,acte_naissance,neuf3,64,acte_naissance-64-0,CHIMERE,BOOKOS,2,acte_naissance,0.879,acte_naissance,0.973,acte_naissance
+neuf3/acte_naissance/g64_01_n1.jpg,acte_naissance,neuf3,64,acte_naissance-64-1,BENMIRAGE,BOOKOS,1,acte_naissance,0.745,acte_naissance,0.975,acte_naissance
+neuf3/acte_naissance/g64_01_n3.jpg,acte_naissance,neuf3,64,acte_naissance-64-1,BENMIRAGE,BOOKOS,3,acte_naissance,0.896,acte_naissance,0.972,acte_naissance
+neuf3/acte_naissance/g65_00_n0.jpg,acte_naissance,neuf3,65,acte_naissance-65-0,CHIMERE,GIL_____,0,acte_naissance,0.662,acte_naissance,0.988,acte_naissance
+neuf3/acte_naissance/g65_00_n2.jpg,acte_naissance,neuf3,65,acte_naissance-65-0,CHIMERE,GIL_____,2,acte_naissance,0.922,acte_naissance,0.989,acte_naissance
+neuf3/acte_naissance/g65_01_n1.jpg,acte_naissance,neuf3,65,acte_naissance-65-1,LEURRON,GIL_____,1,declaration_perte,0.449,acte_naissance,0.992,demander
+neuf3/acte_naissance/g65_01_n3.jpg,acte_naissance,neuf3,65,acte_naissance-65-1,LEURRON,GIL_____,3,acte_naissance,0.849,acte_naissance,0.992,acte_naissance
+neuf3/acte_naissance/g66_00_n0.jpg,acte_naissance,neuf3,66,acte_naissance-66-0,LEURRON,ROCK,0,acte_naissance,0.855,acte_naissance,0.962,acte_naissance
+neuf3/acte_naissance/g66_00_n2.jpg,acte_naissance,neuf3,66,acte_naissance-66-0,LEURRON,ROCK,2,acte_naissance,0.955,acte_naissance,0.956,acte_naissance
+neuf3/acte_naissance/g66_01_n1.jpg,acte_naissance,neuf3,66,acte_naissance-66-1,BENMIRAGE,ROCK,1,acte_naissance,0.924,acte_naissance,0.949,acte_naissance
+neuf3/acte_naissance/g66_01_n3.jpg,acte_naissance,neuf3,66,acte_naissance-66-1,BENMIRAGE,ROCK,3,acte_naissance,0.966,acte_naissance,0.467,demander
+neuf3/acte_naissance/g67_00_n0.jpg,acte_naissance,neuf3,67,acte_naissance-67-0,CHIMERE,CALIST,0,certificat_medical,0.751,acte_naissance,0.976,demander
+neuf3/acte_naissance/g67_00_n2.jpg,acte_naissance,neuf3,67,acte_naissance-67-0,CHIMERE,CALIST,2,acte_naissance,0.655,acte_naissance,0.965,acte_naissance
+neuf3/acte_naissance/g67_01_n1.jpg,acte_naissance,neuf3,67,acte_naissance-67-1,EL FEINTE,CALIST,1,certificat_medical,0.778,acte_naissance,0.98,demander
+neuf3/acte_naissance/g67_01_n3.jpg,acte_naissance,neuf3,67,acte_naissance-67-1,EL FEINTE,CALIST,3,certificat_medical,0.71,acte_naissance,0.951,demander
+neuf3/acte_naissance/g68_00_n0.jpg,acte_naissance,neuf3,68,acte_naissance-68-0,LEURRON,BOOKOS,0,acte_naissance,0.601,acte_naissance,0.985,acte_naissance
+neuf3/acte_naissance/g68_00_n2.jpg,acte_naissance,neuf3,68,acte_naissance-68-0,LEURRON,BOOKOS,2,acte_naissance,0.769,acte_naissance,0.979,acte_naissance
+neuf3/acte_naissance/g68_01_n1.jpg,acte_naissance,neuf3,68,acte_naissance-68-1,CHIMERE,BOOKOS,1,acte_naissance,0.633,acte_naissance,0.987,acte_naissance
+neuf3/acte_naissance/g68_01_n3.jpg,acte_naissance,neuf3,68,acte_naissance-68-1,CHIMERE,BOOKOS,3,autre,0.363,acte_naissance,0.978,demander
+neuf3/acte_naissance/g69_00_n0.jpg,acte_naissance,neuf3,69,acte_naissance-69-0,BENMIRAGE,GIL_____,0,acte_naissance,0.97,acte_naissance,0.945,acte_naissance
+neuf3/acte_naissance/g69_00_n2.jpg,acte_naissance,neuf3,69,acte_naissance-69-0,BENMIRAGE,GIL_____,2,acte_naissance,0.933,acte_naissance,0.946,acte_naissance
+neuf3/acte_naissance/g69_01_n1.jpg,acte_naissance,neuf3,69,acte_naissance-69-1,CHIMERE,GIL_____,1,acte_naissance,0.966,acte_naissance,0.941,acte_naissance
+neuf3/acte_naissance/g69_01_n3.jpg,acte_naissance,neuf3,69,acte_naissance-69-1,CHIMERE,GIL_____,3,acte_naissance,0.913,acte_naissance,0.941,acte_naissance
+neuf3/acte_naissance/g70_00_n0.jpg,acte_naissance,neuf3,70,acte_naissance-70-0,EL FEINTE,ROCK,0,acte_naissance,0.758,acte_naissance,0.982,acte_naissance
+neuf3/acte_naissance/g70_00_n2.jpg,acte_naissance,neuf3,70,acte_naissance-70-0,EL FEINTE,ROCK,2,acte_naissance,0.857,acte_naissance,0.986,acte_naissance
+neuf3/acte_naissance/g70_01_n1.jpg,acte_naissance,neuf3,70,acte_naissance-70-1,BENMIRAGE,ROCK,1,acte_naissance,0.69,acte_naissance,0.977,acte_naissance
+neuf3/acte_naissance/g70_01_n3.jpg,acte_naissance,neuf3,70,acte_naissance-70-1,BENMIRAGE,ROCK,3,acte_naissance,0.753,acte_naissance,0.802,acte_naissance
+neuf3/acte_naissance/g71_00_n0.jpg,acte_naissance,neuf3,71,acte_naissance-71-0,CHIMERE,CALIST,0,acte_naissance,0.736,acte_naissance,0.962,acte_naissance
+neuf3/acte_naissance/g71_00_n2.jpg,acte_naissance,neuf3,71,acte_naissance-71-0,CHIMERE,CALIST,2,acte_naissance,0.944,acte_naissance,0.963,acte_naissance
+neuf3/acte_naissance/g71_01_n1.jpg,acte_naissance,neuf3,71,acte_naissance-71-1,EL FEINTE,CALIST,1,acte_naissance,0.8,acte_naissance,0.967,acte_naissance
+neuf3/acte_naissance/g71_01_n3.jpg,acte_naissance,neuf3,71,acte_naissance-71-1,EL FEINTE,CALIST,3,acte_naissance,0.759,acte_naissance,0.936,acte_naissance
+neuf3/autre/g60_00_n0.jpg,autre,neuf3,60,autre-60-0,BENMIRAGE,BOOKOS,0,cnie,0.982,passeport,0.418,demander
+neuf3/autre/g60_00_n2.jpg,autre,neuf3,60,autre-60-0,BENMIRAGE,BOOKOS,2,cnie,0.987,passeport,0.418,demander
+neuf3/autre/g60_01_n1.jpg,autre,neuf3,60,autre-60-1,BENMIRAGE,BOOKOS,1,cnie,0.989,passeport,0.482,demander
+neuf3/autre/g60_01_n3.jpg,autre,neuf3,60,autre-60-1,BENMIRAGE,BOOKOS,3,cnie,0.965,passeport,0.482,demander
+neuf3/autre/g61_00_n0.jpg,autre,neuf3,61,autre-61-0,EL FEINTE,GIL_____,0,certificat_residence,0.837,autre,0.694,demander
+neuf3/autre/g61_00_n2.jpg,autre,neuf3,61,autre-61-0,EL FEINTE,GIL_____,2,autre,0.534,autre,0.69,autre
+neuf3/autre/g61_01_n1.jpg,autre,neuf3,61,autre-61-1,EL FEINTE,GIL_____,1,autre,0.821,autre,0.73,autre
+neuf3/autre/g61_01_n3.jpg,autre,neuf3,61,autre-61-1,EL FEINTE,GIL_____,3,autre,0.815,autre,0.649,autre
+neuf3/autre/g62_00_n0.jpg,autre,neuf3,62,autre-62-0,LEURRON,ROCK,0,acte_naissance,0.465,autre,0.883,demander
+neuf3/autre/g62_00_n2.jpg,autre,neuf3,62,autre-62-0,LEURRON,ROCK,2,autre,0.461,autre,0.883,demander
+neuf3/autre/g62_01_n1.jpg,autre,neuf3,62,autre-62-1,CHIMERE,ROCK,1,autre,0.543,autre,0.882,autre
+neuf3/autre/g62_01_n3.jpg,autre,neuf3,62,autre-62-1,CHIMERE,ROCK,3,autre,0.773,photo_identite,0.408,demander
+neuf3/autre/g63_00_n0.jpg,autre,neuf3,63,autre-63-0,BENMIRAGE,CALIST,0,acte_naissance,0.74,autre,0.639,demander
+neuf3/autre/g63_00_n2.jpg,autre,neuf3,63,autre-63-0,BENMIRAGE,CALIST,2,acte_naissance,0.48,autre,0.639,demander
+neuf3/autre/g63_01_n1.jpg,autre,neuf3,63,autre-63-1,EL FEINTE,CALIST,1,acte_naissance,0.74,autre,0.649,demander
+neuf3/autre/g63_01_n3.jpg,autre,neuf3,63,autre-63-1,EL FEINTE,CALIST,3,acte_naissance,0.687,autre,0.649,demander
+neuf3/autre/g64_00_n0.jpg,autre,neuf3,64,autre-64-0,LEURRON,BOOKOS,0,cnie,0.494,autre,0.706,demander
+neuf3/autre/g64_00_n2.jpg,autre,neuf3,64,autre-64-0,LEURRON,BOOKOS,2,cnie,0.702,autre,0.706,demander
+neuf3/autre/g64_01_n1.jpg,autre,neuf3,64,autre-64-1,LEURRON,BOOKOS,1,cnie,0.881,autre,0.68,demander
+neuf3/autre/g64_01_n3.jpg,autre,neuf3,64,autre-64-1,LEURRON,BOOKOS,3,cnie,0.706,autre,0.68,demander
+neuf3/autre/g65_00_n0.jpg,autre,neuf3,65,autre-65-0,LEURRON,GIL_____,0,certificat_residence,0.911,autre,0.7,demander
+neuf3/autre/g65_00_n2.jpg,autre,neuf3,65,autre-65-0,LEURRON,GIL_____,2,certificat_residence,0.784,autre,0.715,demander
+neuf3/autre/g65_01_n1.jpg,autre,neuf3,65,autre-65-1,BENMIRAGE,GIL_____,1,certificat_residence,0.663,autre,0.718,demander
+neuf3/autre/g65_01_n3.jpg,autre,neuf3,65,autre-65-1,BENMIRAGE,GIL_____,3,certificat_residence,0.786,autre,0.709,demander
+neuf3/autre/g66_00_n0.jpg,autre,neuf3,66,autre-66-0,LEURRON,ROCK,0,certificat_residence,0.504,autre,0.53,demander
+neuf3/autre/g66_00_n2.jpg,autre,neuf3,66,autre-66-0,LEURRON,ROCK,2,certificat_residence,0.697,autre,0.566,demander
+neuf3/autre/g66_01_n1.jpg,autre,neuf3,66,autre-66-1,BENMIRAGE,ROCK,1,certificat_residence,0.794,autre,0.601,demander
+neuf3/autre/g66_01_n3.jpg,autre,neuf3,66,autre-66-1,BENMIRAGE,ROCK,3,certificat_residence,0.623,autre,0.521,demander
+neuf3/autre/g67_00_n0.jpg,autre,neuf3,67,autre-67-0,BENMIRAGE,CALIST,0,autre,0.302,autre,0.448,demander
+neuf3/autre/g67_00_n2.jpg,autre,neuf3,67,autre-67-0,BENMIRAGE,CALIST,2,acte_naissance,0.281,autre,0.466,demander
+neuf3/autre/g67_01_n1.jpg,autre,neuf3,67,autre-67-1,EL FEINTE,CALIST,1,autre,0.221,autre,0.458,demander
+neuf3/autre/g67_01_n3.jpg,autre,neuf3,67,autre-67-1,EL FEINTE,CALIST,3,certificat_medical,0.287,photo_identite,0.378,demander
+neuf3/autre/g68_00_n0.jpg,autre,neuf3,68,autre-68-0,EL FEINTE,BOOKOS,0,autre,0.923,autre,0.601,autre
+neuf3/autre/g68_00_n2.jpg,autre,neuf3,68,autre-68-0,EL FEINTE,BOOKOS,2,autre,0.512,autre,0.601,autre
+neuf3/autre/g68_01_n1.jpg,autre,neuf3,68,autre-68-1,EL FEINTE,BOOKOS,1,autre,0.696,autre,0.748,autre
+neuf3/autre/g68_01_n3.jpg,autre,neuf3,68,autre-68-1,EL FEINTE,BOOKOS,3,autre,0.927,autre,0.725,autre
+neuf3/autre/g69_00_n0.jpg,autre,neuf3,69,autre-69-0,LEURRON,GIL_____,0,autre,0.482,autre,0.553,demander
+neuf3/autre/g69_00_n2.jpg,autre,neuf3,69,autre-69-0,LEURRON,GIL_____,2,autre,0.476,autre,0.551,demander
+neuf3/autre/g69_01_n1.jpg,autre,neuf3,69,autre-69-1,EL FEINTE,GIL_____,1,autre,0.706,autre,0.57,autre
+neuf3/autre/g69_01_n3.jpg,autre,neuf3,69,autre-69-1,EL FEINTE,GIL_____,3,autre,0.744,autre,0.569,autre
+neuf3/autre/g70_00_n0.jpg,autre,neuf3,70,autre-70-0,CHIMERE,ROCK,0,certificat_medical,0.467,autre,0.551,demander
+neuf3/autre/g70_00_n2.jpg,autre,neuf3,70,autre-70-0,CHIMERE,ROCK,2,certificat_residence,0.629,autre,0.686,demander
+neuf3/autre/g70_01_n1.jpg,autre,neuf3,70,autre-70-1,CHIMERE,ROCK,1,certificat_residence,0.644,autre,0.735,demander
+neuf3/autre/g70_01_n3.jpg,autre,neuf3,70,autre-70-1,CHIMERE,ROCK,3,certificat_residence,0.904,autre,0.748,demander
+neuf3/autre/g71_00_n0.jpg,autre,neuf3,71,autre-71-0,LEURRON,CALIST,0,autre,0.872,autre,0.946,autre
+neuf3/autre/g71_00_n2.jpg,autre,neuf3,71,autre-71-0,LEURRON,CALIST,2,autre,0.95,autre,0.812,autre
+neuf3/autre/g71_01_n1.jpg,autre,neuf3,71,autre-71-1,LEURRON,CALIST,1,autre,0.809,autre,0.947,autre
+neuf3/autre/g71_01_n3.jpg,autre,neuf3,71,autre-71-1,LEURRON,CALIST,3,autre,0.996,autre,0.927,autre
+neuf3/certificat_medical/g60_00_n0.jpg,certificat_medical,neuf3,60,certificat_medical-60-0,CHIMERE,BOOKOS,0,certificat_medical,0.937,certificat_medical,0.984,certificat_medical
+neuf3/certificat_medical/g60_00_n2.jpg,certificat_medical,neuf3,60,certificat_medical-60-0,CHIMERE,BOOKOS,2,certificat_medical,0.916,certificat_medical,0.984,certificat_medical
+neuf3/certificat_medical/g60_01_n1.jpg,certificat_medical,neuf3,60,certificat_medical-60-1,LEURRON,BOOKOS,1,certificat_medical,0.972,certificat_medical,0.985,certificat_medical
+neuf3/certificat_medical/g60_01_n3.jpg,certificat_medical,neuf3,60,certificat_medical-60-1,LEURRON,BOOKOS,3,certificat_medical,0.954,certificat_medical,0.789,certificat_medical
+neuf3/certificat_medical/g61_00_n0.jpg,certificat_medical,neuf3,61,certificat_medical-61-0,LEURRON,GIL_____,0,certificat_residence,0.778,certificat_medical,0.988,demander
+neuf3/certificat_medical/g61_00_n2.jpg,certificat_medical,neuf3,61,certificat_medical-61-0,LEURRON,GIL_____,2,certificat_residence,0.701,certificat_medical,0.99,demander
+neuf3/certificat_medical/g61_01_n1.jpg,certificat_medical,neuf3,61,certificat_medical-61-1,LEURRON,GIL_____,1,declaration_perte,0.525,certificat_medical,0.98,demander
+neuf3/certificat_medical/g61_01_n3.jpg,certificat_medical,neuf3,61,certificat_medical-61-1,LEURRON,GIL_____,3,declaration_perte,0.427,certificat_medical,0.98,demander
+neuf3/certificat_medical/g62_00_n0.jpg,certificat_medical,neuf3,62,certificat_medical-62-0,LEURRON,ROCK,0,acte_naissance,0.605,certificat_medical,0.988,demander
+neuf3/certificat_medical/g62_00_n2.jpg,certificat_medical,neuf3,62,certificat_medical-62-0,LEURRON,ROCK,2,autre,0.78,certificat_medical,0.986,demander
+neuf3/certificat_medical/g62_01_n1.jpg,certificat_medical,neuf3,62,certificat_medical-62-1,LEURRON,ROCK,1,autre,0.514,certificat_medical,0.981,demander
+neuf3/certificat_medical/g62_01_n3.jpg,certificat_medical,neuf3,62,certificat_medical-62-1,LEURRON,ROCK,3,autre,0.876,certificat_medical,0.497,demander
+neuf3/certificat_medical/g63_00_n0.jpg,certificat_medical,neuf3,63,certificat_medical-63-0,EL FEINTE,CALIST,0,certificat_medical,0.978,certificat_medical,0.985,certificat_medical
+neuf3/certificat_medical/g63_00_n2.jpg,certificat_medical,neuf3,63,certificat_medical-63-0,EL FEINTE,CALIST,2,certificat_medical,0.947,certificat_medical,0.984,certificat_medical
+neuf3/certificat_medical/g63_01_n1.jpg,certificat_medical,neuf3,63,certificat_medical-63-1,BENMIRAGE,CALIST,1,certificat_medical,0.975,certificat_medical,0.981,certificat_medical
+neuf3/certificat_medical/g63_01_n3.jpg,certificat_medical,neuf3,63,certificat_medical-63-1,BENMIRAGE,CALIST,3,certificat_medical,0.959,certificat_medical,0.981,certificat_medical
+neuf3/certificat_medical/g64_00_n0.jpg,certificat_medical,neuf3,64,certificat_medical-64-0,CHIMERE,BOOKOS,0,certificat_residence,0.513,certificat_medical,0.988,demander
+neuf3/certificat_medical/g64_00_n2.jpg,certificat_medical,neuf3,64,certificat_medical-64-0,CHIMERE,BOOKOS,2,certificat_residence,0.902,certificat_medical,0.982,demander
+neuf3/certificat_medical/g64_01_n1.jpg,certificat_medical,neuf3,64,certificat_medical-64-1,BENMIRAGE,BOOKOS,1,certificat_residence,0.789,certificat_medical,0.986,demander
+neuf3/certificat_medical/g64_01_n3.jpg,certificat_medical,neuf3,64,certificat_medical-64-1,BENMIRAGE,BOOKOS,3,certificat_residence,0.715,certificat_medical,0.986,demander
+neuf3/certificat_medical/g65_00_n0.jpg,certificat_medical,neuf3,65,certificat_medical-65-0,CHIMERE,GIL_____,0,formulaire,0.833,certificat_medical,0.943,demander
+neuf3/certificat_medical/g65_00_n2.jpg,certificat_medical,neuf3,65,certificat_medical-65-0,CHIMERE,GIL_____,2,formulaire,0.834,certificat_medical,0.952,demander
+neuf3/certificat_medical/g65_01_n1.jpg,certificat_medical,neuf3,65,certificat_medical-65-1,CHIMERE,GIL_____,1,formulaire,0.798,certificat_medical,0.95,demander
+neuf3/certificat_medical/g65_01_n3.jpg,certificat_medical,neuf3,65,certificat_medical-65-1,CHIMERE,GIL_____,3,formulaire,0.757,certificat_medical,0.95,demander
+neuf3/certificat_medical/g66_00_n0.jpg,certificat_medical,neuf3,66,certificat_medical-66-0,CHIMERE,ROCK,0,certificat_medical,0.873,certificat_medical,0.986,certificat_medical
+neuf3/certificat_medical/g66_00_n2.jpg,certificat_medical,neuf3,66,certificat_medical-66-0,CHIMERE,ROCK,2,certificat_medical,0.881,certificat_medical,0.986,certificat_medical
+neuf3/certificat_medical/g66_01_n1.jpg,certificat_medical,neuf3,66,certificat_medical-66-1,LEURRON,ROCK,1,certificat_medical,0.859,certificat_medical,0.979,certificat_medical
+neuf3/certificat_medical/g66_01_n3.jpg,certificat_medical,neuf3,66,certificat_medical-66-1,LEURRON,ROCK,3,certificat_medical,0.919,certificat_medical,0.908,certificat_medical
+neuf3/certificat_medical/g67_00_n0.jpg,certificat_medical,neuf3,67,certificat_medical-67-0,CHIMERE,CALIST,0,certificat_medical,0.412,certificat_medical,0.963,demander
+neuf3/certificat_medical/g67_00_n2.jpg,certificat_medical,neuf3,67,certificat_medical-67-0,CHIMERE,CALIST,2,acte_naissance,0.481,certificat_medical,0.961,demander
+neuf3/certificat_medical/g67_01_n1.jpg,certificat_medical,neuf3,67,certificat_medical-67-1,CHIMERE,CALIST,1,certificat_medical,0.381,certificat_medical,0.947,demander
+neuf3/certificat_medical/g67_01_n3.jpg,certificat_medical,neuf3,67,certificat_medical-67-1,CHIMERE,CALIST,3,acte_naissance,0.648,certificat_medical,0.958,demander
+neuf3/certificat_medical/g68_00_n0.jpg,certificat_medical,neuf3,68,certificat_medical-68-0,EL FEINTE,BOOKOS,0,acte_naissance,0.82,certificat_medical,0.991,demander
+neuf3/certificat_medical/g68_00_n2.jpg,certificat_medical,neuf3,68,certificat_medical-68-0,EL FEINTE,BOOKOS,2,acte_naissance,0.449,certificat_medical,0.989,demander
+neuf3/certificat_medical/g68_01_n1.jpg,certificat_medical,neuf3,68,certificat_medical-68-1,LEURRON,BOOKOS,1,certificat_medical,0.703,certificat_medical,0.984,certificat_medical
+neuf3/certificat_medical/g68_01_n3.jpg,certificat_medical,neuf3,68,certificat_medical-68-1,LEURRON,BOOKOS,3,certificat_medical,0.799,certificat_medical,0.976,certificat_medical
+neuf3/certificat_medical/g69_00_n0.jpg,certificat_medical,neuf3,69,certificat_medical-69-0,CHIMERE,GIL_____,0,certificat_medical,0.952,certificat_medical,0.984,certificat_medical
+neuf3/certificat_medical/g69_00_n2.jpg,certificat_medical,neuf3,69,certificat_medical-69-0,CHIMERE,GIL_____,2,certificat_medical,0.925,certificat_medical,0.851,certificat_medical
+neuf3/certificat_medical/g69_01_n1.jpg,certificat_medical,neuf3,69,certificat_medical-69-1,CHIMERE,GIL_____,1,certificat_medical,0.944,certificat_medical,0.976,certificat_medical
+neuf3/certificat_medical/g69_01_n3.jpg,certificat_medical,neuf3,69,certificat_medical-69-1,CHIMERE,GIL_____,3,certificat_medical,0.919,certificat_medical,0.991,certificat_medical
+neuf3/certificat_medical/g70_00_n0.jpg,certificat_medical,neuf3,70,certificat_medical-70-0,CHIMERE,ROCK,0,acte_naissance,0.406,certificat_medical,0.985,demander
+neuf3/certificat_medical/g70_00_n2.jpg,certificat_medical,neuf3,70,certificat_medical-70-0,CHIMERE,ROCK,2,acte_naissance,0.489,certificat_medical,0.985,demander
+neuf3/certificat_medical/g70_01_n1.jpg,certificat_medical,neuf3,70,certificat_medical-70-1,LEURRON,ROCK,1,acte_naissance,0.507,certificat_medical,0.986,demander
+neuf3/certificat_medical/g70_01_n3.jpg,certificat_medical,neuf3,70,certificat_medical-70-1,LEURRON,ROCK,3,acte_naissance,0.908,certificat_medical,0.987,demander
+neuf3/certificat_medical/g71_00_n0.jpg,certificat_medical,neuf3,71,certificat_medical-71-0,CHIMERE,CALIST,0,acte_naissance,0.288,certificat_medical,0.987,demander
+neuf3/certificat_medical/g71_00_n2.jpg,certificat_medical,neuf3,71,certificat_medical-71-0,CHIMERE,CALIST,2,certificat_medical,0.248,certificat_medical,0.987,demander
+neuf3/certificat_medical/g71_01_n1.jpg,certificat_medical,neuf3,71,certificat_medical-71-1,BENMIRAGE,CALIST,1,declaration_perte,0.465,certificat_medical,0.985,demander
+neuf3/certificat_medical/g71_01_n3.jpg,certificat_medical,neuf3,71,certificat_medical-71-1,BENMIRAGE,CALIST,3,certificat_residence,0.292,certificat_medical,0.983,demander
+neuf3/certificat_residence/g60_00_n0.jpg,certificat_residence,neuf3,60,certificat_residence-60-0,BENMIRAGE,BOOKOS,0,certificat_residence,0.969,certificat_residence,0.941,certificat_residence
+neuf3/certificat_residence/g60_00_n2.jpg,certificat_residence,neuf3,60,certificat_residence-60-0,BENMIRAGE,BOOKOS,2,certificat_residence,0.913,certificat_residence,0.933,certificat_residence
+neuf3/certificat_residence/g60_01_n1.jpg,certificat_residence,neuf3,60,certificat_residence-60-1,LEURRON,BOOKOS,1,certificat_residence,0.812,certificat_residence,0.961,certificat_residence
+neuf3/certificat_residence/g60_01_n3.jpg,certificat_residence,neuf3,60,certificat_residence-60-1,LEURRON,BOOKOS,3,certificat_residence,0.924,certificat_residence,0.959,certificat_residence
+neuf3/certificat_residence/g61_00_n0.jpg,certificat_residence,neuf3,61,certificat_residence-61-0,CHIMERE,GIL_____,0,certificat_residence,0.569,certificat_residence,0.96,certificat_residence
+neuf3/certificat_residence/g61_00_n2.jpg,certificat_residence,neuf3,61,certificat_residence-61-0,CHIMERE,GIL_____,2,certificat_medical,0.447,certificat_residence,0.946,demander
+neuf3/certificat_residence/g61_01_n1.jpg,certificat_residence,neuf3,61,certificat_residence-61-1,BENMIRAGE,GIL_____,1,certificat_residence,0.859,certificat_residence,0.964,certificat_residence
+neuf3/certificat_residence/g61_01_n3.jpg,certificat_residence,neuf3,61,certificat_residence-61-1,BENMIRAGE,GIL_____,3,certificat_residence,0.471,certificat_residence,0.921,demander
+neuf3/certificat_residence/g62_00_n0.jpg,certificat_residence,neuf3,62,certificat_residence-62-0,CHIMERE,ROCK,0,certificat_residence,0.609,certificat_residence,0.91,certificat_residence
+neuf3/certificat_residence/g62_00_n2.jpg,certificat_residence,neuf3,62,certificat_residence-62-0,CHIMERE,ROCK,2,certificat_residence,0.848,certificat_residence,0.925,certificat_residence
+neuf3/certificat_residence/g62_01_n1.jpg,certificat_residence,neuf3,62,certificat_residence-62-1,EL FEINTE,ROCK,1,certificat_residence,0.842,certificat_residence,0.944,certificat_residence
+neuf3/certificat_residence/g62_01_n3.jpg,certificat_residence,neuf3,62,certificat_residence-62-1,EL FEINTE,ROCK,3,certificat_residence,0.904,certificat_residence,0.908,certificat_residence
+neuf3/certificat_residence/g63_00_n0.jpg,certificat_residence,neuf3,63,certificat_residence-63-0,EL FEINTE,CALIST,0,certificat_residence,0.577,certificat_residence,0.964,certificat_residence
+neuf3/certificat_residence/g63_00_n2.jpg,certificat_residence,neuf3,63,certificat_residence-63-0,EL FEINTE,CALIST,2,declaration_perte,0.87,certificat_residence,0.964,demander
+neuf3/certificat_residence/g63_01_n1.jpg,certificat_residence,neuf3,63,certificat_residence-63-1,BENMIRAGE,CALIST,1,certificat_residence,0.508,certificat_residence,0.963,certificat_residence
+neuf3/certificat_residence/g63_01_n3.jpg,certificat_residence,neuf3,63,certificat_residence-63-1,BENMIRAGE,CALIST,3,certificat_residence,0.849,certificat_residence,0.963,certificat_residence
+neuf3/certificat_residence/g64_00_n0.jpg,certificat_residence,neuf3,64,certificat_residence-64-0,LEURRON,BOOKOS,0,certificat_medical,0.564,certificat_residence,0.963,demander
+neuf3/certificat_residence/g64_00_n2.jpg,certificat_residence,neuf3,64,certificat_residence-64-0,LEURRON,BOOKOS,2,certificat_medical,0.667,certificat_residence,0.959,demander
+neuf3/certificat_residence/g64_01_n1.jpg,certificat_residence,neuf3,64,certificat_residence-64-1,CHIMERE,BOOKOS,1,certificat_medical,0.588,certificat_residence,0.931,demander
+neuf3/certificat_residence/g64_01_n3.jpg,certificat_residence,neuf3,64,certificat_residence-64-1,CHIMERE,BOOKOS,3,certificat_residence,0.965,certificat_residence,0.932,certificat_residence
+neuf3/certificat_residence/g65_00_n0.jpg,certificat_residence,neuf3,65,certificat_residence-65-0,LEURRON,GIL_____,0,certificat_residence,0.791,certificat_residence,0.977,certificat_residence
+neuf3/certificat_residence/g65_00_n2.jpg,certificat_residence,neuf3,65,certificat_residence-65-0,LEURRON,GIL_____,2,certificat_residence,0.731,certificat_residence,0.955,certificat_residence
+neuf3/certificat_residence/g65_01_n1.jpg,certificat_residence,neuf3,65,certificat_residence-65-1,EL FEINTE,GIL_____,1,certificat_residence,0.893,certificat_residence,0.96,certificat_residence
+neuf3/certificat_residence/g65_01_n3.jpg,certificat_residence,neuf3,65,certificat_residence-65-1,EL FEINTE,GIL_____,3,certificat_residence,0.926,certificat_residence,0.957,certificat_residence
+neuf3/certificat_residence/g66_00_n0.jpg,certificat_residence,neuf3,66,certificat_residence-66-0,CHIMERE,ROCK,0,certificat_residence,0.726,certificat_residence,0.887,certificat_residence
+neuf3/certificat_residence/g66_00_n2.jpg,certificat_residence,neuf3,66,certificat_residence-66-0,CHIMERE,ROCK,2,declaration_perte,0.725,certificat_residence,0.892,demander
+neuf3/certificat_residence/g66_01_n1.jpg,certificat_residence,neuf3,66,certificat_residence-66-1,EL FEINTE,ROCK,1,declaration_perte,0.441,certificat_residence,0.874,demander
+neuf3/certificat_residence/g66_01_n3.jpg,certificat_residence,neuf3,66,certificat_residence-66-1,EL FEINTE,ROCK,3,certificat_residence,0.775,certificat_residence,0.64,certificat_residence
+neuf3/certificat_residence/g67_00_n0.jpg,certificat_residence,neuf3,67,certificat_residence-67-0,BENMIRAGE,CALIST,0,certificat_residence,0.866,certificat_residence,0.961,certificat_residence
+neuf3/certificat_residence/g67_00_n2.jpg,certificat_residence,neuf3,67,certificat_residence-67-0,BENMIRAGE,CALIST,2,certificat_residence,0.591,certificat_residence,0.961,certificat_residence
+neuf3/certificat_residence/g67_01_n1.jpg,certificat_residence,neuf3,67,certificat_residence-67-1,LEURRON,CALIST,1,certificat_residence,0.863,certificat_residence,0.967,certificat_residence
+neuf3/certificat_residence/g67_01_n3.jpg,certificat_residence,neuf3,67,certificat_residence-67-1,LEURRON,CALIST,3,certificat_residence,0.872,certificat_residence,0.942,certificat_residence
+neuf3/certificat_residence/g68_00_n0.jpg,certificat_residence,neuf3,68,certificat_residence-68-0,CHIMERE,BOOKOS,0,certificat_residence,0.671,certificat_residence,0.975,certificat_residence
+neuf3/certificat_residence/g68_00_n2.jpg,certificat_residence,neuf3,68,certificat_residence-68-0,CHIMERE,BOOKOS,2,certificat_residence,0.767,certificat_residence,0.975,certificat_residence
+neuf3/certificat_residence/g68_01_n1.jpg,certificat_residence,neuf3,68,certificat_residence-68-1,LEURRON,BOOKOS,1,certificat_residence,0.805,certificat_residence,0.986,certificat_residence
+neuf3/certificat_residence/g68_01_n3.jpg,certificat_residence,neuf3,68,certificat_residence-68-1,LEURRON,BOOKOS,3,certificat_residence,0.517,certificat_residence,0.987,certificat_residence
+neuf3/certificat_residence/g69_00_n0.jpg,certificat_residence,neuf3,69,certificat_residence-69-0,CHIMERE,GIL_____,0,declaration_perte,0.794,certificat_residence,0.837,demander
+neuf3/certificat_residence/g69_00_n2.jpg,certificat_residence,neuf3,69,certificat_residence-69-0,CHIMERE,GIL_____,2,declaration_perte,0.968,certificat_residence,0.835,demander
+neuf3/certificat_residence/g69_01_n1.jpg,certificat_residence,neuf3,69,certificat_residence-69-1,LEURRON,GIL_____,1,declaration_perte,0.933,certificat_residence,0.909,demander
+neuf3/certificat_residence/g69_01_n3.jpg,certificat_residence,neuf3,69,certificat_residence-69-1,LEURRON,GIL_____,3,declaration_perte,0.93,certificat_residence,0.917,demander
+neuf3/certificat_residence/g70_00_n0.jpg,certificat_residence,neuf3,70,certificat_residence-70-0,BENMIRAGE,ROCK,0,certificat_residence,0.935,certificat_residence,0.962,certificat_residence
+neuf3/certificat_residence/g70_00_n2.jpg,certificat_residence,neuf3,70,certificat_residence-70-0,BENMIRAGE,ROCK,2,certificat_residence,0.81,certificat_residence,0.963,certificat_residence
+neuf3/certificat_residence/g70_01_n1.jpg,certificat_residence,neuf3,70,certificat_residence-70-1,CHIMERE,ROCK,1,autre,0.523,certificat_residence,0.961,demander
+neuf3/certificat_residence/g70_01_n3.jpg,certificat_residence,neuf3,70,certificat_residence-70-1,CHIMERE,ROCK,3,autre,0.496,certificat_residence,0.888,demander
+neuf3/certificat_residence/g71_00_n0.jpg,certificat_residence,neuf3,71,certificat_residence-71-0,CHIMERE,CALIST,0,certificat_residence,0.687,certificat_residence,0.975,certificat_residence
+neuf3/certificat_residence/g71_00_n2.jpg,certificat_residence,neuf3,71,certificat_residence-71-0,CHIMERE,CALIST,2,certificat_residence,0.594,certificat_residence,0.971,certificat_residence
+neuf3/certificat_residence/g71_01_n1.jpg,certificat_residence,neuf3,71,certificat_residence-71-1,EL FEINTE,CALIST,1,certificat_residence,0.333,certificat_residence,0.98,demander
+neuf3/certificat_residence/g71_01_n3.jpg,certificat_residence,neuf3,71,certificat_residence-71-1,EL FEINTE,CALIST,3,certificat_medical,0.439,certificat_residence,0.98,demander
+neuf3/cnie/g60_00_n0.jpg,cnie,neuf3,60,cnie-60-0,EL FEINTE,BOOKOS,0,cnie,0.993,cnie,0.982,cnie
+neuf3/cnie/g60_00_n2.jpg,cnie,neuf3,60,cnie-60-0,EL FEINTE,BOOKOS,2,cnie,0.994,cnie,0.973,cnie
+neuf3/cnie/g60_01_n1.jpg,cnie,neuf3,60,cnie-60-1,BENMIRAGE,BOOKOS,1,cnie,0.995,cnie,0.973,cnie
+neuf3/cnie/g60_01_n3.jpg,cnie,neuf3,60,cnie-60-1,BENMIRAGE,BOOKOS,3,cnie,0.976,cnie,0.808,cnie
+neuf3/cnie/g61_00_n0.jpg,cnie,neuf3,61,cnie-61-0,CHIMERE,GIL_____,0,cnie,0.946,cnie,0.966,cnie
+neuf3/cnie/g61_00_n2.jpg,cnie,neuf3,61,cnie-61-0,CHIMERE,GIL_____,2,cnie,0.894,cnie,0.95,cnie
+neuf3/cnie/g61_01_n1.jpg,cnie,neuf3,61,cnie-61-1,EL FEINTE,GIL_____,1,cnie,0.935,cnie,0.966,cnie
+neuf3/cnie/g61_01_n3.jpg,cnie,neuf3,61,cnie-61-1,EL FEINTE,GIL_____,3,cnie,0.784,cnie,0.966,cnie
+neuf3/cnie/g62_00_n0.jpg,cnie,neuf3,62,cnie-62-0,LEURRON,ROCK,0,passeport,0.626,cnie,0.963,demander
+neuf3/cnie/g62_00_n2.jpg,cnie,neuf3,62,cnie-62-0,LEURRON,ROCK,2,permis,0.755,cnie,0.963,demander
+neuf3/cnie/g62_01_n1.jpg,cnie,neuf3,62,cnie-62-1,CHIMERE,ROCK,1,passeport,0.665,cnie,0.949,demander
+neuf3/cnie/g62_01_n3.jpg,cnie,neuf3,62,cnie-62-1,CHIMERE,ROCK,3,passeport,0.767,cnie,0.911,demander
+neuf3/cnie/g63_00_n0.jpg,cnie,neuf3,63,cnie-63-0,BENMIRAGE,CALIST,0,cnie,0.986,cnie,0.977,cnie
+neuf3/cnie/g63_00_n2.jpg,cnie,neuf3,63,cnie-63-0,BENMIRAGE,CALIST,2,cnie,0.979,cnie,0.967,cnie
+neuf3/cnie/g63_01_n1.jpg,cnie,neuf3,63,cnie-63-1,EL FEINTE,CALIST,1,cnie,0.954,cnie,0.983,cnie
+neuf3/cnie/g63_01_n3.jpg,cnie,neuf3,63,cnie-63-1,EL FEINTE,CALIST,3,cnie,0.919,cnie,0.868,cnie
+neuf3/cnie/g64_00_n0.jpg,cnie,neuf3,64,cnie-64-0,EL FEINTE,BOOKOS,0,passeport,0.886,cnie,0.964,demander
+neuf3/cnie/g64_00_n2.jpg,cnie,neuf3,64,cnie-64-0,EL FEINTE,BOOKOS,2,passeport,0.877,cnie,0.964,demander
+neuf3/cnie/g64_01_n1.jpg,cnie,neuf3,64,cnie-64-1,EL FEINTE,BOOKOS,1,passeport,0.913,cnie,0.955,demander
+neuf3/cnie/g64_01_n3.jpg,cnie,neuf3,64,cnie-64-1,EL FEINTE,BOOKOS,3,cnie,0.644,cnie,0.952,cnie
+neuf3/cnie/g65_00_n0.jpg,cnie,neuf3,65,cnie-65-0,BENMIRAGE,GIL_____,0,cnie,0.984,cnie,0.983,cnie
+neuf3/cnie/g65_00_n2.jpg,cnie,neuf3,65,cnie-65-0,BENMIRAGE,GIL_____,2,cnie,0.992,cnie,0.983,cnie
+neuf3/cnie/g65_01_n1.jpg,cnie,neuf3,65,cnie-65-1,CHIMERE,GIL_____,1,cnie,0.986,cnie,0.986,cnie
+neuf3/cnie/g65_01_n3.jpg,cnie,neuf3,65,cnie-65-1,CHIMERE,GIL_____,3,cnie,0.961,cnie,0.986,cnie
+neuf3/cnie/g66_00_n0.jpg,cnie,neuf3,66,cnie-66-0,CHIMERE,ROCK,0,passeport,0.664,cnie,0.977,demander
+neuf3/cnie/g66_00_n2.jpg,cnie,neuf3,66,cnie-66-0,CHIMERE,ROCK,2,cnie,0.556,cnie,0.977,cnie
+neuf3/cnie/g66_01_n1.jpg,cnie,neuf3,66,cnie-66-1,BENMIRAGE,ROCK,1,passeport,0.691,cnie,0.977,demander
+neuf3/cnie/g66_01_n3.jpg,cnie,neuf3,66,cnie-66-1,BENMIRAGE,ROCK,3,cnie,0.505,cnie,0.738,cnie
+neuf3/cnie/g67_00_n0.jpg,cnie,neuf3,67,cnie-67-0,BENMIRAGE,CALIST,0,cnie,0.971,cnie,0.914,cnie
+neuf3/cnie/g67_00_n2.jpg,cnie,neuf3,67,cnie-67-0,BENMIRAGE,CALIST,2,cnie,0.762,cnie,0.461,demander
+neuf3/cnie/g67_01_n1.jpg,cnie,neuf3,67,cnie-67-1,LEURRON,CALIST,1,cnie,0.978,cnie,0.937,cnie
+neuf3/cnie/g67_01_n3.jpg,cnie,neuf3,67,cnie-67-1,LEURRON,CALIST,3,cnie,0.951,cnie,0.622,cnie
+neuf3/cnie/g68_00_n0.jpg,cnie,neuf3,68,cnie-68-0,EL FEINTE,BOOKOS,0,passeport,0.65,cnie,0.943,demander
+neuf3/cnie/g68_00_n2.jpg,cnie,neuf3,68,cnie-68-0,EL FEINTE,BOOKOS,2,passeport,0.912,cnie,0.943,demander
+neuf3/cnie/g68_01_n1.jpg,cnie,neuf3,68,cnie-68-1,CHIMERE,BOOKOS,1,passeport,0.866,cnie,0.943,demander
+neuf3/cnie/g68_01_n3.jpg,cnie,neuf3,68,cnie-68-1,CHIMERE,BOOKOS,3,cnie,0.676,cnie,0.943,cnie
+neuf3/cnie/g69_00_n0.jpg,cnie,neuf3,69,cnie-69-0,LEURRON,GIL_____,0,cnie,0.974,cnie,0.983,cnie
+neuf3/cnie/g69_00_n2.jpg,cnie,neuf3,69,cnie-69-0,LEURRON,GIL_____,2,cnie,0.975,cnie,0.972,cnie
+neuf3/cnie/g69_01_n1.jpg,cnie,neuf3,69,cnie-69-1,BENMIRAGE,GIL_____,1,cnie,0.935,cnie,0.966,cnie
+neuf3/cnie/g69_01_n3.jpg,cnie,neuf3,69,cnie-69-1,BENMIRAGE,GIL_____,3,cnie,0.948,cnie,0.966,cnie
+neuf3/cnie/g70_00_n0.jpg,cnie,neuf3,70,cnie-70-0,EL FEINTE,ROCK,0,permis,0.682,cnie,0.957,demander
+neuf3/cnie/g70_00_n2.jpg,cnie,neuf3,70,cnie-70-0,EL FEINTE,ROCK,2,permis,0.956,cnie,0.96,demander
+neuf3/cnie/g70_01_n1.jpg,cnie,neuf3,70,cnie-70-1,LEURRON,ROCK,1,permis,0.867,cnie,0.966,demander
+neuf3/cnie/g70_01_n3.jpg,cnie,neuf3,70,cnie-70-1,LEURRON,ROCK,3,permis,0.96,cnie,0.951,demander
+neuf3/cnie/g71_00_n0.jpg,cnie,neuf3,71,cnie-71-0,LEURRON,CALIST,0,permis,0.568,cnie,0.904,demander
+neuf3/cnie/g71_00_n2.jpg,cnie,neuf3,71,cnie-71-0,LEURRON,CALIST,2,passeport,0.617,cnie,0.911,demander
+neuf3/cnie/g71_01_n1.jpg,cnie,neuf3,71,cnie-71-1,BENMIRAGE,CALIST,1,passeport,0.484,cnie,0.93,demander
+neuf3/cnie/g71_01_n3.jpg,cnie,neuf3,71,cnie-71-1,BENMIRAGE,CALIST,3,passeport,0.505,cnie,0.908,demander
+neuf3/declaration_perte/g60_00_n0.jpg,declaration_perte,neuf3,60,declaration_perte-60-0,EL FEINTE,BOOKOS,0,certificat_residence,0.958,declaration_perte,0.978,demander
+neuf3/declaration_perte/g60_00_n2.jpg,declaration_perte,neuf3,60,declaration_perte-60-0,EL FEINTE,BOOKOS,2,certificat_residence,0.94,declaration_perte,0.788,demander
+neuf3/declaration_perte/g60_01_n1.jpg,declaration_perte,neuf3,60,declaration_perte-60-1,LEURRON,BOOKOS,1,certificat_residence,0.889,declaration_perte,0.979,demander
+neuf3/declaration_perte/g60_01_n3.jpg,declaration_perte,neuf3,60,declaration_perte-60-1,LEURRON,BOOKOS,3,certificat_residence,0.919,declaration_perte,0.979,demander
+neuf3/declaration_perte/g61_00_n0.jpg,declaration_perte,neuf3,61,declaration_perte-61-0,EL FEINTE,GIL_____,0,declaration_perte,0.377,declaration_perte,0.992,demander
+neuf3/declaration_perte/g61_00_n2.jpg,declaration_perte,neuf3,61,declaration_perte-61-0,EL FEINTE,GIL_____,2,declaration_perte,0.36,declaration_perte,0.99,demander
+neuf3/declaration_perte/g61_01_n1.jpg,declaration_perte,neuf3,61,declaration_perte-61-1,EL FEINTE,GIL_____,1,declaration_perte,0.492,declaration_perte,0.99,demander
+neuf3/declaration_perte/g61_01_n3.jpg,declaration_perte,neuf3,61,declaration_perte-61-1,EL FEINTE,GIL_____,3,certificat_residence,0.284,declaration_perte,0.989,demander
+neuf3/declaration_perte/g62_00_n0.jpg,declaration_perte,neuf3,62,declaration_perte-62-0,BENMIRAGE,ROCK,0,certificat_medical,0.91,declaration_perte,0.978,demander
+neuf3/declaration_perte/g62_00_n2.jpg,declaration_perte,neuf3,62,declaration_perte-62-0,BENMIRAGE,ROCK,2,certificat_medical,0.808,declaration_perte,0.981,demander
+neuf3/declaration_perte/g62_01_n1.jpg,declaration_perte,neuf3,62,declaration_perte-62-1,BENMIRAGE,ROCK,1,certificat_medical,0.874,declaration_perte,0.979,demander
+neuf3/declaration_perte/g62_01_n3.jpg,declaration_perte,neuf3,62,declaration_perte-62-1,BENMIRAGE,ROCK,3,certificat_medical,0.786,declaration_perte,0.941,demander
+neuf3/declaration_perte/g63_00_n0.jpg,declaration_perte,neuf3,63,declaration_perte-63-0,BENMIRAGE,CALIST,0,declaration_perte,0.897,declaration_perte,0.967,declaration_perte
+neuf3/declaration_perte/g63_00_n2.jpg,declaration_perte,neuf3,63,declaration_perte-63-0,BENMIRAGE,CALIST,2,declaration_perte,0.976,declaration_perte,0.926,declaration_perte
+neuf3/declaration_perte/g63_01_n1.jpg,declaration_perte,neuf3,63,declaration_perte-63-1,LEURRON,CALIST,1,declaration_perte,0.938,declaration_perte,0.982,declaration_perte
+neuf3/declaration_perte/g63_01_n3.jpg,declaration_perte,neuf3,63,declaration_perte-63-1,LEURRON,CALIST,3,declaration_perte,0.749,declaration_perte,0.981,declaration_perte
+neuf3/declaration_perte/g64_00_n0.jpg,declaration_perte,neuf3,64,declaration_perte-64-0,EL FEINTE,BOOKOS,0,certificat_medical,0.509,declaration_perte,0.991,demander
+neuf3/declaration_perte/g64_00_n2.jpg,declaration_perte,neuf3,64,declaration_perte-64-0,EL FEINTE,BOOKOS,2,certificat_medical,0.362,declaration_perte,0.992,demander
+neuf3/declaration_perte/g64_01_n1.jpg,declaration_perte,neuf3,64,declaration_perte-64-1,EL FEINTE,BOOKOS,1,certificat_medical,0.359,declaration_perte,0.99,demander
+neuf3/declaration_perte/g64_01_n3.jpg,declaration_perte,neuf3,64,declaration_perte-64-1,EL FEINTE,BOOKOS,3,formulaire,0.55,declaration_perte,0.99,demander
+neuf3/declaration_perte/g65_00_n0.jpg,declaration_perte,neuf3,65,declaration_perte-65-0,EL FEINTE,GIL_____,0,certificat_residence,0.7,declaration_perte,0.991,demander
+neuf3/declaration_perte/g65_00_n2.jpg,declaration_perte,neuf3,65,declaration_perte-65-0,EL FEINTE,GIL_____,2,declaration_perte,0.416,declaration_perte,0.991,demander
+neuf3/declaration_perte/g65_01_n1.jpg,declaration_perte,neuf3,65,declaration_perte-65-1,EL FEINTE,GIL_____,1,certificat_residence,0.807,declaration_perte,0.99,demander
+neuf3/declaration_perte/g65_01_n3.jpg,declaration_perte,neuf3,65,declaration_perte-65-1,EL FEINTE,GIL_____,3,certificat_residence,0.919,declaration_perte,0.989,demander
+neuf3/declaration_perte/g66_00_n0.jpg,declaration_perte,neuf3,66,declaration_perte-66-0,BENMIRAGE,ROCK,0,declaration_perte,0.786,declaration_perte,0.971,declaration_perte
+neuf3/declaration_perte/g66_00_n2.jpg,declaration_perte,neuf3,66,declaration_perte-66-0,BENMIRAGE,ROCK,2,declaration_perte,0.464,declaration_perte,0.971,demander
+neuf3/declaration_perte/g66_01_n1.jpg,declaration_perte,neuf3,66,declaration_perte-66-1,BENMIRAGE,ROCK,1,declaration_perte,0.453,declaration_perte,0.963,demander
+neuf3/declaration_perte/g66_01_n3.jpg,declaration_perte,neuf3,66,declaration_perte-66-1,BENMIRAGE,ROCK,3,certificat_residence,0.567,declaration_perte,0.967,demander
+neuf3/declaration_perte/g67_00_n0.jpg,declaration_perte,neuf3,67,declaration_perte-67-0,EL FEINTE,CALIST,0,acte_naissance,0.316,declaration_perte,0.972,demander
+neuf3/declaration_perte/g67_00_n2.jpg,declaration_perte,neuf3,67,declaration_perte-67-0,EL FEINTE,CALIST,2,formulaire,0.317,declaration_perte,0.968,demander
+neuf3/declaration_perte/g67_01_n1.jpg,declaration_perte,neuf3,67,declaration_perte-67-1,EL FEINTE,CALIST,1,declaration_perte,0.628,declaration_perte,0.972,declaration_perte
+neuf3/declaration_perte/g67_01_n3.jpg,declaration_perte,neuf3,67,declaration_perte-67-1,EL FEINTE,CALIST,3,formulaire,0.388,declaration_perte,0.964,demander
+neuf3/declaration_perte/g68_00_n0.jpg,declaration_perte,neuf3,68,declaration_perte-68-0,BENMIRAGE,BOOKOS,0,certificat_medical,0.874,declaration_perte,0.959,demander
+neuf3/declaration_perte/g68_00_n2.jpg,declaration_perte,neuf3,68,declaration_perte-68-0,BENMIRAGE,BOOKOS,2,certificat_medical,0.921,declaration_perte,0.959,demander
+neuf3/declaration_perte/g68_01_n1.jpg,declaration_perte,neuf3,68,declaration_perte-68-1,BENMIRAGE,BOOKOS,1,certificat_medical,0.952,declaration_perte,0.955,demander
+neuf3/declaration_perte/g68_01_n3.jpg,declaration_perte,neuf3,68,declaration_perte-68-1,BENMIRAGE,BOOKOS,3,certificat_medical,0.809,declaration_perte,0.773,demander
+neuf3/declaration_perte/g69_00_n0.jpg,declaration_perte,neuf3,69,declaration_perte-69-0,LEURRON,GIL_____,0,declaration_perte,0.895,declaration_perte,0.979,declaration_perte
+neuf3/declaration_perte/g69_00_n2.jpg,declaration_perte,neuf3,69,declaration_perte-69-0,LEURRON,GIL_____,2,declaration_perte,0.668,declaration_perte,0.979,declaration_perte
+neuf3/declaration_perte/g69_01_n1.jpg,declaration_perte,neuf3,69,declaration_perte-69-1,BENMIRAGE,GIL_____,1,declaration_perte,0.697,declaration_perte,0.966,declaration_perte
+neuf3/declaration_perte/g69_01_n3.jpg,declaration_perte,neuf3,69,declaration_perte-69-1,BENMIRAGE,GIL_____,3,declaration_perte,0.455,declaration_perte,0.968,demander
+neuf3/declaration_perte/g70_00_n0.jpg,declaration_perte,neuf3,70,declaration_perte-70-0,EL FEINTE,ROCK,0,declaration_perte,0.501,declaration_perte,0.933,declaration_perte
+neuf3/declaration_perte/g70_00_n2.jpg,declaration_perte,neuf3,70,declaration_perte-70-0,EL FEINTE,ROCK,2,acte_naissance,0.357,declaration_perte,0.928,demander
+neuf3/declaration_perte/g70_01_n1.jpg,declaration_perte,neuf3,70,declaration_perte-70-1,EL FEINTE,ROCK,1,acte_naissance,0.391,declaration_perte,0.929,demander
+neuf3/declaration_perte/g70_01_n3.jpg,declaration_perte,neuf3,70,declaration_perte-70-1,EL FEINTE,ROCK,3,acte_naissance,0.718,declaration_perte,0.929,demander
+neuf3/declaration_perte/g71_00_n0.jpg,declaration_perte,neuf3,71,declaration_perte-71-0,EL FEINTE,CALIST,0,certificat_medical,0.36,declaration_perte,0.926,demander
+neuf3/declaration_perte/g71_00_n2.jpg,declaration_perte,neuf3,71,declaration_perte-71-0,EL FEINTE,CALIST,2,acte_naissance,0.298,declaration_perte,0.909,demander
+neuf3/declaration_perte/g71_01_n1.jpg,declaration_perte,neuf3,71,declaration_perte-71-1,EL FEINTE,CALIST,1,declaration_perte,0.3,declaration_perte,0.925,demander
+neuf3/declaration_perte/g71_01_n3.jpg,declaration_perte,neuf3,71,declaration_perte-71-1,EL FEINTE,CALIST,3,certificat_medical,0.231,declaration_perte,0.955,demander
+neuf3/formulaire/g60_00_n0.jpg,formulaire,neuf3,60,formulaire-60-0,CHIMERE,BOOKOS,0,formulaire,0.938,formulaire,0.991,formulaire
+neuf3/formulaire/g60_00_n2.jpg,formulaire,neuf3,60,formulaire-60-0,CHIMERE,BOOKOS,2,formulaire,0.954,formulaire,0.99,formulaire
+neuf3/formulaire/g60_01_n1.jpg,formulaire,neuf3,60,formulaire-60-1,EL FEINTE,BOOKOS,1,formulaire,0.956,formulaire,0.986,formulaire
+neuf3/formulaire/g60_01_n3.jpg,formulaire,neuf3,60,formulaire-60-1,EL FEINTE,BOOKOS,3,formulaire,0.939,formulaire,0.931,formulaire
+neuf3/formulaire/g61_00_n0.jpg,formulaire,neuf3,61,formulaire-61-0,EL FEINTE,GIL_____,0,formulaire,0.982,formulaire,0.973,formulaire
+neuf3/formulaire/g61_00_n2.jpg,formulaire,neuf3,61,formulaire-61-0,EL FEINTE,GIL_____,2,formulaire,0.968,formulaire,0.723,formulaire
+neuf3/formulaire/g61_01_n1.jpg,formulaire,neuf3,61,formulaire-61-1,EL FEINTE,GIL_____,1,formulaire,0.965,formulaire,0.975,formulaire
+neuf3/formulaire/g61_01_n3.jpg,formulaire,neuf3,61,formulaire-61-1,EL FEINTE,GIL_____,3,formulaire,0.954,formulaire,0.394,demander
+neuf3/formulaire/g62_00_n0.jpg,formulaire,neuf3,62,formulaire-62-0,CHIMERE,ROCK,0,formulaire,0.617,formulaire,0.875,formulaire
+neuf3/formulaire/g62_00_n2.jpg,formulaire,neuf3,62,formulaire-62-0,CHIMERE,ROCK,2,formulaire,0.627,formulaire,0.872,formulaire
+neuf3/formulaire/g62_01_n1.jpg,formulaire,neuf3,62,formulaire-62-1,EL FEINTE,ROCK,1,certificat_residence,0.681,formulaire,0.819,demander
+neuf3/formulaire/g62_01_n3.jpg,formulaire,neuf3,62,formulaire-62-1,EL FEINTE,ROCK,3,formulaire,0.451,formulaire,0.821,demander
+neuf3/formulaire/g63_00_n0.jpg,formulaire,neuf3,63,formulaire-63-0,LEURRON,CALIST,0,formulaire,0.945,formulaire,0.995,formulaire
+neuf3/formulaire/g63_00_n2.jpg,formulaire,neuf3,63,formulaire-63-0,LEURRON,CALIST,2,formulaire,0.922,formulaire,0.994,formulaire
+neuf3/formulaire/g63_01_n1.jpg,formulaire,neuf3,63,formulaire-63-1,CHIMERE,CALIST,1,formulaire,0.933,formulaire,0.991,formulaire
+neuf3/formulaire/g63_01_n3.jpg,formulaire,neuf3,63,formulaire-63-1,CHIMERE,CALIST,3,formulaire,0.947,formulaire,0.988,formulaire
+neuf3/formulaire/g64_00_n0.jpg,formulaire,neuf3,64,formulaire-64-0,EL FEINTE,BOOKOS,0,certificat_residence,0.478,formulaire,0.98,demander
+neuf3/formulaire/g64_00_n2.jpg,formulaire,neuf3,64,formulaire-64-0,EL FEINTE,BOOKOS,2,certificat_residence,0.45,formulaire,0.969,demander
+neuf3/formulaire/g64_01_n1.jpg,formulaire,neuf3,64,formulaire-64-1,BENMIRAGE,BOOKOS,1,formulaire,0.554,formulaire,0.975,formulaire
+neuf3/formulaire/g64_01_n3.jpg,formulaire,neuf3,64,formulaire-64-1,BENMIRAGE,BOOKOS,3,certificat_residence,0.506,formulaire,0.861,demander
+neuf3/formulaire/g65_00_n0.jpg,formulaire,neuf3,65,formulaire-65-0,LEURRON,GIL_____,0,formulaire,0.913,formulaire,0.846,formulaire
+neuf3/formulaire/g65_00_n2.jpg,formulaire,neuf3,65,formulaire-65-0,LEURRON,GIL_____,2,formulaire,0.938,formulaire,0.836,formulaire
+neuf3/formulaire/g65_01_n1.jpg,formulaire,neuf3,65,formulaire-65-1,EL FEINTE,GIL_____,1,formulaire,0.796,formulaire,0.829,formulaire
+neuf3/formulaire/g65_01_n3.jpg,formulaire,neuf3,65,formulaire-65-1,EL FEINTE,GIL_____,3,formulaire,0.767,formulaire,0.349,demander
+neuf3/formulaire/g66_00_n0.jpg,formulaire,neuf3,66,formulaire-66-0,EL FEINTE,ROCK,0,formulaire,0.956,formulaire,0.994,formulaire
+neuf3/formulaire/g66_00_n2.jpg,formulaire,neuf3,66,formulaire-66-0,EL FEINTE,ROCK,2,formulaire,0.939,formulaire,0.994,formulaire
+neuf3/formulaire/g66_01_n1.jpg,formulaire,neuf3,66,formulaire-66-1,LEURRON,ROCK,1,formulaire,0.946,formulaire,0.991,formulaire
+neuf3/formulaire/g66_01_n3.jpg,formulaire,neuf3,66,formulaire-66-1,LEURRON,ROCK,3,formulaire,0.943,formulaire,0.992,formulaire
+neuf3/formulaire/g67_00_n0.jpg,formulaire,neuf3,67,formulaire-67-0,EL FEINTE,CALIST,0,formulaire,0.463,formulaire,0.919,demander
+neuf3/formulaire/g67_00_n2.jpg,formulaire,neuf3,67,formulaire-67-0,EL FEINTE,CALIST,2,formulaire,0.84,formulaire,0.919,formulaire
+neuf3/formulaire/g67_01_n1.jpg,formulaire,neuf3,67,formulaire-67-1,LEURRON,CALIST,1,formulaire,0.79,formulaire,0.934,formulaire
+neuf3/formulaire/g67_01_n3.jpg,formulaire,neuf3,67,formulaire-67-1,LEURRON,CALIST,3,formulaire,0.838,formulaire,0.931,formulaire
+neuf3/formulaire/g68_00_n0.jpg,formulaire,neuf3,68,formulaire-68-0,LEURRON,BOOKOS,0,formulaire,0.876,formulaire,0.918,formulaire
+neuf3/formulaire/g68_00_n2.jpg,formulaire,neuf3,68,formulaire-68-0,LEURRON,BOOKOS,2,formulaire,0.889,formulaire,0.918,formulaire
+neuf3/formulaire/g68_01_n1.jpg,formulaire,neuf3,68,formulaire-68-1,EL FEINTE,BOOKOS,1,formulaire,0.466,formulaire,0.935,demander
+neuf3/formulaire/g68_01_n3.jpg,formulaire,neuf3,68,formulaire-68-1,EL FEINTE,BOOKOS,3,formulaire,0.749,formulaire,0.935,formulaire
+neuf3/formulaire/g69_00_n0.jpg,formulaire,neuf3,69,formulaire-69-0,LEURRON,GIL_____,0,formulaire,0.929,formulaire,0.989,formulaire
+neuf3/formulaire/g69_00_n2.jpg,formulaire,neuf3,69,formulaire-69-0,LEURRON,GIL_____,2,formulaire,0.944,formulaire,0.99,formulaire
+neuf3/formulaire/g69_01_n1.jpg,formulaire,neuf3,69,formulaire-69-1,CHIMERE,GIL_____,1,formulaire,0.94,formulaire,0.985,formulaire
+neuf3/formulaire/g69_01_n3.jpg,formulaire,neuf3,69,formulaire-69-1,CHIMERE,GIL_____,3,formulaire,0.968,formulaire,0.628,formulaire
+neuf3/formulaire/g70_00_n0.jpg,formulaire,neuf3,70,formulaire-70-0,EL FEINTE,ROCK,0,formulaire,0.742,formulaire,0.956,formulaire
+neuf3/formulaire/g70_00_n2.jpg,formulaire,neuf3,70,formulaire-70-0,EL FEINTE,ROCK,2,formulaire,0.693,formulaire,0.956,formulaire
+neuf3/formulaire/g70_01_n1.jpg,formulaire,neuf3,70,formulaire-70-1,LEURRON,ROCK,1,formulaire,0.959,formulaire,0.919,formulaire
+neuf3/formulaire/g70_01_n3.jpg,formulaire,neuf3,70,formulaire-70-1,LEURRON,ROCK,3,formulaire,0.94,formulaire,0.607,formulaire
+neuf3/formulaire/g71_00_n0.jpg,formulaire,neuf3,71,formulaire-71-0,LEURRON,CALIST,0,certificat_medical,0.448,formulaire,0.928,demander
+neuf3/formulaire/g71_00_n2.jpg,formulaire,neuf3,71,formulaire-71-0,LEURRON,CALIST,2,formulaire,0.624,formulaire,0.931,formulaire
+neuf3/formulaire/g71_01_n1.jpg,formulaire,neuf3,71,formulaire-71-1,EL FEINTE,CALIST,1,formulaire,0.594,formulaire,0.93,formulaire
+neuf3/formulaire/g71_01_n3.jpg,formulaire,neuf3,71,formulaire-71-1,EL FEINTE,CALIST,3,formulaire,0.539,formulaire,0.913,formulaire
+neuf3/passeport/g60_00_n0.jpg,passeport,neuf3,60,passeport-60-0,EL FEINTE,BOOKOS,0,passeport,0.914,passeport,0.973,passeport
+neuf3/passeport/g60_00_n2.jpg,passeport,neuf3,60,passeport-60-0,EL FEINTE,BOOKOS,2,passeport,0.973,passeport,0.976,passeport
+neuf3/passeport/g60_01_n1.jpg,passeport,neuf3,60,passeport-60-1,LEURRON,BOOKOS,1,passeport,0.963,passeport,0.967,passeport
+neuf3/passeport/g60_01_n3.jpg,passeport,neuf3,60,passeport-60-1,LEURRON,BOOKOS,3,passeport,0.987,passeport,0.906,passeport
+neuf3/passeport/g61_00_n0.jpg,passeport,neuf3,61,passeport-61-0,LEURRON,GIL_____,0,cnie,0.732,passeport,0.968,demander
+neuf3/passeport/g61_00_n2.jpg,passeport,neuf3,61,passeport-61-0,LEURRON,GIL_____,2,cnie,0.863,passeport,0.968,demander
+neuf3/passeport/g61_01_n1.jpg,passeport,neuf3,61,passeport-61-1,LEURRON,GIL_____,1,cnie,0.527,passeport,0.968,demander
+neuf3/passeport/g61_01_n3.jpg,passeport,neuf3,61,passeport-61-1,LEURRON,GIL_____,3,passeport,0.834,passeport,0.819,passeport
+neuf3/passeport/g62_00_n0.jpg,passeport,neuf3,62,passeport-62-0,BENMIRAGE,ROCK,0,passeport,0.89,passeport,0.919,passeport
+neuf3/passeport/g62_00_n2.jpg,passeport,neuf3,62,passeport-62-0,BENMIRAGE,ROCK,2,cnie,0.418,passeport,0.919,demander
+neuf3/passeport/g62_01_n1.jpg,passeport,neuf3,62,passeport-62-1,EL FEINTE,ROCK,1,passeport,0.832,passeport,0.916,passeport
+neuf3/passeport/g62_01_n3.jpg,passeport,neuf3,62,passeport-62-1,EL FEINTE,ROCK,3,passeport,0.739,passeport,0.92,passeport
+neuf3/passeport/g63_00_n0.jpg,passeport,neuf3,63,passeport-63-0,LEURRON,CALIST,0,passeport,0.895,passeport,0.973,passeport
+neuf3/passeport/g63_00_n2.jpg,passeport,neuf3,63,passeport-63-0,LEURRON,CALIST,2,passeport,0.974,passeport,0.799,passeport
+neuf3/passeport/g63_01_n1.jpg,passeport,neuf3,63,passeport-63-1,BENMIRAGE,CALIST,1,passeport,0.98,passeport,0.972,passeport
+neuf3/passeport/g63_01_n3.jpg,passeport,neuf3,63,passeport-63-1,BENMIRAGE,CALIST,3,passeport,0.961,passeport,0.897,passeport
+neuf3/passeport/g64_00_n0.jpg,passeport,neuf3,64,passeport-64-0,EL FEINTE,BOOKOS,0,permis,0.662,passeport,0.946,demander
+neuf3/passeport/g64_00_n2.jpg,passeport,neuf3,64,passeport-64-0,EL FEINTE,BOOKOS,2,cnie,0.71,passeport,0.946,demander
+neuf3/passeport/g64_01_n1.jpg,passeport,neuf3,64,passeport-64-1,CHIMERE,BOOKOS,1,cnie,0.841,passeport,0.955,demander
+neuf3/passeport/g64_01_n3.jpg,passeport,neuf3,64,passeport-64-1,CHIMERE,BOOKOS,3,cnie,0.926,passeport,0.952,demander
+neuf3/passeport/g65_00_n0.jpg,passeport,neuf3,65,passeport-65-0,LEURRON,GIL_____,0,cnie,0.425,passeport,0.938,demander
+neuf3/passeport/g65_00_n2.jpg,passeport,neuf3,65,passeport-65-0,LEURRON,GIL_____,2,passeport,0.519,passeport,0.736,passeport
+neuf3/passeport/g65_01_n1.jpg,passeport,neuf3,65,passeport-65-1,LEURRON,GIL_____,1,passeport,0.776,passeport,0.93,passeport
+neuf3/passeport/g65_01_n3.jpg,passeport,neuf3,65,passeport-65-1,LEURRON,GIL_____,3,passeport,0.872,passeport,0.93,passeport
+neuf3/passeport/g66_00_n0.jpg,passeport,neuf3,66,passeport-66-0,LEURRON,ROCK,0,passeport,0.86,passeport,0.966,passeport
+neuf3/passeport/g66_00_n2.jpg,passeport,neuf3,66,passeport-66-0,LEURRON,ROCK,2,passeport,0.966,passeport,0.874,passeport
+neuf3/passeport/g66_01_n1.jpg,passeport,neuf3,66,passeport-66-1,BENMIRAGE,ROCK,1,passeport,0.971,passeport,0.969,passeport
+neuf3/passeport/g66_01_n3.jpg,passeport,neuf3,66,passeport-66-1,BENMIRAGE,ROCK,3,passeport,0.941,passeport,0.7,passeport
+neuf3/passeport/g67_00_n0.jpg,passeport,neuf3,67,passeport-67-0,CHIMERE,CALIST,0,cnie,0.351,passeport,0.831,demander
+neuf3/passeport/g67_00_n2.jpg,passeport,neuf3,67,passeport-67-0,CHIMERE,CALIST,2,cnie,0.406,passeport,0.814,demander
+neuf3/passeport/g67_01_n1.jpg,passeport,neuf3,67,passeport-67-1,BENMIRAGE,CALIST,1,cnie,0.485,passeport,0.886,demander
+neuf3/passeport/g67_01_n3.jpg,passeport,neuf3,67,passeport-67-1,BENMIRAGE,CALIST,3,cnie,0.395,passeport,0.885,demander
+neuf3/passeport/g68_00_n0.jpg,passeport,neuf3,68,passeport-68-0,CHIMERE,BOOKOS,0,permis,0.932,passeport,0.791,demander
+neuf3/passeport/g68_00_n2.jpg,passeport,neuf3,68,passeport-68-0,CHIMERE,BOOKOS,2,permis,0.926,passeport,0.791,demander
+neuf3/passeport/g68_01_n1.jpg,passeport,neuf3,68,passeport-68-1,CHIMERE,BOOKOS,1,permis,0.91,passeport,0.811,demander
+neuf3/passeport/g68_01_n3.jpg,passeport,neuf3,68,passeport-68-1,CHIMERE,BOOKOS,3,permis,0.925,autre,0.31,demander
+neuf3/passeport/g69_00_n0.jpg,passeport,neuf3,69,passeport-69-0,CHIMERE,GIL_____,0,passeport,0.951,passeport,0.904,passeport
+neuf3/passeport/g69_00_n2.jpg,passeport,neuf3,69,passeport-69-0,CHIMERE,GIL_____,2,passeport,0.986,passeport,0.871,passeport
+neuf3/passeport/g69_01_n1.jpg,passeport,neuf3,69,passeport-69-1,CHIMERE,GIL_____,1,passeport,0.977,passeport,0.964,passeport
+neuf3/passeport/g69_01_n3.jpg,passeport,neuf3,69,passeport-69-1,CHIMERE,GIL_____,3,passeport,0.992,passeport,0.647,passeport
+neuf3/passeport/g70_00_n0.jpg,passeport,neuf3,70,passeport-70-0,CHIMERE,ROCK,0,permis,0.402,passeport,0.679,demander
+neuf3/passeport/g70_00_n2.jpg,passeport,neuf3,70,passeport-70-0,CHIMERE,ROCK,2,permis,0.76,passeport,0.679,demander
+neuf3/passeport/g70_01_n1.jpg,passeport,neuf3,70,passeport-70-1,LEURRON,ROCK,1,permis,0.722,passeport,0.715,demander
+neuf3/passeport/g70_01_n3.jpg,passeport,neuf3,70,passeport-70-1,LEURRON,ROCK,3,permis,0.471,photo_identite,0.315,demander
+neuf3/passeport/g71_00_n0.jpg,passeport,neuf3,71,passeport-71-0,EL FEINTE,CALIST,0,passeport,0.628,passeport,0.93,passeport
+neuf3/passeport/g71_00_n2.jpg,passeport,neuf3,71,passeport-71-0,EL FEINTE,CALIST,2,passeport,0.413,passeport,0.93,demander
+neuf3/passeport/g71_01_n1.jpg,passeport,neuf3,71,passeport-71-1,LEURRON,CALIST,1,passeport,0.828,passeport,0.911,passeport
+neuf3/passeport/g71_01_n3.jpg,passeport,neuf3,71,passeport-71-1,LEURRON,CALIST,3,passeport,0.621,passeport,0.911,passeport
+neuf3/permis/g60_00_n0.jpg,permis,neuf3,60,permis-60-0,BENMIRAGE,BOOKOS,0,permis,0.982,permis,0.965,permis
+neuf3/permis/g60_00_n2.jpg,permis,neuf3,60,permis-60-0,BENMIRAGE,BOOKOS,2,permis,0.984,permis,0.97,permis
+neuf3/permis/g60_01_n1.jpg,permis,neuf3,60,permis-60-1,LEURRON,BOOKOS,1,permis,0.985,permis,0.976,permis
+neuf3/permis/g60_01_n3.jpg,permis,neuf3,60,permis-60-1,LEURRON,BOOKOS,3,permis,0.989,permis,0.971,permis
+neuf3/permis/g61_00_n0.jpg,permis,neuf3,61,permis-61-0,BENMIRAGE,GIL_____,0,cnie,0.732,permis,0.953,demander
+neuf3/permis/g61_00_n2.jpg,permis,neuf3,61,permis-61-0,BENMIRAGE,GIL_____,2,cnie,0.799,permis,0.929,demander
+neuf3/permis/g61_01_n1.jpg,permis,neuf3,61,permis-61-1,CHIMERE,GIL_____,1,cnie,0.953,permis,0.914,demander
+neuf3/permis/g61_01_n3.jpg,permis,neuf3,61,permis-61-1,CHIMERE,GIL_____,3,cnie,0.911,permis,0.924,demander
+neuf3/permis/g62_00_n0.jpg,permis,neuf3,62,permis-62-0,BENMIRAGE,ROCK,0,cnie,0.62,permis,0.964,demander
+neuf3/permis/g62_00_n2.jpg,permis,neuf3,62,permis-62-0,BENMIRAGE,ROCK,2,permis,0.39,permis,0.719,demander
+neuf3/permis/g62_01_n1.jpg,permis,neuf3,62,permis-62-1,BENMIRAGE,ROCK,1,cnie,0.44,permis,0.943,demander
+neuf3/permis/g62_01_n3.jpg,permis,neuf3,62,permis-62-1,BENMIRAGE,ROCK,3,cnie,0.657,permis,0.943,demander
+neuf3/permis/g63_00_n0.jpg,permis,neuf3,63,permis-63-0,EL FEINTE,CALIST,0,permis,0.943,permis,0.98,permis
+neuf3/permis/g63_00_n2.jpg,permis,neuf3,63,permis-63-0,EL FEINTE,CALIST,2,permis,0.984,permis,0.945,permis
+neuf3/permis/g63_01_n1.jpg,permis,neuf3,63,permis-63-1,BENMIRAGE,CALIST,1,permis,0.961,permis,0.983,permis
+neuf3/permis/g63_01_n3.jpg,permis,neuf3,63,permis-63-1,BENMIRAGE,CALIST,3,permis,0.982,permis,0.907,permis
+neuf3/permis/g64_00_n0.jpg,permis,neuf3,64,permis-64-0,BENMIRAGE,BOOKOS,0,cnie,0.904,permis,0.979,demander
+neuf3/permis/g64_00_n2.jpg,permis,neuf3,64,permis-64-0,BENMIRAGE,BOOKOS,2,cnie,0.52,permis,0.933,demander
+neuf3/permis/g64_01_n1.jpg,permis,neuf3,64,permis-64-1,LEURRON,BOOKOS,1,cnie,0.717,permis,0.983,demander
+neuf3/permis/g64_01_n3.jpg,permis,neuf3,64,permis-64-1,LEURRON,BOOKOS,3,passeport,0.771,permis,0.983,demander
+neuf3/permis/g65_00_n0.jpg,permis,neuf3,65,permis-65-0,LEURRON,GIL_____,0,permis,0.258,permis,0.86,demander
+neuf3/permis/g65_00_n2.jpg,permis,neuf3,65,permis-65-0,LEURRON,GIL_____,2,passeport,0.629,permis,0.85,demander
+neuf3/permis/g65_01_n1.jpg,permis,neuf3,65,permis-65-1,EL FEINTE,GIL_____,1,cnie,0.45,permis,0.833,demander
+neuf3/permis/g65_01_n3.jpg,permis,neuf3,65,permis-65-1,EL FEINTE,GIL_____,3,passeport,0.478,permis,0.776,demander
+neuf3/permis/g66_00_n0.jpg,permis,neuf3,66,permis-66-0,LEURRON,ROCK,0,permis,0.991,permis,0.983,permis
+neuf3/permis/g66_00_n2.jpg,permis,neuf3,66,permis-66-0,LEURRON,ROCK,2,permis,0.964,permis,0.978,permis
+neuf3/permis/g66_01_n1.jpg,permis,neuf3,66,permis-66-1,LEURRON,ROCK,1,permis,0.989,permis,0.988,permis
+neuf3/permis/g66_01_n3.jpg,permis,neuf3,66,permis-66-1,LEURRON,ROCK,3,permis,0.985,permis,0.987,permis
+neuf3/permis/g67_00_n0.jpg,permis,neuf3,67,permis-67-0,BENMIRAGE,CALIST,0,permis,0.763,permis,0.849,permis
+neuf3/permis/g67_00_n2.jpg,permis,neuf3,67,permis-67-0,BENMIRAGE,CALIST,2,cnie,0.509,permis,0.837,demander
+neuf3/permis/g67_01_n1.jpg,permis,neuf3,67,permis-67-1,LEURRON,CALIST,1,cnie,0.413,permis,0.853,demander
+neuf3/permis/g67_01_n3.jpg,permis,neuf3,67,permis-67-1,LEURRON,CALIST,3,cnie,0.535,permis,0.714,demander
+neuf3/permis/g68_00_n0.jpg,permis,neuf3,68,permis-68-0,LEURRON,BOOKOS,0,passeport,0.329,permis,0.731,demander
+neuf3/permis/g68_00_n2.jpg,permis,neuf3,68,permis-68-0,LEURRON,BOOKOS,2,permis,0.42,permis,0.731,demander
+neuf3/permis/g68_01_n1.jpg,permis,neuf3,68,permis-68-1,CHIMERE,BOOKOS,1,permis,0.463,permis,0.748,demander
+neuf3/permis/g68_01_n3.jpg,permis,neuf3,68,permis-68-1,CHIMERE,BOOKOS,3,permis,0.777,photo_identite,0.292,demander
+neuf3/permis/g69_00_n0.jpg,permis,neuf3,69,permis-69-0,LEURRON,GIL_____,0,permis,0.982,permis,0.988,permis
+neuf3/permis/g69_00_n2.jpg,permis,neuf3,69,permis-69-0,LEURRON,GIL_____,2,permis,0.977,permis,0.988,permis
+neuf3/permis/g69_01_n1.jpg,permis,neuf3,69,permis-69-1,BENMIRAGE,GIL_____,1,permis,0.976,permis,0.973,permis
+neuf3/permis/g69_01_n3.jpg,permis,neuf3,69,permis-69-1,BENMIRAGE,GIL_____,3,permis,0.966,permis,0.976,permis
+neuf3/permis/g70_00_n0.jpg,permis,neuf3,70,permis-70-0,CHIMERE,ROCK,0,cnie,0.96,permis,0.906,demander
+neuf3/permis/g70_00_n2.jpg,permis,neuf3,70,permis-70-0,CHIMERE,ROCK,2,passeport,0.521,permis,0.902,demander
+neuf3/permis/g70_01_n1.jpg,permis,neuf3,70,permis-70-1,BENMIRAGE,ROCK,1,cnie,0.737,permis,0.9,demander
+neuf3/permis/g70_01_n3.jpg,permis,neuf3,70,permis-70-1,BENMIRAGE,ROCK,3,passeport,0.792,permis,0.9,demander
+neuf3/permis/g71_00_n0.jpg,permis,neuf3,71,permis-71-0,EL FEINTE,CALIST,0,cnie,0.792,permis,0.786,demander
+neuf3/permis/g71_00_n2.jpg,permis,neuf3,71,permis-71-0,EL FEINTE,CALIST,2,cnie,0.848,permis,0.786,demander
+neuf3/permis/g71_01_n1.jpg,permis,neuf3,71,permis-71-1,LEURRON,CALIST,1,cnie,0.909,permis,0.822,demander
+neuf3/permis/g71_01_n3.jpg,permis,neuf3,71,permis-71-1,LEURRON,CALIST,3,cnie,0.745,permis,0.822,demander
+neuf3/photo_identite/g60_00_n0.jpg,photo_identite,neuf3,60,photo_identite-60-0,CHIMERE,BOOKOS,0,photo_identite,0.938,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g60_00_n2.jpg,photo_identite,neuf3,60,photo_identite-60-0,CHIMERE,BOOKOS,2,photo_identite,0.921,photo_identite,0.955,photo_identite
+neuf3/photo_identite/g60_01_n1.jpg,photo_identite,neuf3,60,photo_identite-60-1,BENMIRAGE,BOOKOS,1,photo_identite,0.898,photo_identite,0.955,photo_identite
+neuf3/photo_identite/g60_01_n3.jpg,photo_identite,neuf3,60,photo_identite-60-1,BENMIRAGE,BOOKOS,3,photo_identite,0.945,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g61_00_n0.jpg,photo_identite,neuf3,61,photo_identite-61-0,LEURRON,GIL_____,0,photo_identite,0.948,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g61_00_n2.jpg,photo_identite,neuf3,61,photo_identite-61-0,LEURRON,GIL_____,2,photo_identite,0.917,photo_identite,0.955,photo_identite
+neuf3/photo_identite/g61_01_n1.jpg,photo_identite,neuf3,61,photo_identite-61-1,CHIMERE,GIL_____,1,photo_identite,0.943,photo_identite,0.983,photo_identite
+neuf3/photo_identite/g61_01_n3.jpg,photo_identite,neuf3,61,photo_identite-61-1,CHIMERE,GIL_____,3,photo_identite,0.969,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g62_00_n0.jpg,photo_identite,neuf3,62,photo_identite-62-0,LEURRON,ROCK,0,photo_identite,0.95,photo_identite,0.921,photo_identite
+neuf3/photo_identite/g62_00_n2.jpg,photo_identite,neuf3,62,photo_identite-62-0,LEURRON,ROCK,2,photo_identite,0.922,photo_identite,0.954,photo_identite
+neuf3/photo_identite/g62_01_n1.jpg,photo_identite,neuf3,62,photo_identite-62-1,LEURRON,ROCK,1,photo_identite,0.946,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g62_01_n3.jpg,photo_identite,neuf3,62,photo_identite-62-1,LEURRON,ROCK,3,photo_identite,0.943,photo_identite,0.954,photo_identite
+neuf3/photo_identite/g63_00_n0.jpg,photo_identite,neuf3,63,photo_identite-63-0,EL FEINTE,CALIST,0,photo_identite,0.951,photo_identite,0.764,photo_identite
+neuf3/photo_identite/g63_00_n2.jpg,photo_identite,neuf3,63,photo_identite-63-0,EL FEINTE,CALIST,2,photo_identite,0.953,photo_identite,0.687,photo_identite
+neuf3/photo_identite/g63_01_n1.jpg,photo_identite,neuf3,63,photo_identite-63-1,EL FEINTE,CALIST,1,photo_identite,0.933,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g63_01_n3.jpg,photo_identite,neuf3,63,photo_identite-63-1,EL FEINTE,CALIST,3,photo_identite,0.96,photo_identite,0.983,photo_identite
+neuf3/photo_identite/g64_00_n0.jpg,photo_identite,neuf3,64,photo_identite-64-0,CHIMERE,BOOKOS,0,photo_identite,0.94,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g64_00_n2.jpg,photo_identite,neuf3,64,photo_identite-64-0,CHIMERE,BOOKOS,2,photo_identite,0.933,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g64_01_n1.jpg,photo_identite,neuf3,64,photo_identite-64-1,CHIMERE,BOOKOS,1,photo_identite,0.94,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g64_01_n3.jpg,photo_identite,neuf3,64,photo_identite-64-1,CHIMERE,BOOKOS,3,photo_identite,0.937,photo_identite,0.955,photo_identite
+neuf3/photo_identite/g65_00_n0.jpg,photo_identite,neuf3,65,photo_identite-65-0,LEURRON,GIL_____,0,photo_identite,0.958,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g65_00_n2.jpg,photo_identite,neuf3,65,photo_identite-65-0,LEURRON,GIL_____,2,photo_identite,0.935,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g65_01_n1.jpg,photo_identite,neuf3,65,photo_identite-65-1,LEURRON,GIL_____,1,photo_identite,0.912,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g65_01_n3.jpg,photo_identite,neuf3,65,photo_identite-65-1,LEURRON,GIL_____,3,photo_identite,0.899,photo_identite,0.953,photo_identite
+neuf3/photo_identite/g66_00_n0.jpg,photo_identite,neuf3,66,photo_identite-66-0,BENMIRAGE,ROCK,0,photo_identite,0.948,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g66_00_n2.jpg,photo_identite,neuf3,66,photo_identite-66-0,BENMIRAGE,ROCK,2,photo_identite,0.926,photo_identite,0.687,photo_identite
+neuf3/photo_identite/g66_01_n1.jpg,photo_identite,neuf3,66,photo_identite-66-1,LEURRON,ROCK,1,photo_identite,0.915,photo_identite,0.923,photo_identite
+neuf3/photo_identite/g66_01_n3.jpg,photo_identite,neuf3,66,photo_identite-66-1,LEURRON,ROCK,3,photo_identite,0.925,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g67_00_n0.jpg,photo_identite,neuf3,67,photo_identite-67-0,LEURRON,CALIST,0,photo_identite,0.954,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g67_00_n2.jpg,photo_identite,neuf3,67,photo_identite-67-0,LEURRON,CALIST,2,photo_identite,0.943,photo_identite,0.954,photo_identite
+neuf3/photo_identite/g67_01_n1.jpg,photo_identite,neuf3,67,photo_identite-67-1,BENMIRAGE,CALIST,1,photo_identite,0.946,photo_identite,0.767,photo_identite
+neuf3/photo_identite/g67_01_n3.jpg,photo_identite,neuf3,67,photo_identite-67-1,BENMIRAGE,CALIST,3,photo_identite,0.941,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g68_00_n0.jpg,photo_identite,neuf3,68,photo_identite-68-0,BENMIRAGE,BOOKOS,0,photo_identite,0.956,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g68_00_n2.jpg,photo_identite,neuf3,68,photo_identite-68-0,BENMIRAGE,BOOKOS,2,photo_identite,0.933,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g68_01_n1.jpg,photo_identite,neuf3,68,photo_identite-68-1,LEURRON,BOOKOS,1,photo_identite,0.903,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g68_01_n3.jpg,photo_identite,neuf3,68,photo_identite-68-1,LEURRON,BOOKOS,3,photo_identite,0.943,photo_identite,0.955,photo_identite
+neuf3/photo_identite/g69_00_n0.jpg,photo_identite,neuf3,69,photo_identite-69-0,EL FEINTE,GIL_____,0,photo_identite,0.94,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g69_00_n2.jpg,photo_identite,neuf3,69,photo_identite-69-0,EL FEINTE,GIL_____,2,photo_identite,0.927,photo_identite,0.983,photo_identite
+neuf3/photo_identite/g69_01_n1.jpg,photo_identite,neuf3,69,photo_identite-69-1,CHIMERE,GIL_____,1,photo_identite,0.934,photo_identite,0.983,photo_identite
+neuf3/photo_identite/g69_01_n3.jpg,photo_identite,neuf3,69,photo_identite-69-1,CHIMERE,GIL_____,3,photo_identite,0.96,photo_identite,0.983,photo_identite
+neuf3/photo_identite/g70_00_n0.jpg,photo_identite,neuf3,70,photo_identite-70-0,BENMIRAGE,ROCK,0,photo_identite,0.941,photo_identite,0.954,photo_identite
+neuf3/photo_identite/g70_00_n2.jpg,photo_identite,neuf3,70,photo_identite-70-0,BENMIRAGE,ROCK,2,photo_identite,0.91,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g70_01_n1.jpg,photo_identite,neuf3,70,photo_identite-70-1,EL FEINTE,ROCK,1,photo_identite,0.929,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g70_01_n3.jpg,photo_identite,neuf3,70,photo_identite-70-1,EL FEINTE,ROCK,3,photo_identite,0.936,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g71_00_n0.jpg,photo_identite,neuf3,71,photo_identite-71-0,EL FEINTE,CALIST,0,photo_identite,0.949,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g71_00_n2.jpg,photo_identite,neuf3,71,photo_identite-71-0,EL FEINTE,CALIST,2,photo_identite,0.94,photo_identite,0.873,photo_identite
+neuf3/photo_identite/g71_01_n1.jpg,photo_identite,neuf3,71,photo_identite-71-1,BENMIRAGE,CALIST,1,photo_identite,0.92,photo_identite,0.983,photo_identite
+neuf3/photo_identite/g71_01_n3.jpg,photo_identite,neuf3,71,photo_identite-71-1,BENMIRAGE,CALIST,3,photo_identite,0.939,photo_identite,0.983,photo_identite
+neuf3/timbre/g60_00_n0.jpg,timbre,neuf3,60,timbre-60-0,CHIMERE,BOOKOS,0,timbre,0.916,timbre,0.974,timbre
+neuf3/timbre/g60_00_n2.jpg,timbre,neuf3,60,timbre-60-0,CHIMERE,BOOKOS,2,timbre,0.944,timbre,0.974,timbre
+neuf3/timbre/g60_01_n1.jpg,timbre,neuf3,60,timbre-60-1,EL FEINTE,BOOKOS,1,timbre,0.954,timbre,0.961,timbre
+neuf3/timbre/g60_01_n3.jpg,timbre,neuf3,60,timbre-60-1,EL FEINTE,BOOKOS,3,timbre,0.97,timbre,0.961,timbre
+neuf3/timbre/g61_00_n0.jpg,timbre,neuf3,61,timbre-61-0,CHIMERE,GIL_____,0,timbre,0.951,timbre,0.934,timbre
+neuf3/timbre/g61_00_n2.jpg,timbre,neuf3,61,timbre-61-0,CHIMERE,GIL_____,2,timbre,0.785,timbre,0.963,timbre
+neuf3/timbre/g61_01_n1.jpg,timbre,neuf3,61,timbre-61-1,CHIMERE,GIL_____,1,timbre,0.824,timbre,0.965,timbre
+neuf3/timbre/g61_01_n3.jpg,timbre,neuf3,61,timbre-61-1,CHIMERE,GIL_____,3,timbre,0.723,timbre,0.965,timbre
+neuf3/timbre/g62_00_n0.jpg,timbre,neuf3,62,timbre-62-0,BENMIRAGE,ROCK,0,timbre,0.957,timbre,0.915,timbre
+neuf3/timbre/g62_00_n2.jpg,timbre,neuf3,62,timbre-62-0,BENMIRAGE,ROCK,2,timbre,0.947,timbre,0.915,timbre
+neuf3/timbre/g62_01_n1.jpg,timbre,neuf3,62,timbre-62-1,LEURRON,ROCK,1,timbre,0.951,timbre,0.891,timbre
+neuf3/timbre/g62_01_n3.jpg,timbre,neuf3,62,timbre-62-1,LEURRON,ROCK,3,timbre,0.964,timbre,0.891,timbre
+neuf3/timbre/g63_00_n0.jpg,timbre,neuf3,63,timbre-63-0,EL FEINTE,CALIST,0,timbre,0.936,timbre,0.956,timbre
+neuf3/timbre/g63_00_n2.jpg,timbre,neuf3,63,timbre-63-0,EL FEINTE,CALIST,2,timbre,0.965,timbre,0.956,timbre
+neuf3/timbre/g63_01_n1.jpg,timbre,neuf3,63,timbre-63-1,EL FEINTE,CALIST,1,timbre,0.914,timbre,0.927,timbre
+neuf3/timbre/g63_01_n3.jpg,timbre,neuf3,63,timbre-63-1,EL FEINTE,CALIST,3,timbre,0.972,timbre,0.866,timbre
+neuf3/timbre/g64_00_n0.jpg,timbre,neuf3,64,timbre-64-0,BENMIRAGE,BOOKOS,0,timbre,0.937,timbre,0.93,timbre
+neuf3/timbre/g64_00_n2.jpg,timbre,neuf3,64,timbre-64-0,BENMIRAGE,BOOKOS,2,timbre,0.884,timbre,0.963,timbre
+neuf3/timbre/g64_01_n1.jpg,timbre,neuf3,64,timbre-64-1,CHIMERE,BOOKOS,1,timbre,0.884,timbre,0.959,timbre
+neuf3/timbre/g64_01_n3.jpg,timbre,neuf3,64,timbre-64-1,CHIMERE,BOOKOS,3,timbre,0.9,timbre,0.85,timbre
+neuf3/timbre/g65_00_n0.jpg,timbre,neuf3,65,timbre-65-0,BENMIRAGE,GIL_____,0,timbre,0.875,timbre,0.984,timbre
+neuf3/timbre/g65_00_n2.jpg,timbre,neuf3,65,timbre-65-0,BENMIRAGE,GIL_____,2,timbre,0.955,timbre,0.984,timbre
+neuf3/timbre/g65_01_n1.jpg,timbre,neuf3,65,timbre-65-1,EL FEINTE,GIL_____,1,timbre,0.928,timbre,0.973,timbre
+neuf3/timbre/g65_01_n3.jpg,timbre,neuf3,65,timbre-65-1,EL FEINTE,GIL_____,3,timbre,0.915,timbre,0.973,timbre
+neuf3/timbre/g66_00_n0.jpg,timbre,neuf3,66,timbre-66-0,EL FEINTE,ROCK,0,timbre,0.973,timbre,0.892,timbre
+neuf3/timbre/g66_00_n2.jpg,timbre,neuf3,66,timbre-66-0,EL FEINTE,ROCK,2,timbre,0.939,timbre,0.915,timbre
+neuf3/timbre/g66_01_n1.jpg,timbre,neuf3,66,timbre-66-1,LEURRON,ROCK,1,timbre,0.955,timbre,0.961,timbre
+neuf3/timbre/g66_01_n3.jpg,timbre,neuf3,66,timbre-66-1,LEURRON,ROCK,3,timbre,0.971,timbre,0.961,timbre
+neuf3/timbre/g67_00_n0.jpg,timbre,neuf3,67,timbre-67-0,BENMIRAGE,CALIST,0,timbre,0.933,timbre,0.968,timbre
+neuf3/timbre/g67_00_n2.jpg,timbre,neuf3,67,timbre-67-0,BENMIRAGE,CALIST,2,timbre,0.916,timbre,0.968,timbre
+neuf3/timbre/g67_01_n1.jpg,timbre,neuf3,67,timbre-67-1,CHIMERE,CALIST,1,timbre,0.95,timbre,0.961,timbre
+neuf3/timbre/g67_01_n3.jpg,timbre,neuf3,67,timbre-67-1,CHIMERE,CALIST,3,timbre,0.915,timbre,0.961,timbre
+neuf3/timbre/g68_00_n0.jpg,timbre,neuf3,68,timbre-68-0,CHIMERE,BOOKOS,0,timbre,0.45,timbre,0.944,demander
+neuf3/timbre/g68_00_n2.jpg,timbre,neuf3,68,timbre-68-0,CHIMERE,BOOKOS,2,timbre,0.62,timbre,0.944,timbre
+neuf3/timbre/g68_01_n1.jpg,timbre,neuf3,68,timbre-68-1,EL FEINTE,BOOKOS,1,declaration_perte,0.389,timbre,0.956,demander
+neuf3/timbre/g68_01_n3.jpg,timbre,neuf3,68,timbre-68-1,EL FEINTE,BOOKOS,3,timbre,0.636,timbre,0.956,timbre
+neuf3/timbre/g69_00_n0.jpg,timbre,neuf3,69,timbre-69-0,LEURRON,GIL_____,0,timbre,0.951,timbre,0.961,timbre
+neuf3/timbre/g69_00_n2.jpg,timbre,neuf3,69,timbre-69-0,LEURRON,GIL_____,2,timbre,0.941,timbre,0.961,timbre
+neuf3/timbre/g69_01_n1.jpg,timbre,neuf3,69,timbre-69-1,CHIMERE,GIL_____,1,timbre,0.946,timbre,0.981,timbre
+neuf3/timbre/g69_01_n3.jpg,timbre,neuf3,69,timbre-69-1,CHIMERE,GIL_____,3,timbre,0.954,timbre,0.981,timbre
+neuf3/timbre/g70_00_n0.jpg,timbre,neuf3,70,timbre-70-0,BENMIRAGE,ROCK,0,timbre,0.436,timbre,0.98,demander
+neuf3/timbre/g70_00_n2.jpg,timbre,neuf3,70,timbre-70-0,BENMIRAGE,ROCK,2,timbre,0.579,timbre,0.98,timbre
+neuf3/timbre/g70_01_n1.jpg,timbre,neuf3,70,timbre-70-1,BENMIRAGE,ROCK,1,timbre,0.783,timbre,0.984,timbre
+neuf3/timbre/g70_01_n3.jpg,timbre,neuf3,70,timbre-70-1,BENMIRAGE,ROCK,3,timbre,0.415,timbre,0.984,demander
+neuf3/timbre/g71_00_n0.jpg,timbre,neuf3,71,timbre-71-0,LEURRON,CALIST,0,timbre,0.696,timbre,0.941,timbre
+neuf3/timbre/g71_00_n2.jpg,timbre,neuf3,71,timbre-71-0,LEURRON,CALIST,2,timbre,0.713,timbre,0.941,timbre
+neuf3/timbre/g71_01_n1.jpg,timbre,neuf3,71,timbre-71-1,EL FEINTE,CALIST,1,timbre,0.607,timbre,0.963,timbre
+neuf3/timbre/g71_01_n3.jpg,timbre,neuf3,71,timbre-71-1,EL FEINTE,CALIST,3,timbre,0.425,timbre,0.963,demander

@@ -42,6 +42,8 @@ Le système ne sait pas à quelle démarche appartient un formulaire ou une déc
 | Reçu de paiement | 36 / 36 | 8 / 12 |
 | **Total** | **259 / 264** | **12 / 60** |
 
+**Mise à jour, version 3 du modèle (27 décembre 2026)** : 20 types reconnus sans aide sur 60, au lieu de 12. Permis 6, demande 7, reçu 7, certificat médical et déclaration toujours 0. Voir [jalon-2-classification.md](jalon-2-classification.md).
+
 - Aucun champ faux jugé sûr, aucun type faux accepté. Les 5 écarts sont des signatures que l'avatar fait confirmer.
 - **Le type est souvent demandé à la personne.** Le modèle d'image confond ces documents avec d'autres : le permis avec la carte d'identité, le certificat médical avec le certificat de résidence. Les seuils n'ont pas été changés.
 - **LayoutLMv3 n'a pas appris le permis ni le certificat médical.** Ils sont lus par les libellés seulement.

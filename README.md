@@ -99,5 +99,5 @@ Les tests n'appellent jamais Mistral ni Groq.
 | Moteur Piper | GPL-3.0 |
 | Rhubarb Lip Sync | Voir `LICENSE.md` dans son dossier |
 
-Entraînement du modèle de classification (J2) : [docs/jalon-2-classification.md](docs/jalon-2-classification.md). Il est branché dans l'application ; sans les fichiers de `ml/modeles/classification_v2/`, le type est deviné par le titre.
+Entraînement du modèle de classification (J2) : [docs/jalon-2-classification.md](docs/jalon-2-classification.md). Il est branché dans l'application ; sans les fichiers de `ml/modeles/classification_v3/`, le type est deviné par le titre.
 Extraction des champs avec LayoutLMv3 (J2) : `ml/extraction.ipynb`, voir [docs/jalon-2-extraction.md](docs/jalon-2-extraction.md). Sans les fichiers de `ml/modeles/extraction/`, les champs sont lus par leurs libellés. Modèle de départ `microsoft/layoutlmv3-base`, licence CC BY-NC-SA 4.0 : usage non commercial.

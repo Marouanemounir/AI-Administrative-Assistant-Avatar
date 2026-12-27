@@ -1,6 +1,6 @@
 # Jalon J2, étape 1 : classer les documents
 
-Version 1 entraînée le 26 décembre 2026, version 2 le 27 décembre, sur Google Colab (GPU T4). **L'application utilise la version 2**, plus bas. Les premières sections décrivent la version 1.
+Version 1 entraînée le 26 décembre 2026, versions 2 et 3 le 27 décembre, sur Google Colab (GPU T4). **L'application utilise la version 3**, plus bas. Les premières sections décrivent la version 1.
 
 ## Résultats
 
@@ -59,7 +59,7 @@ Notebook exécuté et figures : `ml/resultats/`.
 
 ## Lancer l'entraînement
 
-1. Fabriquer le jeu, si `ml/donnees/classification.zip` n'existe pas (environ 30 minutes, surtout pour l'OCR) :
+1. Fabriquer le jeu, si `ml/donnees/classification.zip` n'existe pas (environ 30 minutes, surtout pour l'OCR), avec `$env:JEU = 'classification'` :
    `backend\.venv\Scripts\python.exe ml\jeu_classification.py`
 2. Dans VS Code, avec l'extension Google Colab, ouvrir `ml/classification.ipynb`, puis `Select Kernel > Colab > New Colab Server > GPU > T4`.
 3. Clic droit sur le **dossier** `ml/donnees/colab`, puis `Upload to Colab`. Attendre la fin de l'envoi (7 morceaux, 122 Mo). Le fichier entier est refusé par Colab : « 400 Bad Request ».
@@ -111,7 +111,7 @@ Branché le 26 décembre 2026, dans `backend/app/perception/modele.py`.
 - Tant qu'un document n'est pas identifié, le dossier ne peut pas être COMPLET.
 - Si les fichiers du modèle manquent, l'application revient aux titres (`classer.py`). `/api/sante` indique le mode utilisé : « image et texte » ou « titres ».
 
-Fichiers nécessaires dans `ml/modeles/classification_v2/`, hors de Git : `classification_efficientnet_b0.onnx`, `rapport.json`, `texte.npz`. Le dernier vient de `ml/combiner.py exporter`, avec `VERSION=2`. Le serveur refait le calcul du texte avec numpy, sans scikit-learn : écart maximal de 1e-15 avec la version mesurée, sur 352 textes. Pour partager le modèle, donner ce dossier aux autres membres.
+Fichiers nécessaires dans `ml/modeles/classification_v3/`, hors de Git : `classification_efficientnet_b0.onnx`, `rapport.json`, `texte.npz`. Le dernier vient de `ml/combiner.py exporter`, avec `VERSION=3`. Le serveur refait le calcul du texte avec numpy, sans scikit-learn : écart maximal de 1e-15 avec la version mesurée, sur 352 textes. Pour partager le modèle, donner ce dossier aux autres membres.
 
 ### Mesure sur les documents de la démonstration (version 1)
 
@@ -128,7 +128,7 @@ Le réseau d'image se trompe sur **tous** les timbres (vus « autre »), tous le
 
 Conclusion à dire dans le rapport : la règle est sûre, mais trop prudente. Le réseau reconnaît surtout des mises en page déjà vues. Ne pas régler la règle sur ces 56 images : il faut réentraîner, puis mesurer sur un jeu neuf.
 
-## Version 2, entraînée et branchée le 27 décembre 2026
+## Version 2, entraînée le 27 décembre 2026, remplacée par la version 3
 
 ### Résultats
 
@@ -186,7 +186,86 @@ Les nouveaux gabarits changent le format, la place du titre et du portrait, l'or
 3. Cliquer sur `Run All`.
 4. Télécharger `resultats_v2.zip` **avant** de fermer le serveur, et le mettre dans `ml/modeles/`.
 
-Refaire le jeu : `backend\.venv\Scripts\python.exe ml\jeu_classification.py`. Pour le jeu neuf, mettre d'abord `$env:JEU = 'neuf2'`. Mesure finale : `VERSION=2`, puis `ml/combiner.py mesurer`.
+Refaire le jeu : mettre `$env:JEU = 'classification_v2'`, puis `backend\.venv\Scripts\python.exe ml\jeu_classification.py`. Pour le jeu neuf, `$env:JEU = 'neuf2'`. Mesure finale : `VERSION=2`, puis `ml/combiner.py mesurer`.
+
+## Version 3, entraînée et branchée le 27 décembre 2026
+
+### Résultats
+
+**Jeu neuf `neuf3`**, 528 images, mesuré une seule fois, avec la règle et la condition écrites plus bas avant l'entraînement.
+
+| Même jeu neuf | Version 2 | Version 3 |
+|---|---|---|
+| **Documents acceptés sans question** | 271 / 528 (51,3 %) | **308 / 528 (58,3 %)** |
+| **Types faux acceptés** | 0 | **0** |
+| Image seule, macro-F1 | 0,518 | 0,652 |
+| Texte seul, macro-F1 | 0,969 | 0,983 |
+
+Écart : +7,0 points, intervalle à 95 % de +0,6 à +13,3 (tirage par gabarit). La condition est remplie, donc la version 3 est branchée. Le gain est réel mais modeste.
+
+| Type, acceptés sur 48 | Version 2 | Version 3 |
+|---|---|---|
+| Acte de naissance | 16 | 35 |
+| Certificat de résidence | 14 | 32 |
+| Autre | 1 | 14 |
+| Formulaire | 26 | 38 |
+| Carte d'identité | 23 | 27 |
+| Timbre ou reçu | 39 | 43 |
+| Certificat médical | 15 | 18 |
+| Permis | 16 | 17 |
+| Photo d'identité | 48 | 48 |
+| **Passeport** | 39 | **26** |
+| **Déclaration de perte** | 34 | **10** |
+
+**Documents de l'application** (pas neutres, aucun type faux accepté dans les deux cas) :
+
+| Reconnus sans question | Version 2 | Version 3 |
+|---|---|---|
+| Spécimens | 14 / 32 | 18 / 32 |
+| Évaluation, documents du dossier passeport | 57 / 84 | **45 / 84** |
+| Évaluation, documents ajoutés pour la CNIE et le permis | 12 / 84 | 30 / 84 |
+
+À dire honnêtement :
+
+- **La version 3 n'est pas meilleure partout.** L'image confond maintenant le passeport avec la carte d'identité et le permis, et la déclaration de perte avec les certificats. Pour ces deux types, l'avatar demande plus souvent.
+- Sur l'évaluation, l'acte de naissance, le certificat médical, la déclaration de perte et l'ancien passeport ne sont jamais reconnus sans question.
+- Sur l'ancien test de 440 images, EfficientNet-B0 baisse de 0,918 à 0,872, et ViT-B/16 obtient 0,806. Des gabarits plus variés rendent la tâche plus difficile pour l'image. Le texte seul (0,952) bat toujours l'image seule.
+- L'erreur d'entraînement finit à 0,34, celle de validation à 0,88 : le réseau retient encore trop les gabarits vus.
+- Une seule graine d'entraînement. `neuf3` a servi : ne plus l'utiliser pour choisir un réglage.
+
+Résultats par image : `ml/resultats/combinaison_neuf3.csv` et `combinaison_neuf3_v2.csv`. Pour revenir à la version 2, changer `DOSSIER` dans `backend/app/perception/modele.py`.
+
+### Pourquoi et comment
+
+**Pourquoi.** Sur les documents ajoutés pour la CNIE et le permis, le type n'est reconnu sans aide que pour 12 images sur 84. L'image se trompe : elle prend le permis pour une carte d'identité, et les lettres « autre » pour des pièces administratives.
+
+**Correction.** Seules les données changent, comme pour la version 2.
+
+| | Version 2 | Version 3 |
+|---|---|---|
+| Types avec des mises en page variées | 3 | 10 (tous sauf la photo d'identité) |
+| Gabarits d'entraînement pour ces types | 18 | 24 |
+| Images d'entraînement par type | 150 ou 162 | 168 (photo d'identité : 150) |
+| Lettres « autre » à l'entraînement | aucune | attestation de travail, contrat, courrier, etc. |
+| Titres du formulaire, du reçu et de la déclaration | passeport | passeport, permis et carte d'identité |
+| Test de 440 images | | Images identiques |
+
+Tous les types partagent la même famille de mises en page, « autre » compris. La forme de la page ne suffit donc plus pour deviner le type.
+
+**Jeu neuf `neuf3`**, à mesurer une seule fois : 12 gabarits par type, nouvelles polices, nouveaux noms, titres jamais vus pour la moitié, sujets « autre » jamais vus, et deux formes de page jamais vues (titre en bas, bande sur le côté).
+
+**Condition écrite avant l'entraînement :** la version 3 remplace la version 2 si, sur `neuf3`, elle accepte plus de documents sans accepter plus de types faux. La règle ne change pas (accord image et texte, 0,5 et 0,5).
+
+À dire honnêtement : `neuf3` sort du même générateur que l'entraînement de la version 3, ce qui l'avantage. Les documents de démonstration de `ml/donnees/eval` donnent un autre avis, mais ils ont servi à trouver le problème et ne sont pas neutres.
+
+**Lancer l'entraînement :**
+
+1. Ouvrir `ml/classification_v3.ipynb`, puis `Select Kernel > Colab > New Colab Server > GPU > T4`.
+2. Clic droit sur le dossier `ml/donnees/colab_v3`, puis `Upload to Colab`. Attendre la fin de l'envoi.
+3. Cliquer sur `Run All`.
+4. Télécharger `resultats_v3.zip` **avant** de fermer le serveur, et le mettre dans `ml/modeles/`.
+
+Refaire les jeux : `backend\.venv\Scripts\python.exe ml\jeu_classification.py`, puis la même commande avec `$env:JEU = 'neuf3'`. Mesure : `ml/combiner.py mesurer` avec `VERSION=3`, puis avec `VERSION=2` et `NEUF=neuf3` pour comparer sur les mêmes images.
 
 ## Limites à écrire dans le rapport
 
@@ -198,7 +277,7 @@ Refaire le jeu : `backend\.venv\Scripts\python.exe ml\jeu_classification.py`. Po
 
 ## Reste à faire après l'entraînement
 
-1. Ajouter des lettres et des documents « autre » variés à l'entraînement : c'est maintenant le point le plus faible.
-2. Varier encore le timbre (62 % acceptés).
+1. Améliorer la déclaration de perte et le passeport, qui ont reculé avec la version 3.
+2. Essayer une règle qui s'appuie plus sur le texte, à régler sur la validation et à mesurer sur un nouveau jeu neuf.
 3. Relancer avec d'autres graines d'entraînement.
 4. Photographier les spécimens et lancer une seule fois la section 8.

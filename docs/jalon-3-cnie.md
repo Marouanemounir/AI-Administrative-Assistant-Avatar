@@ -45,7 +45,9 @@ Un document utile à une autre démarche est signalé et ses champs ne sont pas 
 - Les 84 images d'évaluation du passeport sont identiques à celles d'avant, au bit près.
 - La mise en page des spécimens a été changée une fois après une première mesure (phrase, signature et cachet ajoutés). Le type restait demandé avant comme après.
 
-Pour améliorer : ajouter ces mises en page et ces champs au prochain entraînement sur Colab.
+**Mise à jour, version 3 du modèle (27 décembre 2026)** : certificat de résidence reconnu sans aide 10 fois sur 12, acte de naissance toujours 0 sur 12. Voir [jalon-2-classification.md](jalon-2-classification.md).
+
+Pour améliorer : ajouter ces champs au prochain entraînement de LayoutLMv3.
 
 ## Questions sur la CNIE
 
