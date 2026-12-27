@@ -138,7 +138,7 @@ def ecouter(d: DossierDep, son: UploadFile) -> Transcription:
 @routes.post("/{id_}/questions")
 def demander(d: DossierDep, q: Question) -> Tour:
     with d.en_main():
-        return agent.agir(d, {"type": "question", "texte": q.texte})
+        return agent.agir(d, {"type": "question", "texte": q.texte, "document": q.document})
 
 
 @routes.post("/{id_}/validation")

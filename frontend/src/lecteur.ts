@@ -1,5 +1,6 @@
 import { boucheA, type Poids } from './avatar/levres'
 import type { Comportement } from './contrat'
+import { volume } from './parole'
 
 /** Joue la voix. L'animation lit l'horloge du son : pas de minuteur séparé, donc pas de décalage. */
 export class Lecteur {
@@ -14,6 +15,21 @@ export class Lecteur {
   async activer() {
     this.ctx ??= new AudioContext()
     if (this.ctx.state === 'suspended') await this.ctx.resume()
+  }
+
+  /** Vrai si le navigateur accepte le son sans clic. Une demande bloquée resterait en attente : on n'attend pas plus de 300 ms. */
+  async debloque(): Promise<boolean> {
+    this.ctx ??= new AudioContext()
+    if (this.ctx.state !== 'running') await Promise.race([this.ctx.resume(), new Promise((ok) => setTimeout(ok, 300))])
+    return (this.ctx.state as AudioContextState) === 'running'
+  }
+
+  /** Volume de la voix en ce moment, pour l'onde à l'écran. */
+  niveau(): number {
+    if (!this.enCours || !this.analyse) return 0
+    const d = new Float32Array(this.analyse.fftSize)
+    this.analyse.getFloatTimeDomainData(d)
+    return volume(d)
   }
 
   async charger(url: string, signal: AbortSignal): Promise<AudioBuffer> {
@@ -54,11 +70,8 @@ export class Lecteur {
 
   bouche(): Poids {
     const c = this.enCours
-    if (c?.synchro === 'volume' && this.analyse) {
-      const d = new Float32Array(this.analyse.fftSize)
-      this.analyse.getFloatTimeDomainData(d)
-      const rms = Math.sqrt(d.reduce((s, x) => s + x * x, 0) / d.length)
-      return { aa: Math.min(0.9, rms * 6), ih: 0, ou: 0, ee: 0, oh: 0 }
+    if (c?.synchro === 'volume') {
+      return { aa: Math.min(0.9, this.niveau() * 6), ih: 0, ou: 0, ee: 0, oh: 0 }
     }
     // Légère avance : la bouche se forme avant d'être entendue
     return boucheA(c?.visemes ?? [], this.temps() + 0.04)

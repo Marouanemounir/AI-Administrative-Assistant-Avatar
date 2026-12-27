@@ -266,6 +266,41 @@ def test_intentions(q, attendu):
     assert intentions.comprendre(q) == attendu
 
 
+@pytest.mark.parametrize("demarche,q,attendu", [
+    ("passeport", "Un renouvellement.", "renouvellement"), ("passeport", "C'est ma première demande.", "premiere"), ("passeport", "On m'a volé mon passeport.", "perte"),
+    ("passeport", "J'ai perdu mon passeport, que faire ?", None), ("passeport", "Une perte ou un renouvellement.", None), ("passeport", "Ce n'est pas une perte.", None),
+    ("passeport", "J'ai perdu mon permis.", None), ("cnie", "Une personne majeure.", "majeur"), ("cnie", "Pour mon fils.", "mineur"), ("cnie", "Pour moi et mon enfant.", None),
+    ("permis", "Mon permis est abîmé.", "renouvellement"), ("permis", "Il a été volé.", "perte"), ("permis", "J'ai perdu les points de mon permis.", None)])
+def test_reponse_dite_a_la_question_du_motif(demarche, q, attendu):
+    assert intentions.repondre_motif(q, demarche) == attendu
+
+
+def test_la_reponse_dite_choisit_le_motif_une_seule_fois():
+    p = Parcours(None).poster("questions", {"texte": "J'ai perdu mon passeport."})
+    assert p.d["motif"] == "perte"
+    p.poster("questions", {"texte": "Un renouvellement."})
+    assert p.d["motif"] == "perte"  # le motif déjà choisi ne change pas sur une phrase vague
+
+
+@pytest.mark.parametrize("q,attendu", [
+    ("C'est le timbre.", "timbre"), ("C'est ma carte d'identité.", "cnie"), ("Mon ancien passeport.", "passeport"), ("La déclaration de perte du passeport.", "declaration_perte"),
+    ("Une photo.", "photo_identite"), ("Le timbre ou la photo.", None), ("C'est quoi le timbre ?", None), ("Ce n'est pas le timbre.", None),
+    ("J'ai perdu mon passeport.", None), ("C'est mon permis.", None), ("Je ne sais pas.", None)])
+def test_type_du_document_dit_a_voix_haute(q, attendu):
+    assert intentions.repondre_type(q, {"cnie", "formulaire", "timbre", "photo_identite", "passeport", "declaration_perte"}) == attendu
+
+
+def test_dire_le_type_relit_le_document_montre():
+    p = Parcours().envoyer("timbre", "ancien_passeport")
+    inconnus = [x["id"] for x in p.d["documents"] if x["type"] == "inconnu"]
+    assert len(inconnus) == 2, "ces deux spécimens sont ceux que le modèle ne reconnaît pas seul"
+    # Le deuxième est affiché : la réponse parle de lui, pas du premier
+    p.poster("questions", {"texte": "C'est mon ancien passeport.", "document": inconnus[1]})
+    assert {x["id"]: (x["type"], x["choisi"]) for x in p.d["documents"]}[inconnus[1]] == ("passeport", True)
+    p.poster("questions", {"texte": "C'est le timbre."})
+    assert {x["type"] for x in p.d["documents"]} == {"timbre", "passeport"}
+
+
 def test_recherche_refuse_les_questions_vides_de_sens():
     for q in ("", "?", "le la les", "zzz qqq"):
         assert chercher(q) is None

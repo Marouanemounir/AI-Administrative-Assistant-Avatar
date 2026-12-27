@@ -77,5 +77,5 @@ export function useVoix(onDocument: (id: string) => void) {
   }, [couper, montrer])
 
   useEffect(() => () => { arret.current?.abort(); lecteur.current.couper() }, [])
-  return { lecteur: lecteur.current, etat, phase, sousTitre, setSousTitre, voix, erreur, setErreur, dire, couper, designer }
+  return { lecteur: lecteur.current, etat, phase, sousTitre, setSousTitre, voix, erreur, setErreur, dire, couper, designer, montrer }
 }

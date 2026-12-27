@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { DUREE_MAX, volume } from './parole'
 
-export const DUREE_MAX = 20 // secondes : une question, pas un discours
 const SILENCE = 0.01 // niveau sous lequel rien n'a été dit
 
 /** Ce que la personne peut faire quand le micro ne s'ouvre pas. */
@@ -73,7 +73,7 @@ export function useMicro(onSon: (son: Blob) => Promise<void>, onErreur: (message
       }
       minuteur = window.setInterval(() => {
         analyse.getFloatTimeDomainData(ondes)
-        const niveau = Math.sqrt(ondes.reduce((s, x) => s + x * x, 0) / ondes.length)
+        const niveau = volume(ondes)
         fort = Math.max(fort, niveau)
         bouton.current?.style.setProperty('--niveau', `${Math.min(100, niveau * 500)}%`)
         const s = (performance.now() - debut) / 1000

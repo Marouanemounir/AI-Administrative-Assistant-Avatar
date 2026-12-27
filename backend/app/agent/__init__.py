@@ -12,6 +12,7 @@ from langgraph.types import Command, interrupt
 from ..connaissances import peut_annoncer
 from ..contrats import Demande, Tour
 from ..dossiers import RESERVE, Dossier
+from ..perception import image
 from . import dialogue, intentions, outils
 
 ETAPES_MAX = 12
@@ -134,10 +135,18 @@ def export(e: Etat) -> Command[Literal["collecte"]]:
 INCONNU = "Je ne sais pas. Les fiches officielles que je consulte n'en parlent pas."
 
 
-def reponse(e: Etat) -> Command[Literal["collecte", "validation_humaine", "verification"]]:
+def reponse(e: Etat) -> Command[Literal["analyse", "collecte", "validation_humaine", "verification"]]:
     b, q = _outils(e, "reponse"), e["evenement"]["texte"]
     retour = "validation_humaine" if b.dossier.etape == "validation" else "collecte"
+    # L'avatar vient de demander quel est ce document : la réponse peut être dite, comme dans la liste à l'écran
+    montre = e["evenement"].get("document")
+    doute = next((x for x in b.dossier.documents if x.type == "inconnu" and x.lisible and montre in (None, x.id)), None)
+    if doute and (type_ := intentions.repondre_type(q, b.dossier.fiche.types)):
+        b.dossier.recues = [(doute.id, image.ouvrir(b.dossier.images[doute.id]), type_)]
+        return Command(goto="analyse", update={"evenement": {"type": "identification"}})
     but, motif = intentions.comprendre(q, b.dossier.demarche)
+    if but == "question" and b.dossier.motif is None and (motif := intentions.repondre_motif(q, b.dossier.demarche)):
+        but = "motif"
     if but == "motif":
         b.dossier.motif = motif
         b.dossier.change()

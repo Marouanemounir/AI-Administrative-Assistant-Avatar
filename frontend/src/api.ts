@@ -34,7 +34,7 @@ export const api = {
   },
   identifier: (id: string, doc: string, type: TypeChoisi) => json<Tour>(appeler(`/api/dossiers/${id}/documents/${doc}`, corps('PATCH', { type }))),
   corriger: (id: string, champ: string, valeur: string) => json<Tour>(appeler(`/api/dossiers/${id}/champs/${encodeURIComponent(champ)}`, corps('PATCH', { valeur }))),
-  demander: (id: string, texte: string) => json<Tour>(appeler(`/api/dossiers/${id}/questions`, corps('POST', { texte }))),
+  demander: (id: string, texte: string, document?: string) => json<Tour>(appeler(`/api/dossiers/${id}/questions`, corps('POST', { texte, document }))),
   ecouter: (id: string, son: Blob) => {
     const f = new FormData()
     f.append('son', son, 'question')

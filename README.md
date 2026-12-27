@@ -39,7 +39,9 @@ Les documents fictifs sont dans `donnees/specimens`. Cliquer sur « Passeport »
 
 Spécimens à déposer pour les autres dossiers : [carte d'identité](docs/jalon-3-cnie.md), [permis de conduire](docs/jalon-3-permis.md).
 
-On peut aussi demander « Où en est mon dossier ? » ou poser une question libre, comme « Je vis à Lyon, j'ai le droit de demander ? ». La réponse montre sa source. Le bouton « Parler » écrit la question dite au micro : la relire, puis Entrée.
+On peut aussi demander « Où en est mon dossier ? » ou poser une question libre, comme « Je vis à Lyon, j'ai le droit de demander ? ». La réponse montre sa source. 
+
+L'avatar se présente à voix haute à l'ouverture. Si le navigateur bloque le son avant un premier clic, cliquer n'importe où. Après le choix de la démarche, autoriser le micro : il suffit de parler, sans cliquer. « Au clavier » permet d'écrire ou de dicter puis relire.
 
 ## Clé Groq, pour les réponses et le micro
 
@@ -65,6 +67,7 @@ Les réponses libres sont rédigées par Groq, et le micro utilise Whisper chez 
 | Dialogue (Groq ou Mistral), masquage et contrôle des réponses | `backend/app/agent/dialogue.py`, voir [docs/jalon-2-dialogue.md](docs/jalon-2-dialogue.md) |
 | Dossiers en mémoire et suppression | `backend/app/dossiers.py` |
 | Routes, validation, export | `backend/app/routes.py`, `backend/app/export.py` |
+| Conversation sans clic | `frontend/src/useConversation.ts`, `parole.ts`, `oreille.ts` |
 | Micro et transcription | `frontend/src/useMicro.ts`, `backend/app/ecoute.py`, voir [docs/jalon-2-ecoute.md](docs/jalon-2-ecoute.md) |
 | Voix, plafond de dépense, lèvres | `backend/app/voix.py`, `budget.py`, `levres.py` |
 | Feuille : zoom et place | `frontend/src/avatar/cadre.ts` |

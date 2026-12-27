@@ -15,26 +15,46 @@ export function dessinerListe(d: Dossier | null): HTMLCanvasElement {
   const police = (t: number, p = 400) => { g.font = `${p} ${t}px "Public Sans Variable", sans-serif` }
   g.fillStyle = '#fdfefd'
   g.fillRect(0, 0, PAGE.l, PAGE.h)
-  g.fillStyle = '#143a40'
-  police(62, 700)
-  g.fillText('Pièces du dossier', PAGE.l * 0.05, 104)
+  g.fillStyle = '#0f343b'
+  police(64, 700)
+  g.letterSpacing = '-1.6px'
+  g.fillText('Pièces du dossier', PAGE.l * 0.05, 106)
+  g.letterSpacing = '0px'
   g.fillStyle = '#4b6367'
   police(34)
-  g.fillText(d?.motif ? DEMARCHES[d.demarche] + (d.demarche === 'permis' ? d.motifs[d.motif] : d.motifs[d.motif]?.toLowerCase()) : d?.titre ?? 'Choisissez votre démarche', PAGE.l * 0.05, 158)
+  g.fillText(d?.motif ? DEMARCHES[d.demarche] + (d.demarche === 'permis' ? d.motifs[d.motif] : d.motifs[d.motif]?.toLowerCase()) : d?.titre ?? '', PAGE.l * 0.05, 160)
   for (const p of d?.pieces ?? []) {
     const [x, y, X, Y] = [p.bbox[0] * PAGE.l, p.bbox[1] * PAGE.h, p.bbox[2] * PAGE.l, p.bbox[3] * PAGE.h]
-    g.strokeStyle = '#9fb3b3'
+    g.strokeStyle = '#d5e0df'
     g.lineWidth = 2
     g.beginPath(); g.moveTo(x, Y + 12); g.lineTo(X, Y + 12); g.stroke()
     const m = (y + Y) / 2
+    // Même pastille que dans le panneau : un signe en plus de la couleur
+    g.fillStyle = COULEURS[p.etat]
+    g.beginPath(); g.arc(x + 32, m, 23, 0, 2 * Math.PI)
+    g.globalAlpha = p.etat === 'manquante' ? 0.14 : 1
+    g.fill()
+    g.globalAlpha = 1
+    signe(g, p.etat, x + 32, m)
     g.textAlign = 'left'
-    g.fillStyle = '#143a40'
+    g.fillStyle = '#0f343b'
     police(42, 600)
-    g.fillText(p.libelle, x + 14, m + 15, 760)
+    g.fillText(p.libelle, x + 78, m + 15, 700)
     // Texte à gauche du bord : la main de l'avatar arrive par la droite
     g.fillStyle = COULEURS[p.etat]
     police(38, 700)
     g.fillText(ETATS[p.etat], x + 800, m + 14)
   }
   return c
+}
+
+function signe(g: CanvasRenderingContext2D, etat: keyof typeof ETATS, x: number, y: number) {
+  g.strokeStyle = etat === 'manquante' ? COULEURS.manquante : '#ffffff'
+  g.lineWidth = 5
+  g.lineCap = g.lineJoin = 'round'
+  g.beginPath()
+  if (etat === 'ok') { g.moveTo(x - 10, y + 1); g.lineTo(x - 3, y + 8); g.lineTo(x + 11, y - 8) }
+  else if (etat === 'manquante') { g.moveTo(x - 9, y); g.lineTo(x + 9, y) }
+  else { g.moveTo(x, y - 11); g.lineTo(x, y + 3); g.moveTo(x, y + 11); g.lineTo(x, y + 11.5) }
+  g.stroke()
 }

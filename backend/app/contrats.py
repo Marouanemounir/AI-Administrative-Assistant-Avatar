@@ -179,6 +179,7 @@ class Transcription(BaseModel):
 
 class Question(BaseModel):
     texte: str = Field(min_length=1, max_length=300)
+    document: str | None = Field(None, max_length=64)  # document affiché : « c'est le timbre » parle de celui-là
 
 
 class Correction(BaseModel):
