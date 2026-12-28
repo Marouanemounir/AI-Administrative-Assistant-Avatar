@@ -91,6 +91,7 @@ class Document(BaseModel):
     # Types proposés quand l'image et le texte ne sont pas d'accord, le plus probable selon le texte d'abord
     suggestions: list[TypeDocument] = []
     choisi: bool = False  # le type a été donné par une personne
+    par_modele: bool = False  # `confiance` est celle de notre modèle, pas du secours par les titres
     message: str | None = None
     largeur: int
     hauteur: int

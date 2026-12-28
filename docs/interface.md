@@ -19,6 +19,7 @@ Une seule police : Public Sans. Aucune bibliothèque ajoutée.
 - **Scène** (`avatar/`) : la caméra glisse de l'accueil au dossier, s'approche du champ montré et se cadre au-dessus de la barre.
 - **Barre** (`Barre.tsx`) : ce que dit l'avatar, ce qu'il a compris, et une seule action principale. Le trait jaune ou bleu-vert suit le vrai volume de la voix.
 - **Panneau** (`Accueil.tsx`, `Dossier.tsx`) : démarches, puis pièces, champs et validation.
+- **Origine du type** (`origineDuType` dans `document.ts`) : sous chaque pièce, le type donné par le modèle et sa confiance, la plus basse des avis image et texte. L'écran dit aussi quand le modèle hésite, ou quand une personne a choisi. Rien n'est affiché si le modèle n'a pas servi (`par_modele`).
 - Sous 900 px, la scène et la barre restent en haut et le dossier défile dessous.
 
 ## Mouvement

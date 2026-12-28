@@ -21,7 +21,7 @@ def analyser(im: image.Image, id_: str, choix: str | None = None) -> Document:
         type_, confiance, avis = modele.decider(im, " ".join(x.texte for x in lignes))
         if type_ is None:
             suggestions = list(dict.fromkeys(a if a in CHOIX else "autre" for a in avis))
-            return Document(**base, type="inconnu", libelle=LIBELLES["inconnu"], confiance=round(confiance, 3), suggestions=suggestions,
+            return Document(**base, type="inconnu", libelle=LIBELLES["inconnu"], confiance=round(confiance, 3), par_modele=True, suggestions=suggestions,
                             message="Dites quel est ce document pour que je puisse le lire.")
     elif choix is None:
         type_, confiance = classer.classer(lignes, im)
@@ -37,4 +37,4 @@ def analyser(im: image.Image, id_: str, choix: str | None = None) -> Document:
         if confiance < classer.SEUIL_TYPE:
             type_, libelle, champs = "autre", LIBELLES["autre"], []
     return Document(**base, type=type_, libelle=CHOIX["autre"] if choix == "autre" else libelle, confiance=round(confiance, 3),
-                    champs=champs, choisi=choix is not None)
+                    champs=champs, choisi=choix is not None, par_modele=choix is None and modele.pret())

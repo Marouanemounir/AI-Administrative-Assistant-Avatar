@@ -26,7 +26,7 @@ export type Verdict = 'COMPLET' | 'INCOMPLET' | 'À VÉRIFIER'
 export type TypeChoisi = 'cnie' | 'formulaire' | 'timbre' | 'photo_identite' | 'passeport' | 'declaration_perte' | 'acte_naissance' | 'certificat_residence' | 'certificat_medical' | 'permis' | 'autre'
 export type TypeDocument = TypeChoisi | 'inconnu'
 export interface Champ { id: string; nom: string; libelle: string; valeur: string | null; confiance: number; bbox: Bbox | null; valeur_lue: string | null; corrige: boolean }
-export interface Document { id: string; type: TypeDocument; suggestions: TypeDocument[]; choisi: boolean; libelle: string; confiance: number; lisible: boolean; message: string | null; largeur: number; hauteur: number; image_url: string; champs: Champ[] }
+export interface Document { id: string; type: TypeDocument; suggestions: TypeDocument[]; choisi: boolean; par_modele: boolean; libelle: string; confiance: number; lisible: boolean; message: string | null; largeur: number; hauteur: number; image_url: string; champs: Champ[] }
 export interface Piece { id: string; libelle: string; origine: 'officielle' | 'projet'; etat: 'ok' | 'manquante' | 'a_corriger' | 'a_verifier'; document_id: string | null; bbox: Bbox; problemes: string[]; demandes: Demande[] }
 export interface Controle { id: string; libelle: string; origine: 'officielle' | 'projet'; etat: 'ok' | 'echec' | 'incertain' | 'non_evalue'; champs: string[] }
 export interface Citation { titre: string; texte: string; source: string; url: string; consulte_le: string }

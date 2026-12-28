@@ -34,7 +34,7 @@ def avis(monkeypatch):
 def test_accord_accepte(avis):
     avis(("cnie", .9), ("cnie", .8))
     d = analyser(specimen("cnie"), "d")
-    assert d.type == "cnie" and d.confiance == .8 and not d.choisi and d.champs
+    assert d.type == "cnie" and d.confiance == .8 and d.par_modele and not d.choisi and d.champs
 
 
 @pytest.mark.parametrize("im,texte,suggestions", [(("timbre", .99), ("cnie", .99), ["cnie", "timbre"]), (("cnie", .45), ("cnie", .99), ["cnie"]),
@@ -42,7 +42,7 @@ def test_accord_accepte(avis):
 def test_doute_demande_a_la_personne(avis, im, texte, suggestions):
     avis(im, texte)
     d = analyser(specimen("cnie"), "d")
-    assert d.type == "inconnu" and d.suggestions == suggestions and d.champs == []
+    assert d.type == "inconnu" and d.par_modele and d.suggestions == suggestions and d.champs == []
 
 
 def test_type_hors_demarche_reconnu_mais_ignore(avis, monkeypatch):
@@ -51,6 +51,13 @@ def test_type_hors_demarche_reconnu_mais_ignore(avis, monkeypatch):
     dossier = Dossier(recues=[("d", specimen("cnie"), None)])
     d = Boite(dossier, "analyse").appeler("analyser_document")
     assert (d.type, d.libelle, d.champs) == ("autre", "Permis de conduire", [])
+
+
+def test_type_choisi_ou_photo_floue_pas_attribue_au_modele(avis):
+    avis(("cnie", .9), ("cnie", .9))
+    d = analyser(specimen("cnie"), "d", "timbre")
+    assert d.choisi and not d.par_modele
+    assert not analyser(specimen("cnie_floue"), "d").par_modele
 
 
 @pytest.mark.parametrize("casse", ["absent", "abime"])
@@ -62,7 +69,8 @@ def test_sans_modele_les_titres_servent_de_secours(monkeypatch, tmp_path, casse)
     modele.pret.cache_clear()
     modele._charger.cache_clear()
     try:
-        assert not modele.pret() and analyser(specimen("cnie"), "d").type == "cnie"
+        d = analyser(specimen("cnie"), "d")
+        assert not modele.pret() and d.type == "cnie" and not d.par_modele
     finally:
         modele.pret.cache_clear()
         modele._charger.cache_clear()

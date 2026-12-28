@@ -161,6 +161,7 @@ legend { font-weight: 700; margin-bottom: .6rem; padding: 0; }
 .piece.manquante .icone { color: var(--etat); background: rgb(156 31 52 / .12); }
 .piece strong { font-size: .92rem; font-weight: 700; }
 .piece small { grid-column: 2 / -1; font-size: .87rem; font-weight: 450; color: var(--gris); }
+.piece .origine { font-weight: 550; color: var(--profond); }
 .depot { position: relative; margin: 1rem 0 .4rem; padding: .85rem 1rem; display: flex; align-items: center; gap: .8rem; cursor: pointer; background: var(--surligneur); border-radius: var(--rayon); transition: background-color .18s ease, transform .3s var(--ressort); }
 .depot:not(.inactif):hover { background: var(--surligneur-clair); }
 .depot strong { display: block; font-size: 1.04rem; line-height: 1.3; }

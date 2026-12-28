@@ -1,10 +1,19 @@
-import type { Dossier } from './contrat'
+import type { Document, Dossier } from './contrat'
 
 export const LISTE = 'liste'
 export const PAGE = { l: 1240, h: 1000 }
 export const ETATS = { ok: 'Reçu', manquante: 'Manque', a_corriger: 'À corriger', a_verifier: 'À confirmer' } as const
 const DEMARCHES = { passeport: 'Passeport, ', cnie: 'Carte d’identité, ', permis: '' } as const
 const COULEURS = { ok: '#1f6b4a', manquante: '#a32135', a_corriger: '#a32135', a_verifier: '#7a5200' }
+
+/** D'où vient le type du document. Rien si l'image est floue ou si le modèle entraîné n'a pas servi : on ne lui attribue pas l'avis des titres. */
+export function origineDuType(d: Pick<Document, 'type' | 'libelle' | 'confiance' | 'choisi' | 'par_modele'>): string | null {
+  if (d.choisi) return 'Type choisi à la main'
+  if (!d.par_modele) return null
+  const sur = `${Math.floor(d.confiance * 100)}\u00a0%`
+  if (d.type === 'inconnu') return `Le modèle hésite : ${sur}`
+  return d.type === 'autre' ? `Hors dossier selon le modèle : ${sur}` : `Reconnu par le modèle : ${d.libelle}, ${sur}`
+}
 
 /** Feuille « pièces du dossier ». Le serveur donne la place de chaque ligne : l'avatar peut désigner une pièce absente. */
 export function dessinerListe(d: Dossier | null): HTMLCanvasElement {

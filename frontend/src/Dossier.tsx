@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from './api'
 import type { Champ, Document, Dossier, Motif, Piece, TypeChoisi } from './contrat'
-import { ETATS, LISTE } from './document'
+import { ETATS, LISTE, origineDuType } from './document'
 import { Icone } from './Icone'
 
 const VERDICTS = { COMPLET: ['Complet', 'ok'], INCOMPLET: ['Incomplet', 'non'], 'À VÉRIFIER': ['À vérifier', 'doute'] } as const
@@ -58,6 +58,7 @@ export function PanneauDossier(p: Props) {
                 <Icone nom={x.etat} />
                 <span>{x.libelle}</span>
                 <strong>{ETATS[x.etat]}</strong>
+                <Origine doc={d.documents.find((y) => y.id === x.document_id)} />
                 {x.etat !== 'manquante' && x.problemes.map((t) => <small key={t}>{t}</small>)}
               </button>
             </li>
@@ -66,7 +67,7 @@ export function PanneauDossier(p: Props) {
             <li key={x.id}>
               <button className={`piece ${x.type === 'inconnu' ? 'a_verifier' : 'a_corriger'}`} aria-pressed={x.id === p.affiche} onClick={() => p.onAfficher(x.id)}>
                 <Icone nom={x.type === 'inconnu' ? 'a_verifier' : 'a_corriger'} />
-                <span>{x.libelle}</span><strong>{x.type === 'inconnu' ? 'À identifier' : 'Ignoré'}</strong><small>{x.message}</small>
+                <span>{x.libelle}</span><strong>{x.type === 'inconnu' ? 'À identifier' : 'Ignoré'}</strong><Origine doc={x} /><small>{x.message}</small>
               </button>
             </li>
           ))}
@@ -112,6 +113,11 @@ export function PanneauDossier(p: Props) {
       </footer>
     </div>
   )
+}
+
+function Origine({ doc }: { doc?: Document }) {
+  const texte = doc && origineDuType(doc)
+  return texte ? <small className="origine">{texte}</small> : null
 }
 
 /** Sans choix fait d'avance : la personne regarde le document, puis répond. */
