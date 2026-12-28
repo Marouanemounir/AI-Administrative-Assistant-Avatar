@@ -1,0 +1,226 @@
+\section{Perception et Deep Learning}\label{sec-perception}
+\subsection{Données synthétiques}\label{sec-donnees}
+De vrais documents d'identité ne peuvent pas être utilisés dans un projet scolaire, et nous n'avons pas trouvé de jeu public adapté. Nous avons donc écrit deux générateurs. Ils tirent au hasard une mise en page, une police, un nom fictif et des valeurs, puis simulent une photo : perspective, ombre, flou, bruit, compression et fond de table (\cref{fig-jeu}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.86\linewidth]{classification-v3-jeu}
+\caption{Exemples du jeu de classification, onze types.}\label{fig-jeu}
+\end{figure}
+
+\begin{table}[H]
+\caption{Jeux de données. Aucune mise en page, police ou nom n'est commun à deux colonnes.}\label{tab-jeux}
+\small
+\begin{tabularx}{\linewidth}{@{}Lrrrr@{}}
+\toprule
+\textbf{Jeu} & \textbf{Entraînement} & \textbf{Validation} & \textbf{Test} & \textbf{Jeu neuf final}\\
+\midrule
+Classification, version 3 (images, 11 types) & 1\,830 & 330 & 440 & 528\\
+Mises en page par type & 24\textsuperscript{a} & 6\textsuperscript{a} & 2 & 12\\
+Extraction (documents, 5 types, 12 champs) & 1\,200 & 200 & 200 & 160\\
+\bottomrule
+\multicolumn{5}{@{}l}{\footnotesize \textsuperscript{a} Photo d'identité : 6 à l'entraînement et 2 à la validation.}
+\end{tabularx}
+\end{table}
+
+\subsection{Classification des documents}
+\subsubsection{Modèles comparés}
+Nous comparons un réseau convolutif, EfficientNet-B0 \cite{tan2019}, un Transformer, ViT-B/16 \cite{dosovitskiy2021}, et une référence sans réseau profond : TF-IDF sur des suites de deux à quatre lettres du texte lu, suivi d'une régression logistique. Les deux réseaux partent de poids ImageNet, et tous leurs paramètres sont réentraînés.
+
+\subsubsection{Entraînement}
+Images de 384 pixels, 12 époques, lots de 24, optimiseur AdamW (décroissance 0,02), pas maximal de $3\cdot10^{-4}$ pour EfficientNet et $5\cdot10^{-5}$ pour ViT avec un cycle unique, lissage des étiquettes de 0,05. L'augmentation ajoute perspective, rotation, couleurs, niveaux de gris et flou. L'époque et le réseau sont choisis sur la validation.
+
+\subsubsection{Trois versions, une seule cause changée}
+La version 1 obtenait 0,903 de macro-F1 au test, mais se trompait sur les documents de démonstration : tous les timbres et tous les passeports y étaient mal vus. Le réseau avait appris la forme de la page plutôt que le contenu, car chaque type n'avait que six mises en page. Dans les versions 2 et 3, seules les \textbf{données} ont changé : jusqu'à 24 mises en page par type, partagées entre les types, et des lettres ordinaires dans la classe \enquote{autre}. Réseaux, réglages, graine et règle de décision sont restés identiques, afin que l'écart vienne des données.
+
+\begin{table}[H]
+\caption{Test de 440 images, version 3 (Google Colab). ECE : après réglage de la température.}\label{tab-classif}
+\small
+\begin{tabularx}{\linewidth}{@{}Lccccr@{}}
+\toprule
+\textbf{Modèle} & \textbf{Macro-F1} & \textbf{Intervalle à 95\,\%} & \textbf{Exactitude} & \textbf{ECE} & \textbf{Temps CPU}\\
+\midrule
+TF-IDF sur l'OCR & \textbf{0,952} & 0,909 à 0,983 & 0,955 & 0,063 & OCR, env. 1 s\\
+EfficientNet-B0 (retenu) & 0,872 & 0,826 à 0,910 & 0,880 & 0,117 & 49 ms\\
+ViT-B/16 & 0,806 & 0,738 à 0,854 & 0,809 & 0,097 & 1\,249 ms\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le \cref{tab-classif} contient un résultat que nous assumons : \textbf{la référence par le texte bat les deux réseaux}. Les documents administratifs se ressemblent par la forme et se distinguent par les mots. Ce test est aussi devenu plus difficile pour l'image : EfficientNet y passe de 0,918 en version 2 à 0,872 en version 3, car des formes de page partagées entre les types suppriment un indice facile.
+
+\subsubsection{Analyse des erreurs}
+EfficientNet se trompe sur 53 images de test (\cref{fig-confusion}). Presque toutes concernent des lettres de même forme : 24 déclarations de perte sont lues \enquote{certificat de résidence} et 15 actes de naissance sont pris pour une autre lettre. Dix billets de train, un sujet jamais vu, sont pris pour un timbre. La qualité de la photo joue peu : le score va de 0,856 à 0,887 selon le niveau de dégradation. La difficulté vient donc de la \emph{mise en page nouvelle}, pas du flou. En fin d'apprentissage, l'écart entre la perte d'entraînement (0,34) et celle de validation (0,88) confirme un surapprentissage des mises en page. Les courbes de la \cref{fig-courbes} vont dans le même sens : la perte de validation d'EfficientNet est minimale à la sixième époque (0,81), puis reste au-dessus, tandis que la perte d'entraînement continue de baisser. L'époque retenue est la neuvième, qui a le meilleur macro-F1 de validation (0,728).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.86\linewidth]{classification-v3-entrainement}
+\caption{Apprentissage des deux réseaux, version 3 : perte et macro-F1 sur la validation.}\label{fig-courbes}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=5.1mm,y=5.1mm]
+\draw[trait!55,line width=.3pt] (0,0) grid (11,-11);
+\node[anchor=east,font=\scriptsize] at (-.1,-0.5) {Acte de naissance}; \node[anchor=west,rotate=60,font=\scriptsize] at (0.45,.1) {Acte de naissance};
+\fill[profond!70] (0.04,-0.04) rectangle (0.96,-0.96); \node[font=\scriptsize,text=white] at (0.5,-0.5) {25};
+\fill[orange!36] (3.04,-0.04) rectangle (3.96,-0.96); \node[font=\scriptsize,text=encre] at (3.5,-0.5) {5};
+\fill[orange!48] (5.04,-0.04) rectangle (5.96,-0.96); \node[font=\scriptsize,text=encre] at (5.5,-0.5) {10};
+\node[anchor=east,font=\scriptsize] at (-.1,-1.5) {Autre}; \node[anchor=west,rotate=60,font=\scriptsize] at (1.45,.1) {Autre};
+\fill[profond!80] (1.04,-1.04) rectangle (1.96,-1.96); \node[font=\scriptsize,text=white] at (1.5,-1.5) {30};
+\fill[orange!48] (10.04,-1.04) rectangle (10.96,-1.96); \node[font=\scriptsize,text=encre] at (10.5,-1.5) {10};
+\node[anchor=east,font=\scriptsize] at (-.1,-2.5) {Certificat médical}; \node[anchor=west,rotate=60,font=\scriptsize] at (2.45,.1) {Certificat médical};
+\fill[profond!100] (2.04,-2.04) rectangle (2.96,-2.96); \node[font=\scriptsize,text=white] at (2.5,-2.5) {40};
+\node[anchor=east,font=\scriptsize] at (-.1,-3.5) {Certif. de résidence}; \node[anchor=west,rotate=60,font=\scriptsize] at (3.45,.1) {Certif. de résidence};
+\fill[profond!100] (3.04,-3.04) rectangle (3.96,-3.96); \node[font=\scriptsize,text=white] at (3.5,-3.5) {40};
+\node[anchor=east,font=\scriptsize] at (-.1,-4.5) {CNIE}; \node[anchor=west,rotate=60,font=\scriptsize] at (4.45,.1) {CNIE};
+\fill[profond!100] (4.04,-4.04) rectangle (4.96,-4.96); \node[font=\scriptsize,text=white] at (4.5,-4.5) {40};
+\node[anchor=east,font=\scriptsize] at (-.1,-5.5) {Déclaration de perte}; \node[anchor=west,rotate=60,font=\scriptsize] at (5.45,.1) {Déclaration de perte};
+\fill[orange!32] (0.04,-5.04) rectangle (0.96,-5.96); \node[font=\scriptsize,text=encre] at (0.5,-5.5) {3};
+\fill[orange!27] (2.04,-5.04) rectangle (2.96,-5.96); \node[font=\scriptsize,text=encre] at (2.5,-5.5) {1};
+\fill[orange!80] (3.04,-5.04) rectangle (3.96,-5.96); \node[font=\scriptsize,text=white] at (3.5,-5.5) {24};
+\fill[profond!44] (5.04,-5.04) rectangle (5.96,-5.96); \node[font=\scriptsize,text=encre] at (5.5,-5.5) {12};
+\node[anchor=east,font=\scriptsize] at (-.1,-6.5) {Formulaire}; \node[anchor=west,rotate=60,font=\scriptsize] at (6.45,.1) {Formulaire};
+\fill[profond!100] (6.04,-6.04) rectangle (6.96,-6.96); \node[font=\scriptsize,text=white] at (6.5,-6.5) {40};
+\node[anchor=east,font=\scriptsize] at (-.1,-7.5) {Passeport}; \node[anchor=west,rotate=60,font=\scriptsize] at (7.45,.1) {Passeport};
+\fill[profond!100] (7.04,-7.04) rectangle (7.96,-7.96); \node[font=\scriptsize,text=white] at (7.5,-7.5) {40};
+\node[anchor=east,font=\scriptsize] at (-.1,-8.5) {Permis}; \node[anchor=west,rotate=60,font=\scriptsize] at (8.45,.1) {Permis};
+\fill[profond!100] (8.04,-8.04) rectangle (8.96,-8.96); \node[font=\scriptsize,text=white] at (8.5,-8.5) {40};
+\node[anchor=east,font=\scriptsize] at (-.1,-9.5) {Photo d'identité}; \node[anchor=west,rotate=60,font=\scriptsize] at (9.45,.1) {Photo d'identité};
+\fill[profond!100] (9.04,-9.04) rectangle (9.96,-9.96); \node[font=\scriptsize,text=white] at (9.5,-9.5) {40};
+\node[anchor=east,font=\scriptsize] at (-.1,-10.5) {Timbre}; \node[anchor=west,rotate=60,font=\scriptsize] at (10.45,.1) {Timbre};
+\fill[profond!100] (10.04,-10.04) rectangle (10.96,-10.96); \node[font=\scriptsize,text=white] at (10.5,-10.5) {40};
+\end{tikzpicture}
+\caption[Matrice de confusion d'EfficientNet-B0.]{Matrice de confusion d'EfficientNet-B0, image seule, 440 images de test. En ligne, le vrai type ; en colonne, le type prédit. Les erreurs sont en orange.}\label{fig-confusion}
+\end{figure}
+
+La \cref{fig-erreurs} montre les erreurs les plus sûres. À l'œil, une déclaration de perte et un certificat de résidence partagent la même feuille, le même cachet et la même signature : seul le titre les sépare. Le billet de train, lui, a la forme d'un reçu de timbre.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.8\linewidth]{classification-v3-erreurs}
+\caption[Erreurs les plus sûres d'EfficientNet-B0.]{Erreurs les plus sûres d'EfficientNet-B0 : vrai type, type lu et confiance.}\label{fig-erreurs}
+\end{figure}
+
+La calibration \cite{guo2017} donne une autre leçon. La température, réglée sur la validation, augmente l'ECE du test d'EfficientNet de 0,057 à 0,117. Une calibration apprise sur des mises en page connues ne tient pas sur de nouvelles. L'application n'utilise donc pas la température.
+
+\subsection{Combiner l'image et le texte, ou s'abstenir}\label{sec-accord}
+Un type faux est dangereux : les mauvais champs seraient lus et contrôlés. Nous avons donc adopté une règle avec \emph{option de rejet} \cite{chow1970}, figée avant la mesure :
+\begin{center}
+\begin{minipage}{.88\linewidth}
+Un type est accepté si l'image et le texte donnent le \textbf{même type}, avec une confiance d'au moins 0,5 chacun. Sinon, l'avatar demande à la personne de quel document il s'agit.
+\end{minipage}
+\end{center}
+
+Sur le jeu neuf final, mesuré une fois, la version 3 accepte 308 images sur 528, soit 58,3\,\%, contre 51,3\,\% pour la version 2. L'écart est de 7,0 points, avec un intervalle à 95\,\% de 0,6 à 13,3. \textbf{Aucun type faux n'est accepté}, alors que l'image seule se trompe 182 fois. Le gain n'est pas uniforme (\cref{fig-v2v3}) : le passeport et la déclaration de perte ont reculé.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.82\linewidth,height=6.9cm,xmin=0,xmax=50,ymin=.4,ymax=11.6,
+  ytick={1,...,11},yticklabels={Déclaration de perte,Permis,Certificat médical,Passeport,Autre document,CNIE,Certificat de résidence,Acte de naissance,Formulaire,Timbre ou reçu,Photo d'identité},
+  xlabel={Documents acceptés sans question, sur 48},tick label style={font=\footnotesize},yticklabel style={text height=1.4ex,text depth=.3ex},label style={font=\footnotesize},
+  axis line style={draw=none},tick style={draw=none},xmajorgrids,grid style={trait!45},
+  legend style={at={(.5,1.02)},anchor=south,legend columns=2,draw=none,font=\footnotesize,/tikz/every even column/.append style={column sep=8pt}},clip=false]
+\addplot[only marks,mark=o,mark size=2.6pt,line width=1pt,color=orange] coordinates {(34,1)(16,2)(15,3)(39,4)(1,5)(23,6)(14,7)(16,8)(26,9)(39,10)(48,11)};
+\addlegendentry{Version 2}
+\addplot[only marks,mark=*,mark size=2.8pt,color=profond] coordinates {(10,1)(17,2)(18,3)(26,4)(14,5)(27,6)(32,7)(35,8)(38,9)(43,10)(48,11)};
+\addlegendentry{Version 3}
+\draw[-{Stealth[length=4pt]},gris,line width=.8pt,shorten >=3pt,shorten <=3pt] (axis cs:34,1) -- (axis cs:10,1);
+\draw[-{Stealth[length=4pt]},gris,line width=.8pt,shorten >=3pt,shorten <=3pt] (axis cs:15,3) -- (axis cs:18,3);
+\draw[-{Stealth[length=4pt]},gris,line width=.8pt,shorten >=3pt,shorten <=3pt] (axis cs:39,4) -- (axis cs:26,4);
+\draw[-{Stealth[length=4pt]},gris,line width=.8pt,shorten >=3pt,shorten <=3pt] (axis cs:1,5) -- (axis cs:14,5);
+\draw[-{Stealth[length=4pt]},gris,line width=.8pt,shorten >=3pt,shorten <=3pt] (axis cs:23,6) -- (axis cs:27,6);
+\draw[-{Stealth[length=4pt]},gris,line width=.8pt,shorten >=3pt,shorten <=3pt] (axis cs:14,7) -- (axis cs:32,7);
+\draw[-{Stealth[length=4pt]},gris,line width=.8pt,shorten >=3pt,shorten <=3pt] (axis cs:16,8) -- (axis cs:35,8);
+\draw[-{Stealth[length=4pt]},gris,line width=.8pt,shorten >=3pt,shorten <=3pt] (axis cs:26,9) -- (axis cs:38,9);
+\draw[-{Stealth[length=4pt]},gris,line width=.8pt,shorten >=3pt,shorten <=3pt] (axis cs:39,10) -- (axis cs:43,10);
+\end{axis}
+\end{tikzpicture}
+\caption{Effet des nouvelles données, par type, sur le même jeu neuf.}\label{fig-v2v3}
+\end{figure}
+
+\subsubsection{Lecture après coup}
+La \cref{fig-risque} trace, pour chaque seuil possible, les questions posées et les types faux acceptés. Elle montre une limite de notre règle : sur ce jeu, \textbf{le texte seul, avec un seuil de 0,5, n'aurait accepté aucune erreur et n'aurait posé que 17 questions, contre 220}. Nous ne changeons pas la règle pour autant, car ce jeu a déjà servi, et un premier jeu neuf avait montré l'inverse : au seuil de 0,5, le texte y prenait trois images d'une attestation de travail pour un certificat de résidence, et l'image les arrêtait. La bonne suite est une règle plus proche du texte, réglée sur la validation puis mesurée sur un nouveau jeu.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.82\linewidth,height=6cm,xmin=0,xmax=540,ymin=0,ymax=200,
+  xlabel={Questions posées à la personne, sur 528},ylabel={Types faux acceptés},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},axis lines=left,axis line style={gris},grid=major,grid style={trait!35}]
+\addplot[color=orange,line width=1.4pt] coordinates {(0,182)(3,181)(10,175)(16,172)(30,162)(52,147)(82,132)(105,118)(119,113)(143,103)(168,90)(199,73)(239,53)(267,43)(306,32)(426,11)(481,3)(502,3)(521,0)(528,0)} node[pos=.42,above right,font=\footnotesize,text=encre] {Image seule};
+\addplot[color=profond,line width=1.4pt] coordinates {(0,9)(1,8)(4,6)(6,5)(10,2)(17,0)(47,0)(148,0)(254,0)(362,0)(528,0)} node[pos=.12,above=2pt,font=\footnotesize,text=encre,anchor=south west] {Texte seul};
+\addplot[only marks,mark=square*,mark size=3.2pt,color=encre] coordinates {(220,0)};
+\node[font=\footnotesize,anchor=south,text=encre] at (axis cs:228,5) {Notre règle};
+\addplot[only marks,mark=*,mark size=2.6pt,color=orange] coordinates {(82,132)};
+\node[font=\scriptsize,anchor=west,text=gris] at (axis cs:88,136) {seuil 0,5};
+\end{axis}
+\end{tikzpicture}
+\caption[Compromis entre erreurs et questions.]{Compromis entre erreurs et questions sur le jeu neuf final. Analyse faite après la mesure : elle n'a servi à aucun réglage.}\label{fig-risque}
+\end{figure}
+
+\subsection{Extraction des champs avec LayoutLMv3}
+\subsubsection{Formulation}
+L'extraction est un étiquetage de mots : l'OCR donne les mots et leur position, et LayoutLMv3 \cite{huang2022} attribue à chacun un champ ou l'étiquette \enquote{aucun}. La valeur finale garde sa boîte, en proportion de la page, pour que l'avatar puisse la désigner. L'entraînement dure 10 époques, par lots de 8, avec un pas de $3\cdot10^{-5}$.
+
+Le jeu contient des pièges : champs à ne pas lire (nom du père, date de délivrance), cases vides, phrases sans libellé (\enquote{Je soussigné(e)\dots}). La moitié du test emploie des \textbf{libellés jamais vus}, comme \enquote{Patronyme} pour le nom. Les mots viennent du même OCR que l'application, avec ses fautes. Le \emph{plafond OCR} donne donc le score d'un modèle parfait sur ces lectures.
+
+\begin{table}[H]
+\caption{Extraction : F1 des valeurs finales sur 200 documents de test, fautes d'OCR comprises.}\label{tab-extraction}
+\small
+\begin{tabularx}{\linewidth}{@{}Lcccc@{}}
+\toprule
+\textbf{Méthode} & \textbf{F1} & \textbf{Intervalle à 95\,\%} & \makecell{\textbf{Libellés}\\\textbf{connus}} & \makecell{\textbf{Libellés}\\\textbf{jamais vus}}\\
+\midrule
+Règles sur les libellés (référence) & 0,471 & 0,335 à 0,579 & 0,754 & 0,000\\
+\textbf{LayoutLMv3 sans image (retenu)} & \textbf{0,951} & 0,933 à 0,969 & 0,957 & 0,945\\
+LayoutLMv3 avec image & 0,941 & 0,921 à 0,963 & 0,969 & 0,911\\
+Version retenue, réduite en int8 & 0,946 & 0,925 à 0,967 & & \\
+\emph{Plafond OCR} & 0,982 & 0,971 à 0,993 & 0,978 & 0,987\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le modèle double le score de la référence et se maintient sur des libellés nouveaux, où les règles échouent totalement. L'image n'apporte rien de démontré : sur la validation, l'écart est de 0,7 point, sous la limite d'un point fixée d'avance. Nous avons gardé la version la plus légère, réduite de 502 à 127 Mo, qui répond en 117 ms.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.8\linewidth,height=7cm,xmin=0,xmax=1.02,ymin=.4,ymax=12.6,
+  ytick={1,...,12},yticklabels={Prénom,Nom,Date de paiement,Date de déclaration,Numéro de CNIE,Numéro de passeport,Date de signature,Date d'expiration,Date de naissance,Montant,Motif,Référence},xtick={0,.2,.4,.6,.8,1},/pgf/number format/use comma,
+  xlabel={F1},tick label style={font=\footnotesize},yticklabel style={text height=1.4ex,text depth=.3ex},label style={font=\footnotesize},
+  axis line style={draw=none},tick style={draw=none},xmajorgrids,grid style={trait!45},
+  legend style={at={(.5,1.02)},anchor=south,legend columns=3,draw=none,font=\footnotesize,/tikz/every even column/.append style={column sep=8pt}}]
+\addplot[only marks,mark=o,mark size=2.6pt,line width=1pt,color=orange] coordinates {(0.593,1)(0.502,2)(0.456,3)(0.195,4)(0.345,5)(0.387,6)(0.510,7)(0.577,8)(0.535,9)(0.279,10)(0.304,11)(0.348,12)};
+\addlegendentry{Règles}
+\addplot[only marks,mark=*,mark size=2.8pt,color=profond] coordinates {(0.884,1)(0.914,2)(0.917,3)(0.933,4)(0.965,5)(0.973,6)(0.986,7)(1.000,8)(1.000,9)(1.000,10)(1.000,11)(1.000,12)};
+\addlegendentry{LayoutLMv3 sans image}
+\addplot[only marks,mark=|,mark size=4pt,line width=1.1pt,color=gris] coordinates {(0.953,1)(1.000,2)(0.946,3)(0.946,4)(0.972,5)(0.980,6)(1.000,7)(1.000,8)(1.000,9)(1.000,10)(1.000,11)(1.000,12)};
+\addlegendentry{Plafond OCR}
+\end{axis}
+\end{tikzpicture}
+\caption{F1 par champ sur les 200 documents de test.}\label{fig-champs}
+\end{figure}
+
+\subsubsection{Analyse des erreurs}
+Les champs faibles sont le prénom (0,884) et le nom (0,914) : rien dans leur forme ne les distingue, contrairement à une date ou un montant (\cref{fig-champs}). Surtout, \textbf{la confiance seule ne suffit pas} : le modèle réduit donne 19 valeurs fausses avec une confiance d'au moins 0,9.
+
+\subsubsection{Combinaison avec les libellés}
+L'application compare donc deux lectures. Si elles donnent la même valeur, la confiance la plus haute est gardée. Si elles se contredisent, la valeur du modèle est proposée, mais \emph{à confirmer}. Un format impossible, comme \enquote{10/o9/2027}, est toujours à confirmer.
+
+\begin{table}[H]
+\caption{Extraction dans l'application, 160 documents neufs, 658 champs.}\label{tab-combine}
+\small
+\begin{tabularx}{\linewidth}{@{}Lccc@{}}
+\toprule
+\textbf{Méthode} & \textbf{F1} & \textbf{Acceptés sans question} & \textbf{Dont faux}\\
+\midrule
+Libellés seuls & 0,490 & 224 & 2,2\,\%\\
+LayoutLMv3 seul & 0,953 & 587 & 2,4\,\%\\
+\textbf{Règle combinée} & \textbf{0,960} & \textbf{581} & \textbf{1,5\,\%} (9 valeurs)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Huit des neuf valeurs fausses restantes viennent de libellés jamais vus, surtout un prénom pris pour un nom : la personne doit toujours relire les noms. Par honnêteté, précisons qu'une première règle, plus sévère, avait été mesurée sur un autre jeu neuf (F1 de 0,909). Elle posait trop de questions. Elle a été modifiée sur la validation, puis mesurée sur le second jeu présenté ici.

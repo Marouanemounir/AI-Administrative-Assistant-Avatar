@@ -1,0 +1,92 @@
+\section{Architecture}\label{sec-archi}
+\subsection{Architecture fonctionnelle en cinq couches}
+Le système suit les cinq couches demandées par le sujet (\cref{fig-couches}). Chaque couche a un rôle limité et un contrat de données validé. Une couche peut donc être remplacée sans toucher aux autres : c'est ce qui nous a permis de passer des composants simples de J1 aux modèles de J2.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=3.2mm]
+  \tikzset{couche/.style={boite,text width=3.6cm,minimum height=11.5mm,align=flush left,font=\footnotesize\bfseries,fill=profond,text=white},
+           detail/.style={boite,text width=10.2cm,minimum height=11.5mm,align=flush left}}
+  \node[action,text width=14.35cm,minimum height=7mm] (u) {\textbf{La personne} : images de documents, voix, texte, validation finale};
+  \node[couche,below=4.5mm of u.south west,anchor=north west] (c1) {1. Perception et Deep Learning};
+  \node[detail,right=2mm of c1] (d1) {Contrôle de netteté, OCR PP-OCRv6, type par EfficientNet-B0 et texte, champs par LayoutLMv3, voix par Whisper};
+  \node[couche,below=of c1] (c2) {2. Intelligence générative};
+  \node[detail,right=2mm of c2] (d2) {Recherche E5 dans 44 passages officiels, réponse d'un LLM limitée à ces passages, avec citation};
+  \node[couche,below=of c2] (c3) {3. Intelligence agentique};
+  \node[detail,right=2mm of c3] (d3) {Graphe LangGraph de 9 états, 10 outils autorisés par état, moteur de règles, arrêt pour la validation humaine};
+  \node[couche,below=of c3] (c4) {4. Génération du comportement};
+  \node[detail,right=2mm of c4] (d4) {Une phrase, une expression, un geste, une cible ; voix de synthèse et formes de bouche datées};
+  \node[couche,below=of c4] (c5) {5. Avatar 3D interactif};
+  \node[detail,right=2mm of c5] (d5) {Personnage VRM dans le navigateur : corps, visage, lèvres, bras dirigé vers le champ, caméra};
+  \foreach \a/\b in {c1/c2,c2/c3,c3/c4,c4/c5} \draw[fleche] ([xshift=-12mm]\a.south) -- ([xshift=-12mm]\b.north);
+  \draw[fleche] ([xshift=-12mm]c1.north |- u.south) -- ([xshift=-12mm]c1.north);
+  \draw[fleche] (d5.east) -- ++(3.5mm,0) |- (u.east);
+\end{tikzpicture}
+\caption{Les cinq couches et leur contenu dans notre système.}\label{fig-couches}
+\end{figure}
+
+Deux écarts avec le sujet sont assumés. La vision passe par des images déposées, sans caméra en direct. Et le LLM ne choisit pas lui-même les outils : il comprend l'intention, puis le graphe choisit l'outil permis à cette étape. Le parcours d'un dossier administratif doit rester prévisible et vérifiable.
+
+\subsection{Architecture technique}
+L'application est composée d'un site et d'un serveur (\cref{fig-technique}). Nous avons préféré une seule application bien découpée à des microservices : pour une équipe de quatre personnes, des modules avec des contrats clairs suffisent.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+  \tikzset{m/.style={boite,text width=2.75cm,minimum height=9.5mm}}
+  % Site
+  \node[m] (scene) at (0,0) {Scène 3D\\three.js, three-vrm};
+  \node[m] (panneau) at (0,-1.35) {Dossier et saisie\\React, TypeScript};
+  \node[m] (micro) at (0,-2.7) {Micro et détection\\de la parole};
+  % Serveur
+  \node[m] (routes) at (4.75,0) {15 routes REST\\FastAPI, Pydantic};
+  \node[m] (agent) at (4.75,-1.35) {Agent\\LangGraph};
+  \node[m] (regles) at (4.75,-2.7) {Moteur de règles\\fiches YAML};
+  \node[m] (perc) at (8.05,0) {Perception\\ONNX Runtime};
+  \node[m] (rag) at (8.05,-1.35) {Recherche E5\\ONNX Runtime};
+  \node[m] (comp) at (8.05,-2.7) {Voix et lèvres\\Piper, Rhubarb};
+  % Services
+  \node[m,fill=jaune!45,draw=jaune!70!black] (groq) at (12.35,0) {Groq\\LLM et Whisper};
+  \node[m,fill=jaune!45,draw=jaune!70!black] (mistral) at (12.35,-2.7) {Mistral\\voix de synthèse};
+  \begin{scope}[on background layer]
+    \node[groupe,fit=(scene)(micro),label={[font=\footnotesize\bfseries,text=profond]above:Site (port 5173)}] (S) {};
+    \node[groupe,fit=(routes)(regles)(perc)(comp),label={[font=\footnotesize\bfseries,text=profond]above:Serveur local (port 8010)}] (B) {};
+    \node[groupe,fill=jaune!12,draw=jaune!70!black,fit=(groq)(mistral),label={[font=\footnotesize\bfseries,text=profond]above:Services externes}] (X) {};
+  \end{scope}
+  \draw[fleche,{Stealth[length=5pt]}-{Stealth[length=5pt]}] (S) -- (B);
+  \draw[fleche] (routes) -- (agent); \draw[fleche] (agent) -- (regles);
+  \draw[fleche] (agent) -- (perc.south west); \draw[fleche] (agent) -- (rag);
+  \draw[fleche] (B.east |- groq) -- (groq.west); \draw[fleche] (comp) -- (mistral);
+\end{tikzpicture}
+\caption[Architecture technique.]{Architecture technique. Les services externes ne reçoivent jamais une image ni un champ lu : seulement une question masquée, le son de la question ou une phrase à prononcer.}\label{fig-technique}
+\end{figure}
+
+Les dossiers restent en mémoire vive et sont effacés après une heure sans action. Aucun document n'est écrit sur le disque. Cette décision remplace la base SQLite prévue au départ : elle simplifie le code et protège mieux les données, au prix d'une perte des dossiers si le serveur redémarre.
+
+\subsection{Choix technologiques}
+Chaque technologie a été choisie selon trois critères du sujet : la qualité obtenue, les ressources disponibles et le temps. Le \cref{tab-choix} donne la raison principale et l'alternative écartée.
+
+\begin{table}[htbp]
+\caption{Technologies retenues et justification.}\label{tab-choix}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}P{2.05cm}P{3.35cm}LP{3.2cm}@{}}
+\toprule
+\textbf{Besoin} & \textbf{Choix} & \textbf{Pourquoi} & \textbf{Écarté ou secours}\\
+\midrule
+Type du document & EfficientNet-B0 et texte de l'OCR & Qualité : meilleur que ViT sur la validation. Ressources : 49 ms et 17 Mo, contre 1\,249 ms et 345 Mo & ViT-B/16 ; secours par les titres\\
+OCR & PP-OCRv6 par RapidOCR \cite{rapidocr} & Texte et positions. Temps : pas de PaddlePaddle à installer & Tesseract\\
+Champs & LayoutLMv3, version int8 & Qualité : lit des libellés jamais vus. Garde la position, nécessaire au pointage & Donut \cite{kim2022}, sans position directe\\
+Agent & LangGraph \cite{langgraph} & États explicites et arrêt natif pour la validation humaine & Boucle libre d'appels d'outils\\
+Recherche & E5 multilingue en mémoire & Qualité mesurée ; 118 Mo, hors ligne, environ 20 ms par question & BM25, hybride ; base vectorielle inutile pour 44 passages\\
+Rédaction & \code{gpt-oss-120b} chez Groq & Gratuit, format de réponse garanti, 0,8 s & Mistral Small ; secours local\\
+Écoute & Whisper large-v3 chez Groq & Gratuit, vocabulaire métier & Clavier\\
+Voix & Voxtral TTS de Mistral & Voix clonée d'un membre de l'équipe, avec son accord & Piper, en local\\
+Lèvres & Rhubarb, mode phonétique \cite{rhubarb} & Adapté aux langues autres que l'anglais & Volume du son\\
+Avatar & three-vrm \cite{threevrm}, React Three Fiber & Tourne dans le navigateur, 60 images par seconde sur une carte Intel Iris Xe & Unity\\
+Serveur & FastAPI, Pydantic & Python, comme les modèles ; contrats validés et documentation automatique & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Un parcours, du dépôt au geste}
+Lorsqu'une personne dépose une carte expirée, les couches s'enchaînent ainsi : l'image est lue par l'OCR ; les deux classifieurs s'accordent sur \enquote{carte d'identité} ; LayoutLMv3 lit la date d'expiration et sa position ; la règle R1 constate que la date est dépassée ; le graphe appelle l'outil \code{montrer\_champ} ; la couche de comportement prépare une phrase fixe, une expression préoccupée et une cible ; l'avatar parle et pose son doigt sur la date. La lecture d'un document prend environ une seconde sur l'ordinateur de référence, une fois les modèles chargés.

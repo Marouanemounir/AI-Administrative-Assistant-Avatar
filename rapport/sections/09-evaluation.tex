@@ -1,0 +1,41 @@
+\section{Évaluation globale et discussion}\label{sec-evaluation}
+\subsection{Tests automatiques et scénarios}
+Le projet compte \textbf{440 tests automatiques}, 338 pour le serveur et 102 pour le site, tous réussis à la date de ce rapport. Aucun n'appelle un service en ligne. Les dix scénarios du plan sont couverts : dossier complet, timbre absent, carte expirée, noms différents, photo floue, document hors sujet, question hors corpus, instruction cachée dans un document, export sans validation et service vocal indisponible.
+
+\subsection{Résultats face aux objectifs}
+\begin{table}[H]
+\caption{Objectifs fixés au départ et résultats obtenus.}\label{tab-bilan}
+\small
+\begin{tabularx}{\linewidth}{@{}P{5.6cm}P{1.2cm}LP{1.9cm}@{}}
+\toprule
+\textbf{Mesure} & \textbf{Cible} & \textbf{Résultat} & \textbf{Conclusion}\\
+\midrule
+Type (macro-F1), vraies photos & $\ge$ 0,90 & Synthétique : 0,872 image, 0,952 texte & Non mesuré\\
+Champs (F1), vraies photos & $\ge$ 0,85 & Synthétique : 0,951, et 0,960 combinée & Non mesuré\\
+Dossiers incomplets dits complets & 0 & 0 sur les scénarios de test & Atteint\\
+Recherche, rappel@3 & $\ge$ 0,90 & 0,958 & Atteint\\
+Bon passage cité & $\ge$ 0,95 & 0,875 (42/48) & Non atteint\\
+Début de la réponse vocale & $\le$ 3 s & Chaîne complète non chronométrée & Non mesuré\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Discussion}
+\textbf{La sûreté est obtenue par l'abstention.} Aucun type faux n'a été accepté sur les trois jeux neufs successifs, mais l'avatar pose encore une question pour quatre images sur dix. Sur les spécimens de l'application, dont la mise en page est encore différente, la reconnaissance est plus faible : 20 images sur 60 pour le permis, et aucun acte de naissance sur 12. L'utilisateur garde un parcours correct, mais plus long.
+
+\textbf{Le modèle le plus profond n'est pas toujours le meilleur.} Le texte dépasse l'image en classification, et l'image n'améliore pas LayoutLMv3. À l'inverse, LayoutLMv3 justifie son coût : il lit des libellés que les règles ne connaissent pas. La comparaison à une référence simple l'a montré.
+
+\textbf{Séparer l'apprentissage de la décision a porté ses fruits.} Une erreur du modèle devient un doute à confirmer, rarement une mauvaise décision. Les règles ont pu être testées une à une, et deux démarches ont été ajoutées surtout par leurs fiches.
+
+\subsection{Limites}\label{sec-limites}
+\begin{itemize}
+  \item \textbf{Données synthétiques.} L'entraînement et les tests viennent des mêmes générateurs. Un bon score ne prouve rien sur de vraies photos : c'est la limite la plus importante.
+  \item \textbf{Entraînement unique.} Une seule graine a été utilisée ; la variation d'un entraînement à l'autre est inconnue.
+  \item \textbf{Couverture de LayoutLMv3.} Il connaît cinq types. Les documents propres à la CNIE et au permis sont lus par leurs libellés.
+  \item \textbf{Langue.} Le système lit et parle français. L'arabe et la darija ne sont pas traités, et nos traductions des fiches doivent être relues par une personne qui lit l'arabe administratif.
+  \item \textbf{Utilisateurs.} Aucun essai organisé n'a été mené avec des personnes extérieures.
+  \item \textbf{Authenticité.} Une signature est détectée, pas authentifiée ; la photo d'identité est jugée sur son format.
+\end{itemize}
+
+\subsection{Éthique et licences}
+Un visage et une voix réels sont utilisés avec l'accord de la personne, et leurs fichiers restent hors du dépôt. L'avatar ne se présente jamais comme un agent officiel, et il ne remplace pas la décision de l'administration. LayoutLMv3 est distribué sous licence CC BY-NC-SA 4.0 : le projet est limité à un usage non commercial. PP-OCRv6 est sous Apache 2.0, E5, React, three.js, three-vrm et LangGraph sous MIT, Piper sous GPL-3.0 et sa voix sous CC BY 4.0. Les poids ImageNet sont employés ici pour l'enseignement.

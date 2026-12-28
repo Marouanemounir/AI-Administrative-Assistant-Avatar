@@ -1,0 +1,44 @@
+\section{Réalisation}\label{sec-realisation}
+\subsection{Parcours dans l'application}
+L'interface est pensée comme un guichet et non comme une messagerie. L'avatar se tient derrière un comptoir, à côté du document. Le jaune a une seule signification : ce qu'il faut regarder, ou la prochaine action. Un état n'est jamais donné par la couleur seule : il porte toujours un signe et un mot. La \cref{fig-parcours} montre quatre moments du parcours.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{.488\linewidth}\capture{05-piece-manquante}\caption{Une pièce manque : l'avatar désigne la ligne.}\end{subfigure}\hfill
+\begin{subfigure}{.488\linewidth}\capture{08-modele-hesite}\caption{Le modèle hésite : la personne identifie le document.}\end{subfigure}\\[6pt]
+\begin{subfigure}{.488\linewidth}\capture{10-reponse-avec-source}\caption{Réponse à une question, avec sa source officielle.}\end{subfigure}\hfill
+\begin{subfigure}{.488\linewidth}\capture{13-validation-humaine}\caption{Formulaire prérempli et validation humaine.}\end{subfigure}
+\caption{Quatre moments du parcours, avec des documents fictifs.}\label{fig-parcours}
+\end{figure}
+
+En (b), l'écran indique \enquote{le modèle hésite : 90\,\%}. Ce n'est pas une contradiction : l'image et le texte sont chacun assez sûrs, mais ils donnent deux types différents. La règle d'accord de la \cref{sec-accord} fait alors poser la question.
+
+\subsection{Interface de programmation}
+Le serveur expose quinze routes REST, listées en annexe. Les entrées et les sorties sont décrites par des modèles Pydantic, et la documentation interactive est produite automatiquement. Deux protections sont placées dans l'API elle-même :
+\begin{itemize}
+  \item l'export répond par une erreur 409 tant qu'une personne n'a pas validé ;
+  \item la validation porte sur une version précise du dossier : si un document ou un champ change ensuite, elle est annulée.
+\end{itemize}
+
+\subsection{Sécurité et vie privée}
+Le \cref{tab-vieprivee} résume ce que chaque service peut recevoir.
+\begin{table}[H]
+\caption{Données et services : ce qui sort du serveur.}\label{tab-vieprivee}
+\small
+\begin{tabularx}{\linewidth}{@{}P{3.6cm}P{3.6cm}L@{}}
+\toprule
+\textbf{Donnée} & \textbf{Destination} & \textbf{Protection}\\
+\midrule
+Images et champs lus & Aucune, serveur local & Mémoire vive seulement, effacés après une heure ou à la demande\\
+Question écrite ou dictée & Groq & Numéros, dates, adresses e-mail et valeurs du dossier masqués avant l'envoi\\
+Son de la question & Groq & Non enregistré par l'application ; l'écran prévient de ne rien dire de personnel\\
+Phrase de l'avatar & Mistral & Ne contient jamais une valeur lue\\
+Clés d'accès & Serveur & Fichier hors du dépôt, jamais envoyées au navigateur\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Deux limites demeurent : un nom tapé qui ne figure dans aucun document déposé n'est pas reconnu par le masquage, et un son ne peut pas être masqué.
+
+\subsection{Fonctionnement en cas de panne}
+Chaque composant a un secours, testé : règles sur les titres et les libellés si un modèle manque, recherche BM25 sans LLM, voix locale sans Mistral, clavier sans micro. L'application indique le mode utilisé. Elle ne bascule jamais seule vers un service payant.

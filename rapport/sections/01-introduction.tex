@@ -1,0 +1,32 @@
+\section{Introduction}
+\subsection{Contexte et problème}
+Au Maroc, le portail national Idarati décrit les démarches administratives : pièces à fournir, prix, délais, lieu de dépôt \cite{idarati}. L'information existe donc, mais la personne doit encore l'appliquer à son propre dossier. Elle doit savoir si sa carte est encore valable, si le nom est écrit de la même façon partout, si le timbre a le bon montant, ou si le formulaire est signé. Ces erreurs sont simples à corriger chez soi et coûteuses au guichet.
+
+Un simple \enquote{chatbot} répond à des questions générales, mais il ne regarde pas les documents. Un logiciel de lecture automatique extrait des champs, mais il n'explique rien. Notre problème se situe entre les deux :
+
+\begin{center}
+\begin{minipage}{.9\linewidth}\itshape
+Comment construire un assistant qui comprend les documents d'une personne, décide de façon fiable si son dossier est prêt, et lui montre précisément ce qu'elle doit corriger, sans jamais décider à sa place ?
+\end{minipage}
+\end{center}
+
+\subsection{Objectifs}
+Le projet répond au sujet E, \enquote{AI Administrative Assistant Avatar}. Nous avons retenu quatre objectifs :
+\begin{enumerate}
+  \item \textbf{Percevoir} : reconnaître le type de chaque document et lire ses champs avec des modèles adaptés et évalués par l'équipe.
+  \item \textbf{Décider} : rendre un verdict justifié, reproductible et prudent, en tenant compte du coût différent des erreurs.
+  \item \textbf{Expliquer} : montrer le champ en cause, dire pourquoi, et répondre aux questions en citant une source officielle.
+  \item \textbf{Garder l'humain responsable} : faire confirmer tout doute et bloquer l'export sans validation.
+\end{enumerate}
+
+\subsection{Contributions}
+Le résultat est une application complète, qui traite trois démarches de bout en bout : passeport, carte nationale et permis de conduire. Ses points principaux sont :
+\begin{itemize}
+  \item deux jeux de données synthétiques de documents fictifs, avec des mises en page, des noms et des polices séparés entre l'entraînement et le test ;
+  \item une comparaison de modèles pour deux tâches, avec intervalles de confiance et analyse des erreurs ;
+  \item une architecture où le modèle de langue rédige, le graphe d'états choisit l'outil et les règles décident ;
+  \item un avatar qui désigne le champ exact sur le document, grâce à la position conservée depuis l'OCR.
+\end{itemize}
+
+\subsection{Organisation du rapport}
+La \cref{sec-cahier} fixe le périmètre et la méthode. La \cref{sec-archi} présente l'architecture et justifie les technologies. Les \cref{sec-perception,sec-decision,sec-generative,sec-avatar} détaillent les cinq couches. La \cref{sec-realisation} montre l'application, la \cref{sec-evaluation} compare les résultats aux objectifs et expose les limites, avant la conclusion.

@@ -1,0 +1,60 @@
+\section{Intelligence générative et RAG}\label{sec-generative}
+\subsection{Recherche dans les fiches officielles}
+La base contient 44 passages courts, issus de sept démarches du portail Idarati. Nous avons traduit la version arabe et noté l'adresse et la date de consultation de chaque page. Trois recherches ont été comparées sur 48 questions écrites avant toute mesure : par mots-clés avec BM25 \cite{robertson2009}, par le sens avec le modèle E5 multilingue \cite{wang2024}, et par fusion des rangs \cite{cormack2009}.
+
+\begin{table}[H]
+\caption{Recherche du bon passage, 48 questions de test.}\label{tab-rag}
+\small
+\begin{tabularx}{\linewidth}{@{}Lcccc@{}}
+\toprule
+\textbf{Méthode} & \textbf{Rappel@1} & \textbf{Rappel@3} & \textbf{Rappel@5} & \textbf{MRR}\\
+\midrule
+Mots-clés (BM25) & 0,562 & 0,812 & 0,875 & 0,716\\
+\textbf{Sens (E5), retenu} & 0,583 & \textbf{0,958} & \textbf{1,000} & 0,759\\
+Hybride (fusion des rangs) & \textbf{0,646} & \textbf{0,958} & 0,979 & \textbf{0,788}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le LLM reçoit cinq passages. La règle d'adoption, fixée avant la mesure, portait donc sur le rappel@5, et E5 a été retenu. L'écart avec l'hybride est d'une seule question : il n'est pas significatif.
+
+\subsection{Une réponse contrôlée}
+Le principe du RAG \cite{lewis2020} est de faire répondre le modèle à partir de textes retrouvés plutôt que de sa mémoire. Nous ajoutons un contrôle après la génération (\cref{fig-rag}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=4.5mm]
+  \tikzset{r/.style={boite,text width=2.2cm,minimum height=13mm}}
+  \node[r,action] (q) {Question\\écrite ou dite};
+  \node[r,right=of q] (m) {Masquage des données\\personnelles};
+  \node[r,right=of m] (e) {Recherche E5\\5 passages};
+  \node[r,right=of e] (l) {LLM : but,\\passages cités,\\réponse};
+  \node[r,pleine,right=of l] (c) {Contrôle\\par le code};
+  \foreach \a/\b in {q/m,m/e,e/l,l/c} \draw[fleche] (\a) -- (\b);
+  \node[boite,below=8mm of c.south east,anchor=north east,text width=3.9cm] (o1) {Réponse du LLM, avec sa source};
+  \node[boite,left=5mm of o1,text width=3.9cm] (o2) {Passage officiel, mot pour mot};
+  \node[boite,left=5mm of o2,text width=3.3cm] (o3) {\enquote{Je ne sais pas}};
+  \draw[fleche] (c.south) -- node[note,right]{fidèle} (c.south |- o1.north);
+  \draw[fleche] ([xshift=-5mm]c.south) -- ++(0,-3.2mm) -| (o2.north);
+  \draw[fleche] ([xshift=-8mm]c.south) -- ++(0,-1.6mm) -| (o3.north);
+\end{tikzpicture}
+\caption[De la question à la réponse contrôlée.]{De la question à la réponse. Un ajout non fondé est remplacé par le passage ; sans passage cité, l'avatar refuse de répondre.}\label{fig-rag}
+\end{figure}
+
+Le modèle répond dans un format imposé, à température nulle. Le code vérifie ensuite que la réponse cite un passage réellement fourni, qu'elle n'ajoute aucun nombre, aucune restriction et aucune négation, et qu'au moins la moitié de ses mots vient des passages ou de la question. Ce contrôle est né d'une erreur observée : à \enquote{Je peux envoyer quelqu'un à ma place ?}, le modèle avait répondu \enquote{Seul un citoyen marocain majeur peut déposer le dossier}, une restriction absente de la fiche. Le LLM ne peut ni rendre un verdict, ni valider, ni exporter.
+
+\begin{table}[H]
+\caption{Réponses complètes sur 64 questions : bonne intention et bon passage cité en premier.}\label{tab-llm}
+\small
+\begin{tabularx}{\linewidth}{@{}Lcccc@{}}
+\toprule
+\textbf{Rédaction} & \makecell{\textbf{Réponse dans}\\\textbf{une fiche}} & \makecell{\textbf{Question}\\\textbf{à refuser}} & \textbf{Total} & \makecell{\textbf{Temps}\\\textbf{médian}}\\
+\midrule
+\textbf{Groq, \code{gpt-oss-120b} (retenu)} & 42/48 & \textbf{16/16} & 58/64 & \textbf{0,8 s}\\
+Mistral Small & \textbf{46/48} & 13/16 & \textbf{59/64} & 1,7 s\\
+Secours local, sans LLM & 7/48 & 16/16 & 23/64 & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les deux modèles sont équivalents au total, mais se trompent autrement : Groq refuse parfois une question dont la réponse existe, Mistral répond plus souvent à côté. Nous avons retenu Groq pour son refus plus sûr, sa vitesse et sa gratuité, qui réserve le crédit Mistral à la voix. À la relecture des réponses, aucun prix ni délai n'était faux. Les questions ont toutefois été écrites par l'équipe : des questions de personnes extérieures seraient plus difficiles.

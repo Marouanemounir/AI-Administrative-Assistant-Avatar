@@ -1,0 +1,13 @@
+\section{Conclusion et perspectives}
+Nous avons construit un assistant qui prépare un dossier administratif de bout en bout : il lit les documents, décide avec des règles, montre du doigt ce qui manque, répond avec une source et attend la validation d'une personne. Les cinq couches demandées sont présentes, et trois démarches fonctionnent.
+
+Le projet nous a surtout appris à \textbf{placer chaque technique au bon endroit}. Les réseaux perçoivent, mais leur confiance ne suffit pas. Le modèle de langue explique bien, mais il peut ajouter une restriction qui n'existe pas. Les règles sont simples, mais elles sont vérifiables. Un système décisionnel fiable naît de leur combinaison, du coût donné à chaque erreur et de la possibilité de dire \enquote{je ne suis pas sûr}.
+
+Les prochaines étapes, par ordre de priorité, sont :
+\begin{enumerate}
+  \item photographier des spécimens imprimés, puis y mesurer une seule fois les deux modèles ;
+  \item étudier une règle de classification plus proche du texte, sur un nouveau jeu neuf ;
+  \item étendre LayoutLMv3 aux documents de la CNIE et du permis, avec plusieurs graines ;
+  \item faire essayer l'application à cinq à huit personnes, et mesurer la réussite, la durée et la clarté ;
+  \item lire l'arabe et dialoguer en darija.
+\end{enumerate}

@@ -1,0 +1,39 @@
+\pagenumbering{roman}\pagestyle{liminaire}
+\section*{Résumé}
+Préparer un dossier de passeport, de carte nationale ou de permis demande de réunir plusieurs pièces cohérentes et valables. Une date dépassée ou une signature oubliée suffit à provoquer un déplacement inutile. Ce projet propose un agent d'accueil virtuel en 3D : la personne dépose ses documents, l'avatar les lit, vérifie le dossier, montre du doigt le champ en erreur et répond aux questions à la voix.
+
+La perception repose sur deux modèles adaptés par l'équipe. Un réseau EfficientNet-B0, associé à un classifieur de texte, reconnaît onze types de documents ; LayoutLMv3 lit douze champs avec leur position. La décision reste séparée de l'apprentissage : un moteur de règles déterministe rend le verdict \verdict{complet}, \verdict{incomplet} ou \verdict{à vérifier}, et une personne valide avant tout export. Un modèle de langue, limité par une recherche dans des fiches officielles, répond aux questions en citant sa source.
+
+Sur un jeu neuf de 528 images, 58,3\,\% des documents sont acceptés sans question et aucun type faux n'est accepté. LayoutLMv3 atteint un F1 de 0,951, contre 0,471 pour des règles fondées sur les libellés. La recherche par le sens place le bon passage parmi les cinq premiers pour les 48 questions de test. Ces mesures portent sur des documents synthétiques : l'essai sur de vraies photos reste à faire.
+
+\textbf{Mots-clés :} système décisionnel, classification de documents, LayoutLMv3, RAG, agent, règles métier, rejet, avatar 3D, validation humaine.
+
+\begin{otherlanguage}{english}
+\section*{Abstract}
+Preparing a passport, national identity card or driving licence application means gathering several valid and consistent documents; one expired date or one missing signature leads to a wasted trip. We present a 3D virtual front-desk agent. The user drops documents, and the avatar reads them, checks the application, points at the faulty field and answers spoken questions.
+
+Perception relies on two models adapted by the team: EfficientNet-B0 combined with a text classifier for eleven document types, and LayoutLMv3 for twelve fields with their position. Decision is kept apart from learning: a deterministic rule engine returns \emph{complete}, \emph{incomplete} or \emph{to be checked}, and a human validates before any export. A language model, restricted to passages retrieved from official procedure sheets, answers questions and cites its source.
+
+On 528 unseen images, 58.3\,\% of documents are accepted without a question, with no wrong type accepted. LayoutLMv3 reaches an F1 score of 0.951 versus 0.471 for label-based rules. Semantic retrieval ranks the right passage in the top five for all 48 test questions. All documents are synthetic; testing on real photographs remains to be done.
+
+\textbf{Keywords:} decision support system, document classification, LayoutLMv3, RAG, agent, business rules, reject option, 3D avatar, human validation.
+\end{otherlanguage}
+\clearpage
+\tableofcontents
+\section*{Sigles et abréviations}
+\begin{small}
+\begin{tabularx}{\linewidth}{@{}lLlL@{}}
+\textbf{API} & Interface de programmation & \textbf{NARSA} & Agence nationale de la sécurité routière\\
+\textbf{BM25} & Recherche par mots-clés pondérés & \textbf{OCR} & Reconnaissance optique de caractères\\
+\textbf{CNIE} & Carte nationale d'identité électronique & \textbf{ONNX} & Format d'échange de réseaux de neurones\\
+\textbf{ECE} & Erreur de calibration attendue & \textbf{RAG} & Génération appuyée sur une recherche\\
+\textbf{F1} & Moyenne harmonique de la précision et du rappel & \textbf{STT, TTS} & Parole vers texte, texte vers parole\\
+\textbf{LLM} & Grand modèle de langue & \textbf{ViT} & \foreignlanguage{english}{Vision Transformer}\\
+\textbf{MRR} & Rang réciproque moyen & \textbf{VRM} & Format d'avatar 3D humanoïde\\
+\end{tabularx}
+\end{small}
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}\pagestyle{corps}

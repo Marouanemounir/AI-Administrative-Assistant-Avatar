@@ -1,0 +1,47 @@
+\clearpage
+\section{Annexe : installation et interface de programmation}\label{sec-annexe}
+\subsection{Reproduire les résultats}
+\begin{table}[H]
+\caption{Commandes principales, sous Windows, depuis la racine du projet.}
+\small
+\begin{tabularx}{\linewidth}{@{}P{4.2cm}L@{}}
+\toprule
+\textbf{But} & \textbf{Commande}\\
+\midrule
+Installer & \code{powershell -ExecutionPolicy Bypass -File scripts\textbackslash installer.ps1}\\
+Lancer & \code{powershell -ExecutionPolicy Bypass -File scripts\textbackslash lancer.ps1}\\
+Tests du serveur & \code{cd backend; .venv\textbackslash Scripts\textbackslash python.exe -m pytest -q}\\
+Tests du site & \code{cd frontend; npm test}\\
+Entraînements & \code{ml/classification\_v3.ipynb} et \code{ml/extraction.ipynb}, sur Google Colab\\
+Compiler ce rapport & \code{powershell -ExecutionPolicy Bypass -File rapport\textbackslash compiler.ps1}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Les poids des modèles, les grands jeux de données, le personnage et la voix ne sont pas dans le dépôt. Sans eux, l'application fonctionne avec ses composants de secours et un avatar d'exemple.
+
+\subsection{Routes de l'API}
+\begin{table}[H]
+\caption{Les quinze routes du serveur. La documentation interactive est à l'adresse \code{/docs}.}
+\small
+\begin{tabularx}{\linewidth}{@{}llL@{}}
+\toprule
+\textbf{Méthode} & \textbf{Route} & \textbf{Rôle}\\
+\midrule
+POST & \code{/api/dossiers} & Créer un dossier pour une démarche\\
+GET, DELETE & \code{/api/dossiers/\{id\}} & Lire ou supprimer un dossier (deux routes)\\
+POST & \code{/api/dossiers/\{id\}/motif} & Choisir le motif\\
+POST & \code{/api/dossiers/\{id\}/documents} & Déposer des images\\
+GET & \code{/api/dossiers/\{id\}/documents/\{doc\}/image} & Voir un document déposé\\
+PATCH & \code{/api/dossiers/\{id\}/documents/\{doc\}} & Dire ou corriger le type d'un document\\
+PATCH & \code{/api/dossiers/\{id\}/champs/\{champ\}} & Confirmer ou corriger un champ\\
+POST & \code{/api/dossiers/\{id\}/ecoute} & Transcrire une question dite\\
+POST & \code{/api/dossiers/\{id\}/questions} & Poser une question\\
+POST & \code{/api/dossiers/\{id\}/validation} & Valider une version du dossier\\
+GET & \code{/api/dossiers/\{id\}/export} & Télécharger le PDF ou le JSON, après validation\\
+GET & \code{/api/sante} & Connaître les composants actifs\\
+POST & \code{/api/parler} & Produire la voix et les formes de bouche\\
+GET & \code{/api/audio/\{cle\}.wav} & Lire un son\\
+\bottomrule
+\end{tabularx}
+\end{table}

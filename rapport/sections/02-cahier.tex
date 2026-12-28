@@ -1,0 +1,39 @@
+\section{Cahier des charges et méthode}\label{sec-cahier}
+\subsection{Périmètre}
+Le \cref{tab-demarches} résume les démarches traitées. Chaque exigence est marquée \emph{officielle}, si elle est écrite sur la page source, ou \emph{projet}, si l'équipe a ajouté ce contrôle. Quand une page ne précise pas un point, le système ne l'invente pas : par exemple, les pièces d'un renouvellement de CNIE au Maroc n'y figurent pas, la question n'est donc pas traitée.
+
+\begin{table}[H]
+\caption{Démarches vérifiées par l'application.}\label{tab-demarches}
+\small
+\begin{tabularx}{\linewidth}{@{}P{2.3cm}P{3.5cm}Lcc@{}}
+\toprule
+\textbf{Démarche} & \textbf{Cas} & \textbf{Pièces principales} & \makecell{\textbf{Règles}\\\textbf{officielles}} & \makecell{\textbf{Règles}\\\textbf{du projet}}\\
+\midrule
+Passeport, adulte & Première demande, renouvellement, perte ou vol & Formulaire signé, timbre de 500 DH, CNIE, photo, ancien passeport ou déclaration & 6 & 6\\
+CNIE & Personne majeure, enfant mineur & Acte de naissance, certificat de résidence, photo, timbre, carte du représentant légal & 2 & 6\\
+Permis & Abîmé ou expiré, perdu ou volé & Demande signée, CNIE ou passeport, certificat médical, reçu, permis ou déclaration & 6 & 14\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sont exclus : les vrais documents personnels, la détection de faux et le dépôt auprès d'une administration. Tous les documents sont fictifs, marqués \enquote{SPÉCIMEN}, sans armoiries ni élément de sécurité.
+
+\subsection{Contraintes}
+\begin{itemize}
+  \item \textbf{Ressources.} L'ordinateur de référence a un processeur Intel i5-1135G7, 16 Go de mémoire et aucun GPU NVIDIA. L'entraînement se fait sur Google Colab (GPU T4) ; l'application doit tourner sur le processeur.
+  \item \textbf{Budget.} Le crédit disponible pour la voix était d'environ 8 dollars. Un compteur dans le serveur réserve le coût avant chaque appel payant et refuse de dépasser le plafond.
+  \item \textbf{Temps.} Il fallait un parcours complet le plus tôt possible, puis remplacer chaque composant simple par un meilleur.
+  \item \textbf{Confidentialité.} Une image de document ou un champ lu ne quitte jamais notre serveur.
+\end{itemize}
+
+\subsection{Démarche en trois étapes}
+La première étape (J1) a livré le parcours du passeport de bout en bout, avec des composants simples : titres reconnus par mots, champs trouvés par libellés, recherche BM25. Ces composants sont devenus nos \emph{références}. La deuxième (J2) a remplacé ou complété chacun d'eux : classification, extraction, RAG, dialogue, micro. La troisième (J3) a ajouté la CNIE et le permis, l'avatar personnel et l'interface finale.
+
+\subsection{Protocole d'évaluation}\label{sec-protocole}
+Un bon score est facile à obtenir en réglant un système sur son propre test. Nous avons donc suivi quatre règles :
+\begin{enumerate}
+  \item La règle de décision et la condition d'adoption d'un modèle sont \textbf{écrites avant la mesure}.
+  \item Les jeux d'entraînement, de validation et de test ne partagent aucune mise en page, aucun nom et aucune police.
+  \item Un jeu \enquote{neuf} est mesuré \textbf{une seule fois}. Ensuite, il ne sert plus à choisir un réglage.
+  \item Les intervalles à 95\,\% sont obtenus par rééchantillonnage de documents ou de mises en page entières, jamais d'images isolées, car les images d'un même document se ressemblent.
+\end{enumerate}

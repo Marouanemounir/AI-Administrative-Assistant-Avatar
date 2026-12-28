@@ -1,0 +1,24 @@
+\section{Comportement et avatar 3D}\label{sec-avatar}
+\subsection{Du message au comportement}
+Le serveur n'envoie pas d'animation : il envoie une \emph{intention} de comportement, validée par un contrat commun au serveur et au site. Une phrase porte une expression parmi quatre, un geste parmi quatre (repos, saluer, expliquer, pointer) et, pour pointer, une cible obligatoire : document, champ et boîte. Aucune phrase ne contient une valeur lue dans un document ; l'avatar dit \enquote{regardez la date, ici}, sans la prononcer.
+
+\subsection{Montrer le champ exact}
+Le pointage est la particularité du projet. Le \cref{fig-pointage} montre le résultat. La boîte du champ, gardée depuis l'OCR, est convertie en un point de la feuille en 3D. Une cinématique inverse calcule ensuite l'épaule, le coude et le poignet pour amener le doigt sur ce point, pendant que la zone est surlignée et que la caméra s'approche. L'écart mesuré entre le doigt et six points de la zone utile est de 3,3~mm au plus, à l'échelle de la scène.
+
+\begin{figure}[H]
+\centering
+\capture[.8\linewidth]{04-champ-montre}
+\caption{L'avatar montre la date dépassée d'une carte fictive. À droite, le verdict et l'état de chaque pièce.}\label{fig-pointage}
+\end{figure}
+
+\subsection{Parler et bouger}
+\subsubsection{Voix} Les phrases sont dites par Voxtral TTS, avec la voix clonée d'un membre de l'équipe, à partir de 19 secondes lues avec son accord. L'accueil précise qu'il s'agit d'une voix de synthèse. Les phrases fixes sont gardées en réserve pour ne pas être payées deux fois. En cas de panne, la voix locale Piper prend le relais.
+
+\subsubsection{Lèvres} Rhubarb convertit le son en formes de bouche datées, que nous traduisons vers les cinq voyelles du format VRM. L'animation suit l'horloge du son, jamais un minuteur séparé : les lèvres restent donc synchronisées.
+
+\subsubsection{Corps} Quatre couches se superposent : la vie (respiration, regard, clignements), sept captures de mouvement Mixamo \cite{mixamo}, le bras qui pointe et le visage. Les gestes ont été réduits en amplitude pour rester sobres. Un geste interrompu repart de sa position et de sa vitesse, sans saut. Si le système demande moins d'animations, l'application suit ce réglage.
+
+\subsection{Écouter}
+À la voix, la conversation se fait sans clic : le navigateur détecte la parole, attend 1,1 seconde de silence, puis envoie la phrase à Whisper \cite{radford2022}. Le micro n'écoute que pendant le tour de la personne. Au clavier, un texte dicté est relu avant l'envoi. Une phrase dite ne peut ni valider le dossier, ni corriger un champ : ces deux actions restent à l'écran.
+
+Sur vingt questions lues par une voix de synthèse, 3,0\,\% des mots sont faux au calme et 1,5\,\% avec du bruit, un écart trop petit pour conclure. Le bon passage est encore trouvé 19 fois sur 20, en 1,3 seconde environ. Une voix de synthèse est plus facile à comprendre qu'une vraie personne : ces chiffres sont un maximum.

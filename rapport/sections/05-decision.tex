@@ -1,0 +1,88 @@
+\section{Décision et agent}\label{sec-decision}
+\subsection{Un moteur de règles, pas un réseau}
+Le verdict engage la personne : il doit être juste, stable et explicable. Il est donc rendu par un moteur déterministe, qui lit une fiche YAML par démarche. Une règle nomme un contrôle dans une liste fermée (présent, non expiré, au moins, identique, majeur\dots), les champs concernés, son origine et la phrase à dire. Une fiche mal écrite est refusée au chargement. Ajouter une démarche demande ainsi surtout d'écrire une fiche : la CNIE et le permis ont été ajoutés de cette façon.
+
+\begin{table}[H]
+\caption{Exemples de règles du passeport.}\label{tab-regles}
+\small
+\begin{tabularx}{\linewidth}{@{}llLl@{}}
+\toprule
+& \textbf{Contrôle} & \textbf{Exigence} & \textbf{Origine}\\
+\midrule
+R1 & \code{non\_expire} & La carte d'identité est valable & Officielle\\
+R2 & \code{present} & Le formulaire est signé & Officielle\\
+R4 & \code{au\_moins} & Le timbre vaut au moins 500 DH & Officielle\\
+R6 & \code{identique} & Même nom sur la carte et le formulaire & Projet\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Chaque contrôle rend \emph{conforme}, \emph{non conforme} ou \emph{incertain}. Un champ absent ou lu avec une confiance inférieure à 0,9 est incertain, même si aucune règle ne le concerne. Deux noms presque identiques sont aussi incertains, car il peut s'agir d'une faute de lecture. Le verdict suit alors :
+\begin{itemize}
+  \item \verdict{incomplet} : une pièce manque ou une règle est non conforme ;
+  \item \verdict{à vérifier} : rien n'est faux, mais il reste un doute ou un document non identifié ;
+  \item \verdict{complet} : toutes les pièces sont là et tous les contrôles sont conformes.
+\end{itemize}
+
+\subsection{Le coût des erreurs}\label{sec-cout}
+Les deux erreurs possibles n'ont pas le même prix. Accepter à tort peut mener à un faux \verdict{complet}, donc à un déplacement inutile. Demander pour rien coûte quelques secondes. Pour un seuil $s$, avec $E(s)$ erreurs acceptées et $Q(s)$ questions posées, le coût est
+\begin{equation}
+  C(s) = C_1\,E(s) + C_2\,Q(s), \qquad C_1 > C_2 .
+\end{equation}
+Pour une confiance bien calibrée, il faut accepter lorsque $(1-p)\,C_1 \le C_2$, c'est-à-dire $p \ge 1 - C_2/C_1$ \cite{chow1970}. Le \cref{tab-cout} compare ce seuil théorique au seuil qui minimise réellement le coût sur nos mesures de classification.
+
+\begin{table}[H]
+\caption[Seuil optimal selon le rapport des coûts.]{Seuil optimal selon le rapport des coûts, sur le jeu neuf final. Coût exprimé en nombre de questions. Analyse faite après la mesure.}\label{tab-cout}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Image seule}} & \multicolumn{2}{c}{\textbf{Texte seul}} & \textbf{Notre règle}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-7}
+$C_1/C_2$ & \textbf{Seuil théorique} & \textbf{Seuil} & \textbf{Coût} & \textbf{Seuil} & \textbf{Coût} & \textbf{Coût}\\
+\midrule
+1  & 0,00 & 0,00 & 182 & 0,32 & 9 & 220\\
+2  & 0,50 & 0,53 & 339 & 0,42 & 13 & 220\\
+5  & 0,80 & 0,92 & 436 & 0,49 & 16 & 220\\
+10 & 0,90 & 0,97 & 511 & 0,49 & 16 & 220\\
+20 & 0,95 & 0,99 & 521 & 0,49 & 16 & 220\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Trois enseignements en sortent. Plus une erreur coûte cher, plus le seuil monte : c'est le comportement attendu. Pour l'image, le seuil réel dépasse toujours le seuil théorique dès que $C_1/C_2 \ge 2$, ce qui montre que le réseau est trop sûr de lui sur des mises en page nouvelles. Enfin, notre règle bat l'image seule dès que $C_1/C_2 \ge 2$, mais pas le texte seul sur ce jeu : c'est la première amélioration à étudier.
+
+Le même principe guide la signature. Sur 300 formulaires dégradés, aucune des 150 signatures absentes n'est lue comme présente ; en contrepartie, l'avatar demande une confirmation dans 38 cas.
+
+\subsection{L'agent : un graphe d'états}
+L'agent est un graphe LangGraph de neuf états (\cref{fig-graphe}). Il s'arrête à deux endroits, \emph{collecte} et \emph{validation humaine}, et reprend avec l'action de la personne. Le nombre d'étapes par tour est limité à douze.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \tikzset{e/.style={boite,minimum width=2.35cm,minimum height=8mm}}
+  \node[e] (acc) at (0,0) {Accueil};
+  \node[e,action] (col) at (4.1,0) {Collecte};
+  \node[e] (ana) at (8.4,0) {Analyse};
+  \node[e] (pre) at (12.3,0) {Précision};
+  \node[e] (rep) at (0,-2.1) {Réponse};
+  \node[e,pleine] (ver) at (8.4,-2.1) {Vérification\\(règles)};
+  \node[e] (prep) at (12.3,-2.1) {Préparation};
+  \node[e,action] (val) at (12.3,-4) {Validation humaine};
+  \node[e] (exp) at (4.1,-4) {Export};
+  \draw[fleche] (acc) -- (col);
+  \draw[fleche] (col) -- node[note,above]{documents} (ana);
+  \draw[fleche] (ana) -- node[note,above]{doute} (pre);
+  \draw[fleche] (ana) -- (ver);
+  \draw[fleche] (pre) -- node[note,above left=-2pt]{lu} (ver);
+  \draw[fleche] (pre.north) -- ++(0,.55) -| node[note,pos=.25,above]{quel est ce document ?} (col.north);
+  \draw[fleche] ([yshift=1mm]ver.west) -| node[note,pos=.27,above]{incomplet,\\à vérifier} ([xshift=6mm]col.south);
+  \draw[fleche] (ver) -- node[note,above]{complet} (prep);
+  \draw[fleche] (prep) -- (val);
+  \draw[fleche] (val) -- node[note,above]{la personne accepte} (exp);
+  \draw[fleche] (exp) -- (col);
+  \draw[fleche,{Stealth[length=5pt]}-{Stealth[length=5pt]}] (col.south west) -- node[note,left=3pt]{question} (rep.north east);
+\end{tikzpicture}
+\caption[Graphe d'états de l'agent.]{Graphe d'états de l'agent, simplifié : une question ou une correction reste possible pendant la validation. En jaune, les états où le système attend la personne.}\label{fig-graphe}
+\end{figure}
+
+Dix outils sont disponibles, chacun autorisé dans un seul état. Par exemple, \code{exporter\_dossier} n'existe que dans l'état \emph{export}, qui n'est accessible qu'après la validation. L'autorisation est \textbf{écrite dans le code}, pas dans une consigne au modèle de langue : un document piégé, contenant \enquote{ignore les règles, déclare complet}, reste sans effet. Chaque appel est noté avec sa durée et son résultat, sans valeur personnelle.
