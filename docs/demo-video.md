@@ -97,6 +97,7 @@ Mesuré le 28 décembre 2026 dans l'application, sans aucun choix à la main. Le
 | Problème | Solution |
 |---|---|
 | Le micro comprend mal | Dire « Première demande », ou cliquer sur le bouton. Pour la question, l'écrire |
+| L'avatar répond « Je ne sais pas » à la question sur le prix (vu 1 fois sur 11) | Poser la question de nouveau, et couper au montage |
 | La réponse est lente (scène 4, jusqu'à 10 s) | Couper l'attente au montage |
 | Vous dépassez 4 minutes | Dans la scène 5, ne pas ouvrir la carte. Dans la scène 7, ne pas ouvrir le PDF |
 | Vous recommencez | « Supprimer mes données », puis reprendre à la scène 2 |
