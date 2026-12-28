@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "animations": "node scripts/animations.mjs"
   },
   "dependencies": {
     "@fontsource-variable/public-sans": "^6.0.0",

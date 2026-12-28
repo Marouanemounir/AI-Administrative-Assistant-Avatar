@@ -71,10 +71,11 @@ Les réponses libres sont rédigées par Groq, et le micro utilise Whisper chez 
 | Micro et transcription | `frontend/src/useMicro.ts`, `backend/app/ecoute.py`, voir [docs/jalon-2-ecoute.md](docs/jalon-2-ecoute.md) |
 | Voix, plafond de dépense, lèvres | `backend/app/voix.py`, `budget.py`, `levres.py` |
 | Feuille : zoom et place | `frontend/src/avatar/cadre.ts` |
+| Décor, lumière, matières, caméra | `frontend/src/avatar/bureau.ts`, `Lumieres.tsx`, `matieres.ts`, `camera.ts` |
 | Gestes, regard, visage, pointage | `frontend/src/avatar/Pilote.ts` |
 | Spécimens et mesures | `ml/generer.py`, `ml/evaluer.py` |
 
-Pour changer de personnage, exporter un VRM 1.0 depuis VRoid Studio et remplacer `frontend/public/avatar/exemple.vrm`.
+Pour changer de personnage, copier un VRM 1.0 dans `frontend/public/avatar/personnel.vrm`. Il est mis à l'échelle tout seul. Ce fichier montre un vrai visage : il n'est pas dans Git. Sans lui, le personnage d'exemple le remplace.
 
 ## Tester
 

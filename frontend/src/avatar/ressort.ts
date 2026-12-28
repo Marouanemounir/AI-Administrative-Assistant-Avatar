@@ -30,3 +30,31 @@ export class Ressort {
     if (angle > 1e-7) q.premultiply(ecart.setFromAxisAngle(e.divideScalar(angle), angle))
   }
 }
+
+const IMMOBILE = new Quaternion()
+const inverse = new Quaternion()
+
+/** Vitesse de rotation entre deux poses séparées de `dt` secondes. */
+export function vitesseEntre(avant: Quaternion, apres: Quaternion, dt: number, v = new Vector3()) {
+  vecteur(ecart.copy(apres).multiply(inverse.copy(avant).invert()), v)
+  return v.divideScalar(dt)
+}
+
+/**
+ * Suit une capture à la lettre. Au changement de capture, l'écart avec la pose affichée
+ * s'efface avec le même ressort, vitesse comprise : pas de saut et pas de temps d'arrêt.
+ */
+export class Suivi {
+  private readonly decalage = new Quaternion()
+  private readonly ressort = new Ressort()
+
+  /** `q` et `vitesse` : pose affichée à l'image d'avant. `avant` et `cible` : la nouvelle capture à l'image d'avant et maintenant. */
+  reprendre(q: Quaternion, vitesse: Vector3, avant: Quaternion, cible: Quaternion, dt: number) {
+    this.decalage.copy(q).multiply(inverse.copy(avant).invert())
+    this.ressort.vitesse.copy(vitesse).sub(vitesseEntre(avant, cible, dt))
+  }
+  suivre(q: Quaternion, cible: Quaternion, raideur: number, dt: number) {
+    this.ressort.avancer(this.decalage, IMMOBILE, raideur, dt)
+    q.copy(this.decalage).multiply(cible)
+  }
+}
