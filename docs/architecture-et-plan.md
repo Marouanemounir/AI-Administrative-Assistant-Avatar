@@ -18,7 +18,7 @@ Le passeport est la démarche principale : elle doit marcher de bout en bout ava
 
 ## 2. Cinq décisions qui structurent le projet
 
-1. **Le LLM dialogue, les règles décident.** Le LLM comprend, choisit les outils et explique. Un moteur de règles déterministe déclare le dossier complet ou non. Le verdict est donc testable et toujours justifié.
+1. **Le LLM dialogue, les règles décident.** Le LLM comprend la demande et rédige la réponse. Le graphe choisit les outils selon l'étape. Un moteur de règles déterministe déclare le dossier complet ou non. Le verdict est donc testable et toujours justifié.
 2. **Chaque champ extrait garde sa position sur la page.** C'est ce qui permet à l'avatar de désigner le bon endroit. Nous préférons donc OCR + LayoutLMv3 à Donut, qui génère du texte sans fournir directement de positions.
 3. **Le système sait dire « je ne suis pas sûr ».** Sous un seuil de confiance, il demande une nouvelle photo ou une confirmation.
 4. **Les données personnelles restent sur notre serveur.** Mistral reçoit des étiquettes comme `[NOM_1]` et des statuts, jamais les images ni les champs extraits. La voix de l'utilisateur, elle, passe par Mistral : l'interface l'annonce, et la saisie au clavier reste possible.
@@ -166,7 +166,7 @@ stateDiagram-v2
     Export --> [*]
 ```
 
-Dans chaque état, le LLM choisit parmi les seuls outils autorisés.
+Le LLM comprend la demande (question, motif, statut ou politesse). Le graphe choisit ensuite l'outil, parmi les seuls outils autorisés dans l'état en cours (`PERMIS`, dans `backend/app/agent/outils.py`). C'est voulu : le parcours d'un dossier administratif doit rester prévisible et vérifiable.
 
 | Outil | Rôle | Écrit des données |
 |---|---|---|
@@ -398,7 +398,7 @@ Compléter par un test avec 5 à 8 personnes : tâche réussie, durée, clarté 
 | Entrées voix, image, document | Micro, dépôt de fichiers | Démonstration en direct |
 | Modèle de Deep Learning entraîné ou adapté, performances analysées | EfficientNet-B0, ViT, LayoutLMv3 | Notebooks, métriques, analyse d'erreurs |
 | LLM, prompts, RAG avec sources | Mistral, recherche hybride, citations | Comparaison sur 60 questions |
-| Agent qui choisit et exécute des outils | LangGraph, sept outils | Journal des appels |
+| Agent qui choisit et exécute des outils | LangGraph : le graphe choisit l'outil selon l'état et l'intention comprise par le LLM | Journal des appels |
 | Avatar 3D : voix, lèvres, expressions, gestes, états | Sections 7.1 à 7.4 | Démonstration en direct |
 | Champs manquants désignés, précisions demandées oralement | `montrer_champ`, `demander_precision` | Scénario du timbre absent |
 | Formulaire prérempli, checklist ou dossier | Export PDF et JSON | Fichier produit |
