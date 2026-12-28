@@ -50,11 +50,28 @@ Pour la capture 08, le modèle hésite malgré « 90 % », parce que l'analyse d
 
 | Fichier | Légende |
 |---|---|
+| [classification-v3-jeu.png](figures/classification-v3-jeu.png) | Un exemple de chacun des onze types du jeu de données |
 | [classification-v3-confusion.png](figures/classification-v3-confusion.png) | Matrices de confusion, 440 images de test, image seule |
 | [classification-v3-entrainement.png](figures/classification-v3-entrainement.png) | Entraînement d'EfficientNet-B0 et de ViT-B/16 |
 | [classification-v3-degradations.png](figures/classification-v3-degradations.png) | Effet de la qualité de l'image |
 | [classification-v3-erreurs.png](figures/classification-v3-erreurs.png) | Exemples d'erreurs du réseau d'image |
+| [extraction-jeu.png](figures/extraction-jeu.png) | Documents d'entraînement, avec les champs à trouver encadrés |
 | [extraction-entrainement.png](figures/extraction-entrainement.png) | Entraînement de LayoutLMv3 |
 | [extraction-par-champ.png](figures/extraction-par-champ.png) | F1 par champ : LayoutLMv3 contre les règles simples |
+| [extraction-erreurs.png](figures/extraction-erreurs.png) | Exemples d'erreurs de lecture |
 
 Les figures `classification-v3` montrent **l'image seule**. L'application combine l'image et le texte : pour ses résultats, citer [le bilan de classification](../jalon-2-classification.md).
+
+## Sorties des notebooks
+
+Textes et tableaux affichés par Google Colab pendant l'entraînement, remis en page pour être lisibles sur papier. Aucun chiffre n'est changé. Les messages de téléchargement sont retirés.
+
+| Fichier | Légende |
+|---|---|
+| [classification-v3-entrainement.png](notebooks/classification-v3-entrainement.png) | Entraînement d'EfficientNet-B0 et de ViT-B/16 sur GPU Tesla T4, 12 époques chacun |
+| [classification-v3-resultats.png](notebooks/classification-v3-resultats.png) | Résultats sur les 440 images de test, par modèle, par qualité et par type |
+| [classification-v3-erreurs.png](notebooks/classification-v3-erreurs.png) | Les 53 erreurs du réseau d'image, dont une seule avec une confiance de 0,9 ou plus |
+| [extraction-entrainement.png](notebooks/extraction-entrainement.png) | Entraînement de LayoutLMv3 sur GPU Tesla T4, sans et avec l'image |
+| [extraction-resultats.png](notebooks/extraction-resultats.png) | Résultats sur 200 documents de test, par méthode, par libellé et par type |
+
+Notebooks exécutés complets : [classification, version 3](../../ml/resultats/classification_v3_execute_2026-12-27.ipynb) et [extraction](../../ml/resultats/extraction_execute_2026-12-27.ipynb).
