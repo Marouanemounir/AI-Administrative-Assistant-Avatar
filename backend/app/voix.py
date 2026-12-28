@@ -14,6 +14,7 @@ from . import budget
 
 RACINE = Path(__file__).resolve().parents[2]
 PIPER = RACINE / "outils/piper/fr_FR-siwis-medium.onnx"
+VOIX_CLONEE = RACINE / "voix/identifiant.txt"  # voix de la personne chez Mistral, hors de Git
 CACHE = RACINE / ".local/voix"  # phrases fixes de la démonstration, jamais un texte saisi
 URL = "https://api.mistral.ai/v1/audio/speech"
 # Emotions acceptées par Voxtral TTS 3
@@ -26,7 +27,10 @@ class VoixIndisponible(Exception):
 
 def reglages() -> dict[str, str]:
     """Relu à chaque phrase : une clé ajoutée dans .env marche sans redémarrer."""
-    return {k: v.strip() for k, v in dotenv_values(RACINE / ".env").items() if v and v.strip()}
+    r = {k: v.strip() for k, v in dotenv_values(RACINE / ".env").items() if v and v.strip()}
+    if VOIX_CLONEE.exists() and (clonee := VOIX_CLONEE.read_text(encoding="utf-8").strip()):
+        r["MISTRAL_VOIX"] = clonee  # retirer ce fichier rend la voix de .env
+    return r
 
 
 def sans_balises(texte: str) -> str:

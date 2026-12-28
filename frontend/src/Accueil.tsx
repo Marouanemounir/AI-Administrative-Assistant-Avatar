@@ -29,7 +29,7 @@ export function Accueil({ voix, bloque, onChoisir }: { voix: boolean; bloque: bo
         </ul>
         {voix && <p className="aide">Après ce choix, le micro s’ouvre et vous parlez directement. Votre navigateur vous demandera l’autorisation.</p>}
       </section>
-      <p className="aide">Projet étudiant : utilisez seulement des documents fictifs. Des spécimens sont fournis dans le dossier donnees/specimens.</p>
+      <p className="aide">Projet étudiant : utilisez seulement des documents fictifs. Des spécimens sont fournis dans le dossier donnees/specimens. L’avatar parle avec une voix de synthèse.</p>
     </div>
   )
 }

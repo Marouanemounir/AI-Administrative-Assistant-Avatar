@@ -142,3 +142,14 @@ def test_phrase_fixe_payee_une_fois_texte_libre_jamais_garde(monkeypatch, sans_o
 def test_refus_de_mistral_non_compte(monkeypatch, sans_outils):
     cle(monkeypatch, {"status_code": 401})
     assert client.post("/api/parler", json={"texte": "Bonjour"}).json()["depense_usd"] == 0
+
+
+def test_voix_clonee_prioritaire_puis_retirable(monkeypatch, tmp_path):
+    f = tmp_path / "identifiant.txt"
+    monkeypatch.setattr(voix, "dotenv_values", lambda _: {"MISTRAL_VOIX": "voix_env"})
+    monkeypatch.setattr(voix, "VOIX_CLONEE", f)
+    assert voix.reglages()["MISTRAL_VOIX"] == "voix_env"
+    f.write_text("voix_clonee\n", encoding="utf-8")
+    assert voix.reglages()["MISTRAL_VOIX"] == "voix_clonee"
+    f.write_text("", encoding="utf-8")
+    assert voix.reglages()["MISTRAL_VOIX"] == "voix_env"

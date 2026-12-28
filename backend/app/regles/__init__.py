@@ -15,7 +15,7 @@ from ..voix import RACINE
 
 SEUIL = .9  # sous cette confiance, une personne doit confirmer. Voir ml/evaluer.py
 LISTE = "liste"  # identifiant de la feuille qui montre les pièces
-DOUTE = "Je ne suis pas sûre d'avoir bien lu, ici. Pouvez-vous confirmer cette valeur ?"
+DOUTE = "J'ai un doute sur ce que j'ai lu, ici. Pouvez-vous confirmer cette valeur ?"
 ABSENT = "Je n'ai pas trouvé une information sur ce document. Pouvez-vous la compléter ?"
 SIGNATURE = "Je ne vois pas bien la signature. Est-elle présente, ici ?"
 SECOND = "Et voici l'autre document. Lequel est juste ?"

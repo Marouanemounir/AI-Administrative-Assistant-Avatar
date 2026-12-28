@@ -18,3 +18,11 @@ ml/paquet_ami/*.ipynb
 
 # Mesure interrompue, reprise au prochain lancement
 ml/resultats/*.partiel
+
+# Visage et voix de la personne : jamais dans Git
+frontend/public/avatar/personnel.vrm
+/voix/
+
+# Animations Mixamo : fichiers bruts à ne pas redistribuer (voir docs/animations.md)
+/animations/
+/frontend/public/avatar/mouvements.json
