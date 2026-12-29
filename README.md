@@ -15,7 +15,7 @@ Il lit les documents, montre du doigt ce qui manque, répond à la voix et prép
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 
-<img src="docs/captures/04-champ-montre.png" alt="L'avatar montre du doigt la date dépassée sur une carte d'identité fictive" width="900">
+<img src="docs/captures/01-accueil.png" alt="Écran d'accueil : l'avatar salue et propose trois démarches" width="900">
 
 [Fonctions](#fonctions) · [Aperçu](#aperçu) · [Architecture](#architecture) · [Résultats](#résultats) · [Installation](#installation) · [Documentation](#documentation)
 
@@ -49,7 +49,7 @@ Deux principes guident le projet :
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/captures/01-accueil.png" alt="Écran d'accueil"><br><b>Accueil.</b> L'avatar salue et propose trois démarches.</td>
+    <td width="50%"><img src="docs/captures/04-champ-montre.png" alt="L'avatar montre du doigt la date dépassée sur une carte d'identité fictive"><br><b>Date dépassée.</b> L'avatar montre la date sur la carte.</td>
     <td width="50%"><img src="docs/captures/03-types-reconnus.png" alt="Types reconnus par le modèle"><br><b>Reconnaissance.</b> Le type et la confiance sont affichés pour chaque document.</td>
   </tr>
   <tr>
